@@ -1,0 +1,23 @@
+{
+  "wisard__scout_rgb": {
+    "dataset": "wisard",
+    "model": "scout_rgb",
+    "cached": 16854,
+    "new": 16854,
+    "img_per_s": 15.19515493041274
+  },
+  "mobdrone__scout_rgb": {
+    "dataset": "mobdrone",
+    "model": "scout_rgb",
+    "cached": 12643,
+    "new": 12643,
+    "img_per_s": 31.426347636120234
+  },
+  "wisard__verifier_thermal": {
+    "dataset": "wisard",
+    "model": "verifier_thermal",
+    "cached": 24084,
+    "new": 24084,
+    "img_per_s": 38.830619409195954
+  }
+}

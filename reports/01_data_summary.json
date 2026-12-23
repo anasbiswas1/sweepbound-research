@@ -1,0 +1,148 @@
+{
+  "suite_version": 2,
+  "fixture": false,
+  "gpu": true,
+  "acquisition": {
+    "seadronessee": {
+      "dataset": "seadronessee",
+      "status": "missing",
+      "detail": "no annotations fetched or found; the share may be down, retry next session"
+    },
+    "mobdrone": {
+      "dataset": "mobdrone",
+      "status": "ready",
+      "detail": "66 videos",
+      "videos": 66
+    },
+    "wisard": {
+      "dataset": "wisard",
+      "status": "ready",
+      "detail": "WiSARDv1: 44664 label files, 0 metadata files",
+      "labels": 44664,
+      "yamls": 0,
+      "source": "WiSARDv1"
+    },
+    "afo": {
+      "dataset": "afo",
+      "status": "deferred",
+      "detail": "Hugging Face rate limit on anonymous downloads; deferred until a token or archive route exists"
+    }
+  },
+  "index": {
+    "wisard": {
+      "dataset": "wisard",
+      "images": 40938,
+      "images_with_person": 28210,
+      "person_boxes": 68257,
+      "modalities": {
+        "rgb": 16854,
+        "thermal": 24084
+      },
+      "groups": 12,
+      "images_with_altitude": 0,
+      "altitude_min": null,
+      "altitude_max": null,
+      "altitude_source": {
+        "None": 40938
+      },
+      "time_of_day": {
+        "None": 40938
+      },
+      "images_with_pair_id": 18144,
+      "images_with_track_ids": 0,
+      "lum_mean_avg": 102.33357963885265,
+      "seconds": 388.8
+    },
+    "mobdrone": {
+      "dataset": "mobdrone",
+      "images": 12643,
+      "images_with_person": 7737,
+      "person_boxes": 11350,
+      "modalities": {
+        "rgb": 12643
+      },
+      "groups": 66,
+      "images_with_altitude": 12643,
+      "altitude_min": 10.0,
+      "altitude_max": 60.0,
+      "altitude_source": {
+        "clip": 12643
+      },
+      "time_of_day": {
+        "None": 12643
+      },
+      "images_with_pair_id": 0,
+      "images_with_track_ids": 0,
+      "lum_mean_avg": 110.06276574206304,
+      "seconds": 69.6
+    }
+  },
+  "detectors": {
+    "scout_rgb": {
+      "epochs_done": 12,
+      "epochs": 12,
+      "metrics": {
+        "metrics/precision(B)": 0.71176,
+        "metrics/recall(B)": 0.46029,
+        "metrics/mAP50(B)": 0.51012,
+        "metrics/mAP50-95(B)": 0.23849
+      },
+      "export": {
+        "yaml": "/content/scratch/yolo/scout_rgb/data.yaml",
+        "train": 8000,
+        "val": 1500,
+        "train_groups": 60,
+        "val_groups": 15
+      }
+    },
+    "verifier_thermal": {
+      "epochs_done": 12,
+      "epochs": 12,
+      "metrics": {
+        "metrics/precision(B)": 0.54468,
+        "metrics/recall(B)": 0.48545,
+        "metrics/mAP50(B)": 0.4739,
+        "metrics/mAP50-95(B)": 0.12765
+      },
+      "export": {
+        "yaml": "/content/scratch/yolo/verifier_thermal/data.yaml",
+        "train": 8000,
+        "val": 1500,
+        "train_groups": 6,
+        "val_groups": 2
+      }
+    }
+  },
+  "score_cache": {
+    "wisard__scout_rgb": {
+      "dataset": "wisard",
+      "model": "scout_rgb",
+      "cached": 16854,
+      "new": 16854,
+      "img_per_s": 15.19515493041274
+    },
+    "mobdrone__scout_rgb": {
+      "dataset": "mobdrone",
+      "model": "scout_rgb",
+      "cached": 12643,
+      "new": 12643,
+      "img_per_s": 31.426347636120234
+    },
+    "wisard__verifier_thermal": {
+      "dataset": "wisard",
+      "model": "verifier_thermal",
+      "cached": 24084,
+      "new": 24084,
+      "img_per_s": 38.830619409195954
+    }
+  },
+  "mobdrone_frames": {
+    "stage": "mobdrone_frames",
+    "finished_at": "2026-12-23 18:24:09",
+    "written": 12643,
+    "missing_past_video_end": 0,
+    "cache": "/content/drive/MyDrive/SWEEPBOUND_Research/datasets/mobdrone/frames_stride10.zip",
+    "unmatched_clips": 0,
+    "planned": 12643
+  }
+}

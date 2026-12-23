@@ -1,0 +1,42 @@
+{
+  "scout_rgb": {
+    "name": "scout_rgb",
+    "epochs_done": 12,
+    "epochs": 12,
+    "best": "/content/drive/MyDrive/SWEEPBOUND_Research/sweepbound-research/data/models/scout_rgb/weights/best.pt",
+    "last": "/content/drive/MyDrive/SWEEPBOUND_Research/sweepbound-research/data/models/scout_rgb/weights/last.pt",
+    "metrics": {
+      "metrics/precision(B)": 0.71176,
+      "metrics/recall(B)": 0.46029,
+      "metrics/mAP50(B)": 0.51012,
+      "metrics/mAP50-95(B)": 0.23849
+    },
+    "export": {
+      "yaml": "/content/scratch/yolo/scout_rgb/data.yaml",
+      "train": 8000,
+      "val": 1500,
+      "train_groups": 60,
+      "val_groups": 15
+    }
+  },
+  "verifier_thermal": {
+    "name": "verifier_thermal",
+    "epochs_done": 12,
+    "epochs": 12,
+    "best": "/content/drive/MyDrive/SWEEPBOUND_Research/sweepbound-research/data/models/verifier_thermal/weights/best.pt",
+    "last": "/content/drive/MyDrive/SWEEPBOUND_Research/sweepbound-research/data/models/verifier_thermal/weights/last.pt",
+    "metrics": {
+      "metrics/precision(B)": 0.54468,
+      "metrics/recall(B)": 0.48545,
+      "metrics/mAP50(B)": 0.4739,
+      "metrics/mAP50-95(B)": 0.12765
+    },
+    "export": {
+      "yaml": "/content/scratch/yolo/verifier_thermal/data.yaml",
+      "train": 8000,
+      "val": 1500,
+      "train_groups": 6,
+      "val_groups": 2
+    }
+  }
+}

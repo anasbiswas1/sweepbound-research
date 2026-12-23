@@ -42,6 +42,33 @@ def run(args, check=True):
     return r.stdout
 
 
+CANONICAL_CONFIG = """[core]
+\trepositoryformatversion = 0
+\tfilemode = true
+\tbare = false
+\tlogAllRefUpdates = false
+[remote "origin"]
+\turl = https://github.com/anasbiswas1/sweepbound-research.git
+\tfetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+\tremote = origin
+\tmerge = refs/heads/main
+[credential]
+\thelper = store
+"""
+
+
+def ensure_config():
+    """Drive's file system has left stale trailing bytes in .git/config after git rewrote it through a lock file and a
+    rename (observed 23 December 2026: a duplicated 'dential] / helper = store' tail made every git command fail with
+    'bad config line'). The repository's configuration is fixed and known, so it is written here as one plain file
+    write, which Drive handles correctly, and git is never asked to rewrite it."""
+    cfg = REPO_ROOT / ".git" / "config"
+    if not cfg.exists() or cfg.read_text() != CANONICAL_CONFIG:
+        cfg.write_text(CANONICAL_CONFIG)
+        print("git config rewritten")
+
+
 def restore_credentials():
     for dotfile, plain in ((".gitconfig", "gitconfig"), (".git-credentials", "git-credentials")):
         for source in (DRIVE_PROJECT_ROOT / ".secrets" / plain, DRIVE_PROJECT_ROOT / dotfile):
@@ -96,13 +123,11 @@ def main() -> None:
 
     restore_credentials()
     os.chdir(REPO_ROOT)
+    ensure_config()                                   # never `git config`: it rewrites the file through a rename
     name = subprocess.run(["git", "config", "user.name"], capture_output=True, text=True).stdout.strip()
     email = subprocess.run(["git", "config", "user.email"], capture_output=True, text=True).stdout.strip()
     if not name or not email:
         raise SystemExit(f"git identity not set: no gitconfig with user.name and user.email in {DRIVE_PROJECT_ROOT}")
-    run(["git", "config", "credential.helper", "store"])
-    run(["git", "config", "core.logAllRefUpdates", "false"])
-
     strip_outputs()
 
     run(["git", "add", "-A"])
@@ -120,7 +145,7 @@ def main() -> None:
     else:
         print("nothing new to commit; pushing any unpushed commits")
 
-    push = subprocess.run(["git", "push", "-u", "origin", "main"], capture_output=True, text=True)
+    push = subprocess.run(["git", "push", "origin", "main"], capture_output=True, text=True)   # tracking is in the config
     print(push.stdout or push.stderr)
     print(run(["git", "log", "--oneline", "-1"]).strip())
     print(run(["git", "status", "--short"]).strip() or "working tree clean")

@@ -16,11 +16,15 @@ REPORTS = REPO_DIR / "reports"
 FIGURES = REPO_DIR / "figures"
 DOCS = REPO_DIR / "docs"
 TESTS = REPO_DIR / "tests"
-DATA = REPO_DIR / "data"                 # gitignored: images, score caches and mission stores
-DATASETS = DRIVE_ROOT / "datasets"       # raw downloads live outside the repository and are reused across clones
+DATA = REPO_DIR / "data"                 # gitignored: score caches, indexes, models and mission stores
+FIXTURE = os.environ.get("SWEEPBOUND_FIXTURE") == "1"   # fixture mode: small synthetic stand-ins for the raw datasets
+SCRATCH = Path(os.environ.get("SWEEPBOUND_SCRATCH", "/content/scratch"))          # fast local disk, rebuilt each session
+ARCHIVES = (DATA / "fixture_datasets") if FIXTURE else (DRIVE_ROOT / "datasets")   # archives and videos persist on Drive
+DATASETS = ARCHIVES if FIXTURE else (SCRATCH / "datasets")   # extracted images live on the local disk (amendment 4): Drive
+                                                             # writes tens of thousands of small files at a few per second
 
 # ---------------------------------------------------------------- versions
-SUITE_VERSION = 0                        # notebook 00: layout and configuration only
+SUITE_VERSION = 2                        # notebook 02: splits, bins, pools, miss curves (amendments 2 to 4)
 
 # ---------------------------------------------------------------- datasets (plan v1, Section 5.1)
 # role: "main" (calibration and test pools), "paired" (same person seen by scout and verifier), "shift" (test only).
@@ -40,6 +44,27 @@ DATASET_SPECS = {
 }
 SPLIT_BY = ("video", "location")         # calibration, development and test never share a video or a location
 SPLIT_FRACTIONS = {"development": 0.3, "calibration": 0.35, "test": 0.35}
+MOBDRONE_FRAME_STRIDE = 10               # frames at 30 fps are near-duplicates: one annotated frame in ten is indexed
+
+# ---------------------------------------------------------------- detectors (plan v1, Section 5.2)
+DETECTOR = {                             # production values; fixture mode shrinks them below
+    "base": "yolo11s.pt",                # pretrained weights fetched by ultralytics
+    "imgsz": 1280,                       # long side of the training copies and of inference
+    "epochs": 12,
+    "batch": -1,                         # auto batch on the assigned GPU
+    "val_frac": 0.2,                     # share of groups (videos, flights) held out for detector validation
+    "max_train": 8000,                   # per detector; groups-first split so no video is on both sides
+    "max_val": 1500,
+    "infer_batch": 16,
+    "conf": 0.001,                       # every detection above this score goes into the cache
+}
+DETECTOR_SETS = {                        # detector name -> (datasets, modality) it is trained on
+    "scout_rgb": (("seadronessee", "wisard", "mobdrone"), "rgb"),
+    "verifier_thermal": (("wisard",), "thermal"),
+}
+if FIXTURE:
+    DETECTOR.update({"base": "yolov8n.pt", "imgsz": 256, "epochs": 1, "batch": 4, "max_train": 40, "max_val": 12,
+                     "infer_batch": 4})
 
 # ---------------------------------------------------------------- cells, footprints and bins (plan v1, Section 4.2)
 CAMERA_HFOV_DEG = 84.0                   # horizontal field of view used for the footprint model
@@ -63,7 +88,14 @@ N_VERIFIERS = {"verifier_rgb": 2, "verifier_thermal": 1}
 VERIFIER_BUDGET_S = 900.0                # flight seconds per verifier per mission
 IOU_MATCH = 0.3                          # a detection matches a person box at this IoU or above
 
-# ---------------------------------------------------------------- certificate (plan v1, Sections 4.4 to 4.8)
+# ---------------------------------------------------------------- pools and bins (amendment 2)
+N_MIN_POSITIVES_PER_BIN = 200            # a bin with fewer calibration positives is refused (no certificate)
+N_MIN_PAIRS_PER_CELL = 50                # fewer paired looks in a conditioning cell: no second-look gain claimed there
+SCOUT_SCORE_BANDS = ((0.0, 0.05), (0.05, 0.2), (0.2, 0.5), (0.5, 1.0001))   # conditioning of the paired pool on the scout score
+PEOPLE_PROFILES = (1, 3, 6)              # fixed number of people per mission profile (amendment 2.2)
+PAIR_SAMPLES_PER_TRACK = 20              # at most this many high/low frame pairs per tracked person
+
+# ---------------------------------------------------------------- certificate (plan v1, Sections 4.4 to 4.8; amendment 2)
 ALPHAS = (0.02, 0.05, 0.10)
 LAMBDA_GRID = tuple(round(x, 4) for x in [i / 1000 for i in range(1, 100)] + [i / 100 for i in range(10, 101)])
 LAMBDA_0 = 0.05                          # development level used by the allocation; the certificate uses lambda hat

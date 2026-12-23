@@ -1,0 +1,26 @@
+{
+  "seadronessee": {
+    "dataset": "seadronessee",
+    "status": "missing",
+    "detail": "no annotations fetched or found; the share may be down, retry next session"
+  },
+  "mobdrone": {
+    "dataset": "mobdrone",
+    "status": "ready",
+    "detail": "66 videos",
+    "videos": 66
+  },
+  "wisard": {
+    "dataset": "wisard",
+    "status": "ready",
+    "detail": "WiSARDv1: 44664 label files, 0 metadata files",
+    "labels": 44664,
+    "yamls": 0,
+    "source": "WiSARDv1"
+  },
+  "afo": {
+    "dataset": "afo",
+    "status": "deferred",
+    "detail": "Hugging Face rate limit on anonymous downloads; deferred until a token or archive route exists"
+  }
+}

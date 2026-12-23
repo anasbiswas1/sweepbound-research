@@ -16,3 +16,25 @@ is run. Plan v1 itself (`docs/plan_v1.md`) is not edited.
 4. **Default fleet.** Two scouts, two RGB verifiers and one thermal verifier, each verifier with 900 flight seconds
    per mission, scout speed 10 m/s, verifier speed 6 m/s, dwell 8 s per second look. The grid is 40 by 40 cells with
    one to six people per mission. These are the development defaults; the test profile is fixed at the freeze.
+
+## Amendment 1 (notebook 01, 23 December 2026): dataset access and detector choices
+
+1. **SeaDronesSee is not fetched by the notebook.** The benchmark site requires registration and serves its archives
+   from a Nextcloud folder. The archives are placed by hand in `SWEEPBOUND_Research/datasets/seadronessee/`; the
+   notebook unpacks and indexes whatever it finds there on its next run. Until then the altitude-conditioned pools
+   come from MOBDrone's six altitude bands (recorded per clip) and the illumination pools from WiSARD's day, dawn,
+   dusk and night flights.
+2. **HERIDAL and NOMAD are deferred.** The HERIDAL host did not answer and NOMAD needs a request. Both are shift sets
+   in plan v1, Section 5.1, and are added when available; no claim depends on them.
+3. **MOBDrone from its video archive.** The 5.5 GB video archive is used instead of the 243 GB image archive: frames
+   are extracted from the videos at the annotated frame indexes, one annotated frame in ten per clip, because frames
+   at 30 fps are near-duplicates. Altitude is read from an annotation field when present, else from the clip name.
+4. **AFO from the Hugging Face copy** (CC BY-NC-SA 3.0, research use only); shift set only.
+5. **Detectors.** yolo11s fine-tuned at 1280 px for 12 epochs with at most 8,000 training images per detector and
+   whole videos or flights on one side of the split: one RGB scout detector (SeaDronesSee, WiSARD visual, MOBDrone)
+   and one thermal verifier detector (WiSARD thermal). The low-altitude RGB verifier is the scout detector applied to
+   low-altitude frames. Pretrained weights come from the ultralytics release.
+6. **Illumination bins from mean frame luminance** (observable in flight, plan v1, Section 4.2); WiSARD's time-of-day
+   tags are kept in the index as a check on the bins.
+7. **Raw datasets outside the repository.** Downloads, extracted frames and training copies are never committed; the
+   repository keeps the index (`data/index/`, gitignored but reproducible), the score caches and the reports.

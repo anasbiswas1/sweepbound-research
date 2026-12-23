@@ -1,6 +1,7 @@
-# large stores and third-party code
+# large stores, model weights and third-party code
 data/
 external/
+*.pt
 
 # secrets, never commit
 .secrets/
