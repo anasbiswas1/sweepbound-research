@@ -1,0 +1,263 @@
+{
+  "bands": {
+    "positives_per_band": {
+      "0": 1106,
+      "1": 2413
+    },
+    "scout_band": 1,
+    "verifier_band": 0,
+    "n_min": 200
+  },
+  "pairs": {
+    "total": 4640,
+    "by_kind": {
+      "rgb_thermal": 4640
+    },
+    "by_split": {
+      "calibration": 687,
+      "development": 2683,
+      "test": 1270
+    }
+  },
+  "pools": {
+    "scout_rgb": {
+      "development": {
+        "rgb|0|1": {
+          "images": 841,
+          "positives": 642,
+          "negatives": 841,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 841
+          }
+        },
+        "rgb|0|2": {
+          "images": 536,
+          "positives": 453,
+          "negatives": 536,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 536
+          }
+        },
+        "rgb|1|1": {
+          "images": 1548,
+          "positives": 1937,
+          "negatives": 1548,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 1548
+          }
+        },
+        "rgb|1|2": {
+          "images": 1038,
+          "positives": 825,
+          "negatives": 1038,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 1038
+          }
+        },
+        "rgb|None|1": {
+          "images": 4102,
+          "positives": 14018,
+          "negatives": 4102,
+          "refused": false,
+          "datasets": {
+            "wisard": 4102
+          }
+        },
+        "rgb|None|2": {
+          "images": 4040,
+          "positives": 11946,
+          "negatives": 4040,
+          "refused": false,
+          "datasets": {
+            "wisard": 4040
+          }
+        }
+      },
+      "calibration": {
+        "rgb|0|1": {
+          "images": 1065,
+          "positives": 1001,
+          "negatives": 1065,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 1065
+          }
+        },
+        "rgb|0|2": {
+          "images": 187,
+          "positives": 105,
+          "negatives": 187,
+          "refused": true,
+          "datasets": {
+            "mobdrone": 187
+          }
+        },
+        "rgb|1|1": {
+          "images": 1432,
+          "positives": 1131,
+          "negatives": 1432,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 1432
+          }
+        },
+        "rgb|1|2": {
+          "images": 1532,
+          "positives": 1282,
+          "negatives": 1532,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 1532
+          }
+        },
+        "rgb|None|1": {
+          "images": 2888,
+          "positives": 5821,
+          "negatives": 2888,
+          "refused": false,
+          "datasets": {
+            "wisard": 2888
+          }
+        },
+        "rgb|None|2": {
+          "images": 50,
+          "positives": 78,
+          "negatives": 50,
+          "refused": true,
+          "datasets": {
+            "wisard": 50
+          }
+        }
+      },
+      "test": {
+        "rgb|0|1": {
+          "images": 600,
+          "positives": 348,
+          "negatives": 600,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 600
+          }
+        },
+        "rgb|0|2": {
+          "images": 821,
+          "positives": 478,
+          "negatives": 821,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 821
+          }
+        },
+        "rgb|1|1": {
+          "images": 1945,
+          "positives": 2087,
+          "negatives": 1945,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 1945
+          }
+        },
+        "rgb|1|2": {
+          "images": 1098,
+          "positives": 1061,
+          "negatives": 1098,
+          "refused": false,
+          "datasets": {
+            "mobdrone": 1098
+          }
+        },
+        "rgb|None|0": {
+          "images": 2,
+          "positives": 0,
+          "negatives": 2,
+          "refused": true,
+          "datasets": {
+            "wisard": 2
+          }
+        },
+        "rgb|None|1": {
+          "images": 3520,
+          "positives": 5036,
+          "negatives": 3520,
+          "refused": false,
+          "datasets": {
+            "wisard": 3520
+          }
+        },
+        "rgb|None|2": {
+          "images": 2252,
+          "positives": 3814,
+          "negatives": 2252,
+          "refused": false,
+          "datasets": {
+            "wisard": 2252
+          }
+        }
+      }
+    },
+    "verifier_thermal": {
+      "development": {
+        "thermal|None|None": {
+          "images": 3529,
+          "positives": 6975,
+          "negatives": 3529,
+          "refused": false,
+          "datasets": {
+            "wisard": 3529
+          }
+        }
+      },
+      "calibration": {
+        "thermal|None|None": {
+          "images": 3557,
+          "positives": 4000,
+          "negatives": 3557,
+          "refused": false,
+          "datasets": {
+            "wisard": 3557
+          }
+        }
+      },
+      "test": {
+        "thermal|None|None": {
+          "images": 16998,
+          "positives": 16569,
+          "negatives": 16998,
+          "refused": false,
+          "datasets": {
+            "wisard": 16998
+          }
+        }
+      }
+    }
+  },
+  "pair_table": {
+    "rgb_thermal|calibration|rgb|None|1|0": 5,
+    "rgb_thermal|calibration|rgb|None|1|1": 11,
+    "rgb_thermal|calibration|rgb|None|1|2": 35,
+    "rgb_thermal|calibration|rgb|None|1|3": 628,
+    "rgb_thermal|calibration|rgb|None|2|0": 1,
+    "rgb_thermal|calibration|rgb|None|2|3": 7,
+    "rgb_thermal|development|rgb|None|1|0": 82,
+    "rgb_thermal|development|rgb|None|1|1": 76,
+    "rgb_thermal|development|rgb|None|1|2": 178,
+    "rgb_thermal|development|rgb|None|1|3": 105,
+    "rgb_thermal|development|rgb|None|2|0": 9,
+    "rgb_thermal|development|rgb|None|2|1": 24,
+    "rgb_thermal|development|rgb|None|2|2": 76,
+    "rgb_thermal|development|rgb|None|2|3": 2133,
+    "rgb_thermal|test|rgb|None|1|0": 53,
+    "rgb_thermal|test|rgb|None|1|1": 37,
+    "rgb_thermal|test|rgb|None|1|2": 69,
+    "rgb_thermal|test|rgb|None|1|3": 890,
+    "rgb_thermal|test|rgb|None|2|0": 6,
+    "rgb_thermal|test|rgb|None|2|1": 1,
+    "rgb_thermal|test|rgb|None|2|2": 10,
+    "rgb_thermal|test|rgb|None|2|3": 204
+  },
+  "seconds": 9.2
+}

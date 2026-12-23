@@ -24,7 +24,7 @@ DATASETS = ARCHIVES if FIXTURE else (SCRATCH / "datasets")   # extracted images 
                                                              # writes tens of thousands of small files at a few per second
 
 # ---------------------------------------------------------------- versions
-SUITE_VERSION = 2                        # notebook 02: splits, bins, pools, miss curves (amendments 2 to 4)
+SUITE_VERSION = 3                        # notebook 03: miss model, missions, scout-only certificate (amendments 2 to 5)
 
 # ---------------------------------------------------------------- datasets (plan v1, Section 5.1)
 # role: "main" (calibration and test pools), "paired" (same person seen by scout and verifier), "shift" (test only).
@@ -62,10 +62,6 @@ DETECTOR_SETS = {                        # detector name -> (datasets, modality)
     "scout_rgb": (("seadronessee", "wisard", "mobdrone"), "rgb"),
     "verifier_thermal": (("wisard",), "thermal"),
 }
-if FIXTURE:
-    DETECTOR.update({"base": "yolov8n.pt", "imgsz": 256, "epochs": 1, "batch": 4, "max_train": 40, "max_val": 12,
-                     "infer_batch": 4})
-
 # ---------------------------------------------------------------- cells, footprints and bins (plan v1, Section 4.2)
 CAMERA_HFOV_DEG = 84.0                   # horizontal field of view used for the footprint model
 SENSOR_WIDTH_PX = 3840                   # pixels across the frame used for the GSD model
@@ -96,6 +92,9 @@ PEOPLE_PROFILES = (1, 3, 6)              # fixed number of people per mission pr
 PAIR_SAMPLES_PER_TRACK = 20              # at most this many high/low frame pairs per tracked person
 
 # ---------------------------------------------------------------- certificate (plan v1, Sections 4.4 to 4.8; amendment 2)
+FA_TARGET = 0.02                         # candidate threshold tau: at most this share of the negative pool scores above it
+DRIFT_LEVEL = 0.01                       # two-sample test level for the in-flight drift check on empty cells (amendment 2.6)
+DRIFT_MIN_CELLS = 30                     # fewer empty cells than this: no drift test for that bin in that mission
 ALPHAS = (0.02, 0.05, 0.10)
 LAMBDA_GRID = tuple(round(x, 4) for x in [i / 1000 for i in range(1, 100)] + [i / 100 for i in range(10, 101)])
 LAMBDA_0 = 0.05                          # development level used by the allocation; the certificate uses lambda hat
@@ -114,6 +113,10 @@ SMALL_GRID = (10, 10)
 BASELINES = ("B0_visited_clear", "B1_bayes_assumed_pod", "B2_low_lawnmower", "B3_high_then_verify_fixed",
              "B4_platt_pod", "B5_single_uav_crc", "B6_greedy_lowest_score", "B7_exact_allocator", "B8_llm_only")
 ASSUMED_POD = 0.8                        # B1 constant POD
+ASSUMED_POD_BY_BAND = (0.9, 0.8, 0.6, 0.4)   # B1 altitude-table variant, one POD per altitude band
+B0_CONFIDENCE = 0.25                     # B0 and B3: a cell is "clear" when no detection reaches this confidence
+B3_REVISIT_SCORE = 0.10                  # B3: cells whose scout score reaches this are re-looked at low altitude
+B3_CLEAR_CONFIDENCE = 0.25               # B3: a re-looked cell is "clear" when the verifier score is below this
 
 # ---------------------------------------------------------------- seed namespaces (never reuse across stages)
 NS_FIXTURE = 11
@@ -125,3 +128,11 @@ NS_ABLATION = 505
 NS_LLM = 606
 
 FIGURE_DPI = 600
+
+# ---------------------------------------------------------------- fixture mode overrides (small, fast, same code paths)
+if FIXTURE:
+    DETECTOR.update({"base": "yolov8n.pt", "imgsz": 256, "epochs": 1, "batch": 4, "max_train": 40, "max_val": 12,
+                     "infer_batch": 4})
+    GRID = (10, 10)
+    N_DEVELOPMENT_MISSIONS, N_CALIBRATION_MISSIONS, N_TEST_MISSIONS, N_SMALL_INSTANCES = 60, 40, 40, 6
+    N_MIN_POSITIVES_PER_BIN, N_MIN_PAIRS_PER_CELL, N_MIN_CALIBRATION_MISSIONS_PER_BIN = 3, 2, 8

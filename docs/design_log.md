@@ -11,3 +11,17 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   verifier thermal detectors with resume, and the score cache. GPU; model calls counted in the notebook header. Every
   cell was executed in fixture mode before upload. Fixture mode and the parser tests live in `src/fixtures.py` and
   `tests/test_data_index.py`.
+
+- Notebook 02 (23 December 2026): amendment 2 written before any pool is built; split groups by video or flight;
+  bins (modality, altitude band, light band); positive, negative and paired score pools per split and bin from the
+  index and the score caches; prior-free miss curves per bin; scout and verifier bands chosen from the pools present;
+  pair-count table; `reports/02_pools_summary.json` and `figures/02_miss_curves.png`. CPU, no model calls. Every cell
+  executed in fixture mode before upload. The first session of notebook 01 (23 December 2026) found two
+  infrastructure faults, both fixed here: Zenodo dropped the MOBDrone connection after 323 KB (the downloader now uses
+  aria2c or wget with resume and retries), and Drive left a stale tail in `.git/config` after git rewrote it, which made
+  every git command fail with 'bad config line 14' (the commit tool now writes the canonical config itself and never
+  calls `git config` or `git push -u`). WiSARD's public link hit the Drive download quota for both the full file and the sample, so the full
+  archive was copied server-side into the project's Drive with the author's account, and amendment 4 moved extracted
+  images to the local disk with archives on Drive (Drive writes small files far too slowly). The MOBDrone annotation file names frames '.PNG' while the extractor writes JPEG; the first
+  extraction wrote PNG-named JPEGs that the cache and parser (keyed on '.jpg') could not see, so frames are now named
+  by stem with '.jpg' and looked up by stem.
