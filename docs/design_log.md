@@ -25,3 +25,12 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   images to the local disk with archives on Drive (Drive writes small files far too slowly). The MOBDrone annotation file names frames '.PNG' while the extractor writes JPEG; the first
   extraction wrote PNG-named JPEGs that the cache and parser (keyed on '.jpg') could not see, so frames are now named
   by stem with '.jpg' and looked up by stem.
+
+- Notebook 03 (estimates and certificate): CPU, no model calls. Builds the miss model from the development split
+  (prior-free miss curves, candidate thresholds at a 2 in 100 false-alarm rate, paired pools), derives the mission
+  scenarios from the pools that exist (one per usable scout altitude band, with the verifier that has pairs), runs the
+  development missions scout-only, checks gate G1 (scout-only CRC holds on held-out development missions; a paired pool
+  with correlated misses exists), fits the scout-only certificate per bin on the calibration missions (CRC and LTT at
+  every alpha) and writes the second-look gain table by scout score band. Test missions are not generated here (the
+  freeze is notebook 05). All randomness is seeded by (scenario, split, profile, prior, seed). Executed offline in
+  fixture mode before upload.

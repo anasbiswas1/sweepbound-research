@@ -1,0 +1,64 @@
+{
+  "scout_alt_1": {
+    "note": "no paired pool: scout-only scenario"
+  },
+  "scout_alt_None": {
+    "rows": {
+      "rgb|None|1|band0": {
+        "score_band": [
+          0.0,
+          0.05
+        ],
+        "n_pairs": 82,
+        "gain": 0.8688,
+        "present_part": 0.395,
+        "empty_part": 0.87,
+        "reason": "ok",
+        "weight": 0.0025,
+        "r_scout_at_mid": 0.1506
+      },
+      "rgb|None|1|band1": {
+        "score_band": [
+          0.05,
+          0.2
+        ],
+        "n_pairs": 76,
+        "gain": 0.854,
+        "present_part": 0.11,
+        "empty_part": 0.855,
+        "reason": "ok",
+        "weight": 0.0013,
+        "r_scout_at_mid": 0.1722
+      },
+      "rgb|None|1|band2": {
+        "score_band": [
+          0.2,
+          0.5
+        ],
+        "n_pairs": 178,
+        "gain": 0.8265,
+        "present_part": 0.12,
+        "empty_part": 0.83,
+        "reason": "ok",
+        "weight": 0.0049,
+        "r_scout_at_mid": 0.2057
+      },
+      "rgb|None|1|band3": {
+        "score_band": [
+          0.5,
+          1.0
+        ],
+        "n_pairs": 105,
+        "gain": 0.6778,
+        "present_part": 0.345,
+        "empty_part": 0.775,
+        "reason": "ok",
+        "weight": 0.226,
+        "r_scout_at_mid": 0.9889
+      }
+    },
+    "thin_cells": 0,
+    "cells": 4,
+    "thin_share": 0.0
+  }
+}

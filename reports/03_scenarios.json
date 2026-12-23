@@ -1,0 +1,77 @@
+{
+  "scenarios": [
+    {
+      "name": "scout_alt_1",
+      "scout_model": "scout_rgb",
+      "scout_alt": 1,
+      "light_bins": [
+        "1",
+        "2"
+      ],
+      "scout_bins": [
+        "rgb|1|1",
+        "rgb|1|2"
+      ],
+      "verifier_model": null,
+      "verifier_alt": null,
+      "kind": null,
+      "verifier_bin_of": {},
+      "k_frames": 1
+    },
+    {
+      "name": "scout_alt_None",
+      "scout_model": "scout_rgb",
+      "scout_alt": null,
+      "light_bins": [
+        "1"
+      ],
+      "scout_bins": [
+        "rgb|None|1"
+      ],
+      "verifier_model": "verifier_thermal",
+      "verifier_alt": null,
+      "kind": "rgb_thermal",
+      "verifier_bin_of": {
+        "rgb|None|1": "thermal|None|None"
+      },
+      "k_frames": 1
+    }
+  ],
+  "candidate_thresholds": {
+    "scout_rgb|rgb|None|1": 0.5198,
+    "scout_rgb|rgb|None|2": 0.5989,
+    "scout_rgb|rgb|0|1": 0.4354,
+    "scout_rgb|rgb|1|1": 0.5504,
+    "scout_rgb|rgb|1|2": 0.4357,
+    "scout_rgb|rgb|0|2": 0.3603,
+    "verifier_thermal|thermal|None|None": 0.627
+  },
+  "pair_correlation": {
+    "rgb_thermal|rgb|None|1|thermal|None|None": {
+      "n": 441,
+      "q": 0.2,
+      "joint": 0.08390022675736962,
+      "product": 0.040728914392665606,
+      "excess": 0.04317131236470401,
+      "spearman": 0.3308408943188773
+    },
+    "rgb_thermal|rgb|None|2|thermal|None|None": {
+      "n": 2242,
+      "q": 0.2,
+      "joint": 0.11016949152542373,
+      "product": 0.040107118898714905,
+      "excess": 0.07006237262670882,
+      "spearman": 0.1171962094106761
+    }
+  },
+  "bands": {
+    "positives_per_band": {
+      "0": 1106,
+      "1": 2413
+    },
+    "scout_band": 1,
+    "verifier_band": 0,
+    "n_min": 200
+  },
+  "fa_target": 0.02
+}

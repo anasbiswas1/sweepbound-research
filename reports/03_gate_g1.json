@@ -1,0 +1,98 @@
+{
+  "validity_rows": [
+    {
+      "scenario": "scout_alt_1",
+      "alpha": 0.02,
+      "bin": "rgb|1|1",
+      "missed": 0.013572719060523937,
+      "margin": 0.036466211993379155,
+      "ok": true,
+      "n": 738
+    },
+    {
+      "scenario": "scout_alt_1",
+      "alpha": 0.02,
+      "bin": "rgb|1|2",
+      "missed": 0.01588014981273408,
+      "margin": 0.039729735451619334,
+      "ok": true,
+      "n": 445
+    },
+    {
+      "scenario": "scout_alt_1",
+      "alpha": 0.05,
+      "bin": "rgb|1|1",
+      "missed": 0.04417344173441733,
+      "margin": 0.07106780277632144,
+      "ok": true,
+      "n": 738
+    },
+    {
+      "scenario": "scout_alt_1",
+      "alpha": 0.05,
+      "bin": "rgb|1|2",
+      "missed": 0.01588014981273408,
+      "margin": 0.06972973545161933,
+      "ok": true,
+      "n": 445
+    },
+    {
+      "scenario": "scout_alt_1",
+      "alpha": 0.1,
+      "bin": "rgb|1|1",
+      "missed": 0.08443992773261065,
+      "margin": 0.12445902435024754,
+      "ok": true,
+      "n": 738
+    },
+    {
+      "scenario": "scout_alt_1",
+      "alpha": 0.1,
+      "bin": "rgb|1|2",
+      "missed": 0.01588014981273408,
+      "margin": 0.11972973545161933,
+      "ok": true,
+      "n": 445
+    },
+    {
+      "scenario": "scout_alt_None",
+      "alpha": 0.02,
+      "bin": "rgb|None|1",
+      "missed": 0.0,
+      "margin": 0.03,
+      "ok": true,
+      "n": 1000
+    },
+    {
+      "scenario": "scout_alt_None",
+      "alpha": 0.05,
+      "bin": "rgb|None|1",
+      "missed": 0.0,
+      "margin": 0.060000000000000005,
+      "ok": true,
+      "n": 1000
+    },
+    {
+      "scenario": "scout_alt_None",
+      "alpha": 0.1,
+      "bin": "rgb|None|1",
+      "missed": 0.0,
+      "margin": 0.11,
+      "ok": true,
+      "n": 1000
+    }
+  ],
+  "validity_all_hold": true,
+  "correlated_pools": {
+    "rgb_thermal|rgb|None|2|thermal|None|None": {
+      "n": 2242,
+      "q": 0.2,
+      "joint": 0.11016949152542373,
+      "product": 0.040107118898714905,
+      "excess": 0.07006237262670882,
+      "spearman": 0.1171962094106761
+    }
+  },
+  "correlation_found": true,
+  "note": "G1 passes when scout-only CRC holds on held-out development missions in every usable bin and a correlated-miss paired pool exists; otherwise C3 becomes an ablation and occlusion data is sought before the freeze (plan v1, 7.4)"
+}

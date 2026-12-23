@@ -125,3 +125,25 @@ CC0, the source the maite-datasets loader uses): the train and val annotation fi
 archives. The benchmark site itself was unreachable on this date and is needed only for the unlabelled test split,
 which the paper does not use. The per-frame metadata in the annotation files (height above take-off, gimbal
 pitch, date and time, source video and frame) is read as the plan's altitude and flight fields.
+
+## Amendment 7 (before notebook 03, 23 December 2026): the simulator's truth for a second look comes from the mission's own split
+
+1. **Problem found on the real pools.** The paired miss statistic m_{b,b'}(s, v) and the gain table are fitted on the
+   development pairs. Until now the simulator also drew the verifier score of a present person from those same
+   development pairs, for calibration and test missions alike, so the certificate would have been checked against the
+   data that fitted it.
+2. **Rule.** A mission's verifier score for a present person with scout score s is now drawn from the paired looks of
+   the mission's own split (development, calibration or test, which never share a flight day): the 25 pairs of that
+   split and bin pair whose scout score is nearest to s. When a split holds fewer than 25 pairs for a bin pair the
+   draw falls back to that split's positive pool of the verifier bin, as before. The policy's statistic and gains
+   are unchanged and still come from the development model. Test missions therefore test the model on flight days it
+   never saw, which is what the certificate claims.
+3. **What the real pools look like (notebook 02, reports/02_pools_summary.json).** The sea data (MOBDrone) gives the
+   recorded altitude bands 5 to 30 m and 30 to 60 m but no cross-altitude pairs of the same person, so the scenario
+   `scout_alt_1` is scout-only. The land data (WiSARD) gives the visual-thermal pairs (4,640 paired looks) and the
+   scenario `scout_alt_None` with its thermal verifier; its bright light band has too few positives in the calibration
+   split (78) and is excluded from that scenario by the preset minimum of 200, so the paired scenario has one light
+   bin and the bin-mix shift of claim C6 is run on `scout_alt_1`. Nothing about the test split was looked at.
+4. **Tests.** The unit tests that build synthetic pools now size their synthetic calibration sets from the production
+   minimums (`N_MIN_CALIBRATION_MISSIONS_PER_BIN`, `N_MIN_PAIRS_PER_CELL`) instead of the fixture values, after one
+   of them failed on the production configuration at the start of notebook 03. No science changed with that fix.

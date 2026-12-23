@@ -87,6 +87,8 @@ IOU_MATCH = 0.3                          # a detection matches a person box at t
 # ---------------------------------------------------------------- pools and bins (amendment 2)
 N_MIN_POSITIVES_PER_BIN = 200            # a bin with fewer calibration positives is refused (no certificate)
 N_MIN_PAIRS_PER_CELL = 50                # fewer paired looks in a conditioning cell: no second-look gain claimed there
+TRUTH_NEIGHBOURS = 25                    # amendment 7: a simulated verifier score for a present person is drawn from the
+                                         # 25 paired looks of the mission's own split whose scout score is nearest to s
 SCOUT_SCORE_BANDS = ((0.0, 0.05), (0.05, 0.2), (0.2, 0.5), (0.5, 1.0001))   # conditioning of the paired pool on the scout score
 PEOPLE_PROFILES = (1, 3, 6)              # fixed number of people per mission profile (amendment 2.2)
 PAIR_SAMPLES_PER_TRACK = 20              # at most this many high/low frame pairs per tracked person
@@ -118,6 +120,14 @@ B0_CONFIDENCE = 0.25                     # B0 and B3: a cell is "clear" when no 
 B3_REVISIT_SCORE = 0.10                  # B3: cells whose scout score reaches this are re-looked at low altitude
 B3_CLEAR_CONFIDENCE = 0.25               # B3: a re-looked cell is "clear" when the verifier score is below this
 
+# ---------------------------------------------------------------- language front end (plan v1, Section 4.9; Tier 2)
+LLM_MODEL = "Qwen/Qwen2.5-7B-Instruct"   # local open model, no paid calls; falls back to the 3B model when memory is short
+LLM_FALLBACK_MODEL = "Qwen/Qwen2.5-3B-Instruct"
+LLM_EPSILON = 0.10                       # conformal level of the question rule: the true option is in the set 90 in 100 times
+N_OPERATOR_INSTRUCTIONS = 300            # test instructions for claim D1
+N_LLM_CALIBRATION_INSTRUCTIONS = 120     # labelled instructions that set the conformal threshold
+N_B8_MISSIONS = 100                      # small missions for the LLM-only planner baseline
+
 # ---------------------------------------------------------------- seed namespaces (never reuse across stages)
 NS_FIXTURE = 11
 NS_DEV = 101
@@ -136,3 +146,5 @@ if FIXTURE:
     GRID = (10, 10)
     N_DEVELOPMENT_MISSIONS, N_CALIBRATION_MISSIONS, N_TEST_MISSIONS, N_SMALL_INSTANCES = 60, 40, 40, 6
     N_MIN_POSITIVES_PER_BIN, N_MIN_PAIRS_PER_CELL, N_MIN_CALIBRATION_MISSIONS_PER_BIN = 3, 2, 8
+    TRUTH_NEIGHBOURS = 5
+    N_OPERATOR_INSTRUCTIONS, N_LLM_CALIBRATION_INSTRUCTIONS, N_B8_MISSIONS = 24, 16, 6
