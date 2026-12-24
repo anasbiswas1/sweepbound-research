@@ -43,3 +43,11 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   gate G2 compares the auction with the exact allocator on small instances and SweepBound's certified area with B3's
   at equal flight time. Results are stored per (scenario, policy, half) under `data/results/` so a rerun skips
   finished policies. Executed offline in fixture mode before upload.
+
+- Notebook 05 (freeze and test): CPU, no model calls. Writes and commits `docs/preregistration.md` (claims, margins,
+  seeds, scenarios, policies) before any test mission exists, then calibrates every certified policy on the
+  calibration missions of notebook 03 (one lambda per bin per alpha, CRC and LTT), generates the test missions from
+  the test-split pools, runs every policy on them in parallel worker processes (deterministic per-mission seeds),
+  evaluates claims C1 to C5 against the frozen margins, and writes the certificate maps of one example mission.
+  Results are stored under `data/results/05_*` so a rerun skips finished policies. Executed offline in fixture mode
+  before upload.
