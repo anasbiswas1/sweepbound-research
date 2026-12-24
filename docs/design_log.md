@@ -65,3 +65,5 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
 - Notebook 02 (third run, 24 December 2026, amendment 10): the split is the one notebook 01 drew before training (50/25/25 by group, checked here against reports/01_splits.json); pools, per-person pairs and bands rebuilt from the retrained detectors' scores; the silent scout score is its own band.
 
 - Notebook 03 (third run, 24 December 2026, amendment 10): evidence tables, silence table, development levels, gate G1 and the scout certificate recomputed on the redrawn split; the development split is in-sample for the detectors, so the tables may be optimistic and the calibration missions, drawn from unseen flights, set the levels against that.
+
+- Notebook 04 (third run, 24 December 2026, amendment 10): gain tables, gate G2 and the development evaluation recomputed on the redrawn split with the exact-zero scout band.
