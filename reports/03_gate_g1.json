@@ -4,62 +4,62 @@
       "scenario": "scout_alt_1",
       "alpha": 0.02,
       "bin": "rgb|1|1",
-      "missed": 0.008807588075880758,
-      "margin": 0.034440412148374906,
+      "missed": 0.022640117994100293,
+      "margin": 0.038924964503500824,
       "ok": true,
-      "n": 738
+      "n": 678
     },
     {
       "scenario": "scout_alt_1",
       "alpha": 0.02,
       "bin": "rgb|1|2",
-      "missed": 0.01588014981273408,
-      "margin": 0.039729735451619334,
+      "missed": 0.008877887788778878,
+      "margin": 0.03531447324495189,
       "ok": true,
-      "n": 445
+      "n": 505
     },
     {
       "scenario": "scout_alt_1",
       "alpha": 0.05,
       "bin": "rgb|1|1",
-      "missed": 0.029426377597109307,
-      "margin": 0.06915836764292434,
+      "missed": 0.05113077679449361,
+      "margin": 0.07313726086565406,
       "ok": true,
-      "n": 738
+      "n": 678
     },
     {
       "scenario": "scout_alt_1",
       "alpha": 0.05,
       "bin": "rgb|1|2",
-      "missed": 0.01588014981273408,
-      "margin": 0.06972973545161933,
+      "missed": 0.008877887788778878,
+      "margin": 0.06531447324495189,
       "ok": true,
-      "n": 445
+      "n": 505
     },
     {
       "scenario": "scout_alt_1",
       "alpha": 0.1,
       "bin": "rgb|1|1",
-      "missed": 0.06336946702800361,
-      "margin": 0.1229188989293186,
+      "missed": 0.07013274336283186,
+      "margin": 0.12509226421432298,
       "ok": true,
-      "n": 738
+      "n": 678
     },
     {
       "scenario": "scout_alt_1",
       "alpha": 0.1,
       "bin": "rgb|1|2",
-      "missed": 0.01588014981273408,
-      "margin": 0.11972973545161933,
+      "missed": 0.008877887788778878,
+      "margin": 0.11531447324495189,
       "ok": true,
-      "n": 445
+      "n": 505
     },
     {
       "scenario": "scout_alt_None",
       "alpha": 0.02,
       "bin": "rgb|None|1",
-      "missed": 0.018,
-      "margin": 0.03517017705023056,
+      "missed": 0.013833333333333333,
+      "margin": 0.03516775635123268,
       "ok": true,
       "n": 1000
     },
@@ -67,8 +67,8 @@
       "scenario": "scout_alt_None",
       "alpha": 0.05,
       "bin": "rgb|None|1",
-      "missed": 0.05216666666666667,
-      "margin": 0.06901703796378317,
+      "missed": 0.024166666666666663,
+      "margin": 0.06693146936007885,
       "ok": true,
       "n": 1000
     },
@@ -76,14 +76,23 @@
       "scenario": "scout_alt_None",
       "alpha": 0.1,
       "bin": "rgb|None|1",
-      "missed": 0.08216666666666665,
-      "margin": 0.12140722053068982,
+      "missed": 0.024166666666666663,
+      "margin": 0.11693146936007885,
       "ok": true,
       "n": 1000
     }
   ],
   "validity_all_hold": true,
-  "correlated_pools": {},
-  "correlation_found": false,
+  "correlated_pools": {
+    "rgb_thermal|rgb|None|2|thermal|None|None": {
+      "n": 4405,
+      "q": 0.2,
+      "joint": 0.13030646992054484,
+      "product": 0.04000000000000001,
+      "excess": 0.09030646992054484,
+      "spearman": 0.6947823371988271
+    }
+  },
+  "correlation_found": true,
   "note": "G1 passes when scout-only CRC holds on held-out development missions in every usable bin and a correlated-miss paired pool exists; otherwise C3 becomes an ablation and occlusion data is sought before the freeze (plan v1, 7.4)"
 }

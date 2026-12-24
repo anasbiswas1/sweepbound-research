@@ -9,109 +9,108 @@
     "scout_alt_1": {
       "0.02": {
         "rgb|1|1": {
-          "n_missions": 734,
+          "n_missions": 674,
           "enough": true,
           "crc": {
-            "lambda": 0.03146,
-            "index": 53,
-            "n": 734,
-            "risk_at": 0.0018165304268846503
+            "lambda": null,
+            "index": null,
+            "n": 674,
+            "risk_at": null
           },
           "ltt": {
-            "lambda": 0.03146,
-            "index": 53,
-            "n": 734,
-            "delta": 0.05,
-            "risk_at": 0.0018165304268846505
+            "lambda": null,
+            "index": null,
+            "n": 674,
+            "delta": 0.05
           }
         },
         "rgb|1|2": {
-          "n_missions": 417,
+          "n_missions": 477,
           "enough": true,
           "crc": {
             "lambda": 20.0,
             "index": 239,
-            "n": 417,
-            "risk_at": 0.00539568345323741
+            "n": 477,
+            "risk_at": 0.0
           },
           "ltt": {
             "lambda": 20.0,
             "index": 239,
-            "n": 417,
+            "n": 477,
             "delta": 0.05,
-            "risk_at": 0.005395683453237409
+            "risk_at": 0.0
           }
         }
       },
       "0.05": {
         "rgb|1|1": {
-          "n_missions": 753,
+          "n_missions": 693,
           "enough": true,
           "crc": {
-            "lambda": 2.02451,
-            "index": 173,
-            "n": 753,
-            "risk_at": 0.04535192563081009
+            "lambda": 0.14996,
+            "index": 98,
+            "n": 693,
+            "risk_at": 0.046464646464646465
           },
           "ltt": {
-            "lambda": 0.5052,
-            "index": 133,
-            "n": 753,
+            "lambda": 0.05481,
+            "index": 69,
+            "n": 693,
             "delta": 0.05,
-            "risk_at": 0.032713590084108
+            "risk_at": 0.03143338143338144
           }
         },
         "rgb|1|2": {
-          "n_missions": 396,
+          "n_missions": 456,
           "enough": true,
           "crc": {
             "lambda": 20.0,
             "index": 239,
-            "n": 396,
-            "risk_at": 0.005471380471380471
+            "n": 456,
+            "risk_at": 0.003289473684210526
           },
           "ltt": {
             "lambda": 20.0,
             "index": 239,
-            "n": 396,
+            "n": 456,
             "delta": 0.05,
-            "risk_at": 0.0054713804713804725
+            "risk_at": 0.003289473684210526
           }
         }
       },
       "0.1": {
         "rgb|1|1": {
-          "n_missions": 753,
+          "n_missions": 697,
           "enough": true,
           "crc": {
-            "lambda": 3.07026,
-            "index": 185,
-            "n": 753,
-            "risk_at": 0.07753430721558212
+            "lambda": 7.06136,
+            "index": 209,
+            "n": 697,
+            "risk_at": 0.08589191774270682
           },
           "ltt": {
-            "lambda": 2.02451,
-            "index": 173,
-            "n": 753,
+            "lambda": 2.7667,
+            "index": 182,
+            "n": 697,
             "delta": 0.05,
-            "risk_at": 0.05739265161575919
+            "risk_at": 0.07120994739359156
           }
         },
         "rgb|1|2": {
-          "n_missions": 423,
+          "n_missions": 479,
           "enough": true,
           "crc": {
             "lambda": 20.0,
             "index": 239,
-            "n": 423,
-            "risk_at": 0.0015760441292356185
+            "n": 479,
+            "risk_at": 0.0006958942240779401
           },
           "ltt": {
             "lambda": 20.0,
             "index": 239,
-            "n": 423,
+            "n": 479,
             "delta": 0.05,
-            "risk_at": 0.0015760441292356185
+            "risk_at": 0.0006958942240779401
           }
         }
       }
@@ -122,17 +121,17 @@
           "n_missions": 1000,
           "enough": true,
           "crc": {
-            "lambda": 0.07491,
-            "index": 78,
+            "lambda": 0.31079,
+            "index": 119,
             "n": 1000,
-            "risk_at": 0.018166666666666664
+            "risk_at": 0.011666666666666664
           },
           "ltt": {
-            "lambda": 0.05875,
-            "index": 71,
+            "lambda": 0.12177,
+            "index": 92,
             "n": 1000,
             "delta": 0.05,
-            "risk_at": 0.009499999999999998
+            "risk_at": 0.007
           }
         }
       },
@@ -141,17 +140,17 @@
           "n_missions": 1000,
           "enough": true,
           "crc": {
-            "lambda": 0.16073,
-            "index": 100,
+            "lambda": 20.0,
+            "index": 239,
             "n": 1000,
-            "risk_at": 0.04666666666666666
+            "risk_at": 0.03883333333333334
           },
           "ltt": {
-            "lambda": 0.09888,
-            "index": 86,
+            "lambda": 0.47133,
+            "index": 131,
             "n": 1000,
             "delta": 0.05,
-            "risk_at": 0.03483333333333333
+            "risk_at": 0.0345
           }
         }
       },
@@ -160,17 +159,17 @@
           "n_missions": 1000,
           "enough": true,
           "crc": {
-            "lambda": 0.69041,
-            "index": 142,
+            "lambda": 20.0,
+            "index": 239,
             "n": 1000,
-            "risk_at": 0.08516666666666665
+            "risk_at": 0.03833333333333333
           },
           "ltt": {
-            "lambda": 0.30019,
-            "index": 118,
+            "lambda": 20.0,
+            "index": 239,
             "n": 1000,
             "delta": 0.05,
-            "risk_at": 0.056499999999999974
+            "risk_at": 0.03833333333333334
           }
         }
       }
