@@ -1,0 +1,184 @@
+{
+  "scout_alt_1": {
+    "C1": {
+      "0.02": {
+        "overall_missed": 0.0005,
+        "overall_ok": true,
+        "bins": {
+          "rgb|1|1": {
+            "missed": 0.0,
+            "n": 3370,
+            "margin": 0.02,
+            "ok": true
+          },
+          "rgb|1|2": {
+            "missed": 0.0014689730917078528,
+            "n": 2428,
+            "margin": 0.021146328421138307,
+            "ok": true
+          }
+        },
+        "all_bins_ok": true
+      },
+      "0.05": {
+        "overall_missed": 0.0473,
+        "overall_ok": true,
+        "bins": {
+          "rgb|1|1": {
+            "missed": 0.07826904055390702,
+            "n": 3370,
+            "margin": 0.056915028171655,
+            "ok": false
+          },
+          "rgb|1|2": {
+            "missed": 0.0014689730917078528,
+            "n": 2428,
+            "margin": 0.05114632842113831,
+            "ok": true
+          }
+        },
+        "all_bins_ok": false
+      },
+      "0.1": {
+        "overall_missed": 0.08683333333333333,
+        "overall_ok": true,
+        "bins": {
+          "rgb|1|1": {
+            "missed": 0.14375865479723046,
+            "n": 3370,
+            "margin": 0.109076181052495,
+            "ok": false
+          },
+          "rgb|1|2": {
+            "missed": 0.0014689730917078528,
+            "n": 2428,
+            "margin": 0.10114632842113831,
+            "ok": true
+          }
+        },
+        "all_bins_ok": false
+      }
+    }
+  },
+  "scout_alt_None": {
+    "C1": {
+      "0.02": {
+        "overall_missed": 0.011266666666666666,
+        "overall_ok": true,
+        "bins": {
+          "rgb|None|1": {
+            "missed": 0.007508434131490167,
+            "n": 4051,
+            "margin": 0.022025391727057003,
+            "ok": true
+          },
+          "rgb|None|2": {
+            "missed": 0.02014249951858271,
+            "n": 1731,
+            "margin": 0.025204578754242073,
+            "ok": true
+          }
+        },
+        "all_bins_ok": true
+      },
+      "0.05": {
+        "overall_missed": 0.020833333333333332,
+        "overall_ok": true,
+        "bins": {
+          "rgb|None|1": {
+            "missed": 0.017431909816506216,
+            "n": 4051,
+            "margin": 0.053039498320932285,
+            "ok": true
+          },
+          "rgb|None|2": {
+            "missed": 0.030839591758135953,
+            "n": 1731,
+            "margin": 0.05660176422269666,
+            "ok": true
+          }
+        },
+        "all_bins_ok": true
+      },
+      "0.1": {
+        "overall_missed": 0.020833333333333332,
+        "overall_ok": true,
+        "bins": {
+          "rgb|None|1": {
+            "missed": 0.017431909816506216,
+            "n": 4051,
+            "margin": 0.10303949832093229,
+            "ok": true
+          },
+          "rgb|None|2": {
+            "missed": 0.030839591758135953,
+            "n": 1731,
+            "margin": 0.10660176422269667,
+            "ok": true
+          }
+        },
+        "all_bins_ok": true
+      }
+    },
+    "C2": {
+      "sweepbound_area": 0.9287772500000001,
+      "comparator_area": 0.9041775000000002,
+      "points": 2.459974999999992,
+      "sweepbound_flight": 14088.140793732964,
+      "comparator_flight": 14376.924786545596,
+      "ok": false
+    },
+    "C3": {
+      "sweepbound_area": 0.9287772500000001,
+      "independent_area": 0.9287772500000001,
+      "area_points": 0.0,
+      "sweepbound_flight": 14088.140793732964,
+      "independent_flight": 14088.140793732964,
+      "independent_missed_recalibrated": 0.020833333333333332,
+      "independent_missed_at_sweepbound_levels": 0.020833333333333332,
+      "independent_area_at_sweepbound_levels": 0.9287772500000001,
+      "per_bin_at_sweepbound_levels": {
+        "rgb|None|1": {
+          "missed": 0.017431909816506216,
+          "n": 4051,
+          "se": 0.0015197491604661423
+        },
+        "rgb|None|2": {
+          "missed": 0.030839591758135953,
+          "n": 1731,
+          "se": 0.0033008821113483288
+        }
+      },
+      "area_ok": false,
+      "breaks_without_recalibration": false,
+      "ok": false
+    },
+    "C4": {
+      "auction_over_exact": 1.0,
+      "messages": 13.494897959183673,
+      "broadcast": 30.540816326530614,
+      "message_ratio": 0.4418643501503508,
+      "drop_missed": 0.022266666666666667,
+      "drop_ok_validity": true,
+      "area_fall_points": 0.17025000000001622,
+      "allowed_fall_points": 55.0,
+      "ok": false
+    },
+    "C5": {
+      "exceed_alpha_somewhere": {
+        "b0_visited": false,
+        "b1_assumed_pod": false,
+        "b3_fixed": false
+      },
+      "b5": {
+        "missed": 0.0265,
+        "area": 0.912308625,
+        "flight": 9588.882463029404,
+        "meets_alpha": true,
+        "more_flight_share": -0.3193649464878312,
+        "less_area_points": 1.6468625000000126
+      },
+      "ok": false
+    }
+  }
+}

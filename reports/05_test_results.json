@@ -1,0 +1,2388 @@
+{
+  "alphas": [
+    0.02,
+    0.05,
+    0.1
+  ],
+  "n_test": 5000,
+  "labels": {
+    "sweepbound": "SweepBound",
+    "scout_only": "Scout-only certificate",
+    "independent": "Independence ablation",
+    "second_pass": "Second pass by score, no paired model (C2 comparator)",
+    "sweepbound_drop": "SweepBound, one verifier lost",
+    "greedy_lowest": "B6 greedy lowest score",
+    "exact": "B7 exact allocator",
+    "single_uav": "B5 single-UAV certified planner",
+    "low_lawnmower": "B2 low-altitude lawnmower",
+    "b0_visited": "B0 visited means cleared",
+    "b1_assumed_pod": "B1 assumed POD 0.8",
+    "b1_pod_table": "B1 POD table by altitude",
+    "b3_fixed": "B3 high survey, low verification, fixed thresholds",
+    "b4_platt": "B4 Platt-type estimate, no guarantee"
+  },
+  "per_scenario": {
+    "scout_alt_1": {
+      "scout_only": {
+        "0.02": {
+          "missed": 0.0005,
+          "cleared": 0.396773375,
+          "uncleared": 0.585904625,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.00021583333333333337,
+          "missed_hi": 0.0009,
+          "missed_se": 0.00017307799166341062,
+          "verifier_load": 0.0,
+          "lambda": {
+            "rgb|1|1": null,
+            "rgb|1|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.0005,
+            "cleared": 0.396773375,
+            "uncleared": 0.585904625,
+            "found": 0.0,
+            "flight": 6482.909118944447,
+            "verifier": 0.0,
+            "looks": 0.0,
+            "empty_looks": 0.0,
+            "messages": 0.0,
+            "broadcast": 0.0,
+            "candidates": 27.7152,
+            "n": 5000,
+            "missed_lo": 0.00021583333333333337,
+            "missed_hi": 0.0009,
+            "missed_se": 0.00017307799166341062,
+            "verifier_load": 0.0,
+            "lambda": {
+              "rgb|1|1": null,
+              "rgb|1|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.0,
+              "n": 3370,
+              "se": 0.0
+            },
+            "rgb|1|2": {
+              "missed": 0.0014689730917078528,
+              "n": 2428,
+              "se": 0.0005731642105691526
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.0473,
+          "cleared": 0.8765016250000001,
+          "uncleared": 0.106176375,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.04341416666666666,
+          "missed_hi": 0.05156833333333333,
+          "missed_se": 0.002149190861656433,
+          "verifier_load": 0.0,
+          "lambda": {
+            "rgb|1|1": 0.0891,
+            "rgb|1|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.0005,
+            "cleared": 0.396773375,
+            "uncleared": 0.585904625,
+            "found": 0.0,
+            "flight": 6482.909118944447,
+            "verifier": 0.0,
+            "looks": 0.0,
+            "empty_looks": 0.0,
+            "messages": 0.0,
+            "broadcast": 0.0,
+            "candidates": 27.7152,
+            "n": 5000,
+            "missed_lo": 0.00021583333333333337,
+            "missed_hi": 0.0009,
+            "missed_se": 0.00017307799166341062,
+            "verifier_load": 0.0,
+            "lambda": {
+              "rgb|1|1": null,
+              "rgb|1|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.07826904055390702,
+              "n": 3370,
+              "se": 0.0034575140858274997
+            },
+            "rgb|1|2": {
+              "missed": 0.0014689730917078528,
+              "n": 2428,
+              "se": 0.0005731642105691526
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.08683333333333333,
+          "cleared": 0.9607008750000001,
+          "uncleared": 0.021977124999999997,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.0815,
+          "missed_hi": 0.09238416666666666,
+          "missed_se": 0.0029161095973027386,
+          "verifier_load": 0.0,
+          "lambda": {
+            "rgb|1|1": 1.82434,
+            "rgb|1|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.0741,
+            "cleared": 0.9554485,
+            "uncleared": 0.027229499999999997,
+            "found": 0.0,
+            "flight": 6482.909118944447,
+            "verifier": 0.0,
+            "looks": 0.0,
+            "empty_looks": 0.0,
+            "messages": 0.0,
+            "broadcast": 0.0,
+            "candidates": 27.7152,
+            "n": 5000,
+            "missed_lo": 0.0691825,
+            "missed_hi": 0.07903833333333332,
+            "missed_se": 0.00268409947451821,
+            "verifier_load": 0.0,
+            "lambda": {
+              "rgb|1|1": 0.85023,
+              "rgb|1|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.14375865479723046,
+              "n": 3370,
+              "se": 0.004538090526247499
+            },
+            "rgb|1|2": {
+              "missed": 0.0014689730917078528,
+              "n": 2428,
+              "se": 0.0005731642105691526
+            }
+          }
+        }
+      },
+      "b0_visited": {
+        "0.02": {
+          "missed": 0.0923,
+          "cleared": 0.965215625,
+          "uncleared": 0.017462375,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.08688083333333332,
+          "missed_hi": 0.09818583333333333,
+          "missed_se": 0.00299687697239157,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.15296735905044512,
+              "n": 3370,
+              "se": 0.004652569678670954
+            },
+            "rgb|1|2": {
+              "missed": 0.0014689730917078528,
+              "n": 2428,
+              "se": 0.0005731642105691526
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.0923,
+          "cleared": 0.965215625,
+          "uncleared": 0.017462375,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.08688083333333332,
+          "missed_hi": 0.09818583333333333,
+          "missed_se": 0.00299687697239157,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.15296735905044512,
+              "n": 3370,
+              "se": 0.004652569678670954
+            },
+            "rgb|1|2": {
+              "missed": 0.0014689730917078528,
+              "n": 2428,
+              "se": 0.0005731642105691526
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.0923,
+          "cleared": 0.965215625,
+          "uncleared": 0.017462375,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.08688083333333332,
+          "missed_hi": 0.09818583333333333,
+          "missed_se": 0.00299687697239157,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.15296735905044512,
+              "n": 3370,
+              "se": 0.004652569678670954
+            },
+            "rgb|1|2": {
+              "missed": 0.0014689730917078528,
+              "n": 2428,
+              "se": 0.0005731642105691526
+            }
+          }
+        }
+      },
+      "b1_assumed_pod": {
+        "0.02": {
+          "missed": 0.0162,
+          "cleared": 0.487051375,
+          "uncleared": 0.49562662500000004,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.013831666666666666,
+          "missed_hi": 0.01883666666666666,
+          "missed_se": 0.001329611060842464,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.028288822947576654,
+              "n": 3370,
+              "se": 0.002242501890304289
+            },
+            "rgb|1|2": {
+              "missed": 0.0,
+              "n": 2428,
+              "se": 0.0
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.03863333333333333,
+          "cleared": 0.58283125,
+          "uncleared": 0.39984675,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.03483,
+          "missed_hi": 0.043084166666666666,
+          "missed_se": 0.002008058657267092,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.06673590504451038,
+              "n": 3370,
+              "se": 0.003335955355001161
+            },
+            "rgb|1|2": {
+              "missed": 0.00020593080724876442,
+              "n": 2428,
+              "se": 0.00020593080724876442
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.07323333333333333,
+          "cleared": 0.724435625,
+          "uncleared": 0.25824237499999997,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.06806,
+          "missed_hi": 0.0785,
+          "missed_se": 0.002704924560672874,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.12281899109792284,
+              "n": 3370,
+              "se": 0.004278119394172594
+            },
+            "rgb|1|2": {
+              "missed": 0.000343218012081274,
+              "n": 2428,
+              "se": 0.00024745095748923874
+            }
+          }
+        }
+      },
+      "b1_pod_table": {
+        "0.02": {
+          "missed": 0.0162,
+          "cleared": 0.487051375,
+          "uncleared": 0.49562662500000004,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.013831666666666666,
+          "missed_hi": 0.01883666666666666,
+          "missed_se": 0.001329611060842464,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.028288822947576654,
+              "n": 3370,
+              "se": 0.002242501890304289
+            },
+            "rgb|1|2": {
+              "missed": 0.0,
+              "n": 2428,
+              "se": 0.0
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.03863333333333333,
+          "cleared": 0.58283125,
+          "uncleared": 0.39984675,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.03483,
+          "missed_hi": 0.043084166666666666,
+          "missed_se": 0.002008058657267092,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.06673590504451038,
+              "n": 3370,
+              "se": 0.003335955355001161
+            },
+            "rgb|1|2": {
+              "missed": 0.00020593080724876442,
+              "n": 2428,
+              "se": 0.00020593080724876442
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.07323333333333333,
+          "cleared": 0.724435625,
+          "uncleared": 0.25824237499999997,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.06806,
+          "missed_hi": 0.0785,
+          "missed_se": 0.002704924560672874,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.12281899109792284,
+              "n": 3370,
+              "se": 0.004278119394172594
+            },
+            "rgb|1|2": {
+              "missed": 0.000343218012081274,
+              "n": 2428,
+              "se": 0.00024745095748923874
+            }
+          }
+        }
+      },
+      "b4_platt": {
+        "0.02": {
+          "missed": 0.07986666666666667,
+          "cleared": 0.9590876250000001,
+          "uncleared": 0.023590375,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.07476666666666666,
+          "missed_hi": 0.08507166666666666,
+          "missed_se": 0.0027919009549388454,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.1325618199802176,
+              "n": 3370,
+              "se": 0.004387903606252144
+            },
+            "rgb|1|2": {
+              "missed": 0.0014689730917078528,
+              "n": 2428,
+              "se": 0.0005731642105691526
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.09356666666666665,
+          "cleared": 0.9664362499999999,
+          "uncleared": 0.016241750000000003,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.0880825,
+          "missed_hi": 0.09965083333333333,
+          "missed_se": 0.0030163974019039325,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.1551632047477745,
+              "n": 3370,
+              "se": 0.004680272301854418
+            },
+            "rgb|1|2": {
+              "missed": 0.0014689730917078528,
+              "n": 2428,
+              "se": 0.0005731642105691526
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.10323333333333333,
+          "cleared": 0.9717099999999999,
+          "uncleared": 0.010968,
+          "found": 0.0,
+          "flight": 6482.909118944447,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 27.7152,
+          "n": 5000,
+          "missed_lo": 0.09768249999999999,
+          "missed_hi": 0.1095,
+          "missed_se": 0.003159204313139023,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|1|1": {
+              "missed": 0.1714540059347181,
+              "n": 3370,
+              "se": 0.004874659971328495
+            },
+            "rgb|1|2": {
+              "missed": 0.0014689730917078528,
+              "n": 2428,
+              "se": 0.0005731642105691526
+            }
+          }
+        }
+      }
+    },
+    "scout_alt_None": {
+      "scout_only": {
+        "0.02": {
+          "missed": 0.011266666666666666,
+          "cleared": 0.744113,
+          "uncleared": 0.1946235,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.0092825,
+          "missed_hi": 0.013366666666666666,
+          "missed_se": 0.0010631999241985314,
+          "verifier_load": 0.0,
+          "lambda": {
+            "rgb|None|1": 0.08606,
+            "rgb|None|2": 0.54151
+          },
+          "ltt": {
+            "missed": 0.0053,
+            "cleared": 0.5880991250000001,
+            "uncleared": 0.350637375,
+            "found": 0.0,
+            "flight": 4800.0,
+            "verifier": 0.0,
+            "looks": 0.0,
+            "empty_looks": 0.0,
+            "messages": 0.0,
+            "broadcast": 0.0,
+            "candidates": 98.0216,
+            "n": 5000,
+            "missed_lo": 0.003949166666666667,
+            "missed_hi": 0.007,
+            "missed_se": 0.0007645252773976516,
+            "verifier_load": 0.0,
+            "lambda": {
+              "rgb|None|1": 0.02224,
+              "rgb|None|2": 0.1136
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.007508434131490167,
+              "n": 4051,
+              "se": 0.0010126958635285005
+            },
+            "rgb|None|2": {
+              "missed": 0.02014249951858271,
+              "n": 1731,
+              "se": 0.002602289377121037
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.0235,
+          "cleared": 0.8468267500000002,
+          "uncleared": 0.09190975,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.0206825,
+          "missed_hi": 0.026366666666666667,
+          "missed_se": 0.0014944330026244736,
+          "verifier_load": 0.0,
+          "lambda": {
+            "rgb|None|1": 0.52304,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.0161,
+            "cleared": 0.8066092499999999,
+            "uncleared": 0.13212725,
+            "found": 0.0,
+            "flight": 4800.0,
+            "verifier": 0.0,
+            "looks": 0.0,
+            "empty_looks": 0.0,
+            "messages": 0.0,
+            "broadcast": 0.0,
+            "candidates": 98.0216,
+            "n": 5000,
+            "missed_lo": 0.01373,
+            "missed_hi": 0.018833333333333334,
+            "missed_se": 0.001230453720717411,
+            "verifier_load": 0.0,
+            "lambda": {
+              "rgb|None|1": 0.33312,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.02088784662223319,
+              "n": 4051,
+              "se": 0.001637565611005224
+            },
+            "rgb|None|2": {
+              "missed": 0.030839591758135953,
+              "n": 1731,
+              "se": 0.0033008821113483288
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.02753333333333333,
+          "cleared": 0.9131907500000002,
+          "uncleared": 0.02554575,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.024247499999999998,
+          "missed_hi": 0.03066666666666666,
+          "missed_se": 0.0016268651532730903,
+          "verifier_load": 0.0,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.02753333333333333,
+            "cleared": 0.9131907500000002,
+            "uncleared": 0.02554575,
+            "found": 0.0,
+            "flight": 4800.0,
+            "verifier": 0.0,
+            "looks": 0.0,
+            "empty_looks": 0.0,
+            "messages": 0.0,
+            "broadcast": 0.0,
+            "candidates": 98.0216,
+            "n": 5000,
+            "missed_lo": 0.024247499999999998,
+            "missed_hi": 0.03066666666666666,
+            "missed_se": 0.0016268651532730903,
+            "verifier_load": 0.0,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.026248662881593023,
+              "n": 4051,
+              "se": 0.0018428702893689337
+            },
+            "rgb|None|2": {
+              "missed": 0.030839591758135953,
+              "n": 1731,
+              "se": 0.0033008821113483288
+            }
+          }
+        }
+      },
+      "sweepbound": {
+        "0.02": {
+          "missed": 0.011266666666666666,
+          "cleared": 0.774820375,
+          "uncleared": 0.15724325,
+          "found": 0.9521,
+          "flight": 14088.140793732964,
+          "verifier": 9288.140793732964,
+          "looks": 194.8662,
+          "empty_looks": 191.6036,
+          "messages": 555.7038,
+          "broadcast": 20353.0186,
+          "candidates": 108.6982,
+          "n": 5000,
+          "missed_lo": 0.0092825,
+          "missed_hi": 0.013366666666666666,
+          "missed_se": 0.0010631999241985314,
+          "verifier_load": 0.9832572298325722,
+          "lambda": {
+            "rgb|None|1": 0.08606,
+            "rgb|None|2": 0.54151
+          },
+          "ltt": {
+            "missed": 0.0053,
+            "cleared": 0.61783975,
+            "uncleared": 0.314223875,
+            "found": 0.9521,
+            "flight": 14088.140793732964,
+            "verifier": 9288.140793732964,
+            "looks": 194.8662,
+            "empty_looks": 191.6036,
+            "messages": 555.7038,
+            "broadcast": 20353.0186,
+            "candidates": 108.6982,
+            "n": 5000,
+            "missed_lo": 0.003949166666666667,
+            "missed_hi": 0.007,
+            "missed_se": 0.0007645252773976516,
+            "verifier_load": 0.9832572298325722,
+            "lambda": {
+              "rgb|None|1": 0.02224,
+              "rgb|None|2": 0.1136
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.007508434131490167,
+              "n": 4051,
+              "se": 0.0010126958635285005
+            },
+            "rgb|None|2": {
+              "missed": 0.02014249951858271,
+              "n": 1731,
+              "se": 0.002602289377121037
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.020833333333333332,
+          "cleared": 0.9287772500000001,
+          "uncleared": 0.003286375,
+          "found": 0.9521,
+          "flight": 14088.140793732964,
+          "verifier": 9288.140793732964,
+          "looks": 194.8662,
+          "empty_looks": 191.6036,
+          "messages": 555.7038,
+          "broadcast": 20353.0186,
+          "candidates": 108.6982,
+          "n": 5000,
+          "missed_lo": 0.01813333333333333,
+          "missed_hi": 0.023917499999999998,
+          "missed_se": 0.0014146987300204825,
+          "verifier_load": 0.9832572298325722,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.020833333333333332,
+            "cleared": 0.926720375,
+            "uncleared": 0.005343250000000001,
+            "found": 0.9521,
+            "flight": 14088.140793732964,
+            "verifier": 9288.140793732964,
+            "looks": 194.8662,
+            "empty_looks": 191.6036,
+            "messages": 555.7038,
+            "broadcast": 20353.0186,
+            "candidates": 108.6982,
+            "n": 5000,
+            "missed_lo": 0.01813333333333333,
+            "missed_hi": 0.023917499999999998,
+            "missed_se": 0.0014146987300204825,
+            "verifier_load": 0.9832572298325722,
+            "lambda": {
+              "rgb|None|1": 1.58789,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.017431909816506216,
+              "n": 4051,
+              "se": 0.0015197491604661423
+            },
+            "rgb|None|2": {
+              "missed": 0.030839591758135953,
+              "n": 1731,
+              "se": 0.0033008821113483288
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.020833333333333332,
+          "cleared": 0.9287772500000001,
+          "uncleared": 0.003286375,
+          "found": 0.9521,
+          "flight": 14088.140793732964,
+          "verifier": 9288.140793732964,
+          "looks": 194.8662,
+          "empty_looks": 191.6036,
+          "messages": 555.7038,
+          "broadcast": 20353.0186,
+          "candidates": 108.6982,
+          "n": 5000,
+          "missed_lo": 0.01813333333333333,
+          "missed_hi": 0.023917499999999998,
+          "missed_se": 0.0014146987300204825,
+          "verifier_load": 0.9832572298325722,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.020833333333333332,
+            "cleared": 0.9287772500000001,
+            "uncleared": 0.003286375,
+            "found": 0.9521,
+            "flight": 14088.140793732964,
+            "verifier": 9288.140793732964,
+            "looks": 194.8662,
+            "empty_looks": 191.6036,
+            "messages": 555.7038,
+            "broadcast": 20353.0186,
+            "candidates": 108.6982,
+            "n": 5000,
+            "missed_lo": 0.01813333333333333,
+            "missed_hi": 0.023917499999999998,
+            "missed_se": 0.0014146987300204825,
+            "verifier_load": 0.9832572298325722,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.017431909816506216,
+              "n": 4051,
+              "se": 0.0015197491604661423
+            },
+            "rgb|None|2": {
+              "missed": 0.030839591758135953,
+              "n": 1731,
+              "se": 0.0033008821113483288
+            }
+          }
+        }
+      },
+      "independent": {
+        "0.02": {
+          "missed": 0.011266666666666666,
+          "cleared": 0.774820375,
+          "uncleared": 0.15724325,
+          "found": 0.9521,
+          "flight": 14088.140793732964,
+          "verifier": 9288.140793732964,
+          "looks": 194.8662,
+          "empty_looks": 191.6036,
+          "messages": 555.7038,
+          "broadcast": 20353.0186,
+          "candidates": 108.6982,
+          "n": 5000,
+          "missed_lo": 0.0092825,
+          "missed_hi": 0.013366666666666666,
+          "missed_se": 0.0010631999241985314,
+          "verifier_load": 0.9832572298325722,
+          "lambda": {
+            "rgb|None|1": 0.08606,
+            "rgb|None|2": 0.54151
+          },
+          "ltt": {
+            "missed": 0.0053,
+            "cleared": 0.594936125,
+            "uncleared": 0.33712749999999997,
+            "found": 0.9521,
+            "flight": 14088.140793732964,
+            "verifier": 9288.140793732964,
+            "looks": 194.8662,
+            "empty_looks": 191.6036,
+            "messages": 555.7038,
+            "broadcast": 20353.0186,
+            "candidates": 108.6982,
+            "n": 5000,
+            "missed_lo": 0.003949166666666667,
+            "missed_hi": 0.007,
+            "missed_se": 0.0007645252773976516,
+            "verifier_load": 0.9832572298325722,
+            "lambda": {
+              "rgb|None|1": 0.02224,
+              "rgb|None|2": 0.1136
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.007508434131490167,
+              "n": 4051,
+              "se": 0.0010126958635285005
+            },
+            "rgb|None|2": {
+              "missed": 0.02014249951858271,
+              "n": 1731,
+              "se": 0.002602289377121037
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.020833333333333332,
+          "cleared": 0.9287772500000001,
+          "uncleared": 0.003286375,
+          "found": 0.9521,
+          "flight": 14088.140793732964,
+          "verifier": 9288.140793732964,
+          "looks": 194.8662,
+          "empty_looks": 191.6036,
+          "messages": 555.7038,
+          "broadcast": 20353.0186,
+          "candidates": 108.6982,
+          "n": 5000,
+          "missed_lo": 0.01813333333333333,
+          "missed_hi": 0.023917499999999998,
+          "missed_se": 0.0014146987300204825,
+          "verifier_load": 0.9832572298325722,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.016799999999999995,
+            "cleared": 0.850640375,
+            "uncleared": 0.08142325,
+            "found": 0.9521,
+            "flight": 14088.140793732964,
+            "verifier": 9288.140793732964,
+            "looks": 194.8662,
+            "empty_looks": 191.6036,
+            "messages": 555.7038,
+            "broadcast": 20353.0186,
+            "candidates": 108.6982,
+            "n": 5000,
+            "missed_lo": 0.014449166666666666,
+            "missed_hi": 0.0196175,
+            "missed_se": 0.0012567511449143795,
+            "verifier_load": 0.9832572298325722,
+            "lambda": {
+              "rgb|None|1": 0.52304,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.017431909816506216,
+              "n": 4051,
+              "se": 0.0015197491604661423
+            },
+            "rgb|None|2": {
+              "missed": 0.030839591758135953,
+              "n": 1731,
+              "se": 0.0033008821113483288
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.020833333333333332,
+          "cleared": 0.9287772500000001,
+          "uncleared": 0.003286375,
+          "found": 0.9521,
+          "flight": 14088.140793732964,
+          "verifier": 9288.140793732964,
+          "looks": 194.8662,
+          "empty_looks": 191.6036,
+          "messages": 555.7038,
+          "broadcast": 20353.0186,
+          "candidates": 108.6982,
+          "n": 5000,
+          "missed_lo": 0.01813333333333333,
+          "missed_hi": 0.023917499999999998,
+          "missed_se": 0.0014146987300204825,
+          "verifier_load": 0.9832572298325722,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.020833333333333332,
+            "cleared": 0.9287772500000001,
+            "uncleared": 0.003286375,
+            "found": 0.9521,
+            "flight": 14088.140793732964,
+            "verifier": 9288.140793732964,
+            "looks": 194.8662,
+            "empty_looks": 191.6036,
+            "messages": 555.7038,
+            "broadcast": 20353.0186,
+            "candidates": 108.6982,
+            "n": 5000,
+            "missed_lo": 0.01813333333333333,
+            "missed_hi": 0.023917499999999998,
+            "missed_se": 0.0014146987300204825,
+            "verifier_load": 0.9832572298325722,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.017431909816506216,
+              "n": 4051,
+              "se": 0.0015197491604661423
+            },
+            "rgb|None|2": {
+              "missed": 0.030839591758135953,
+              "n": 1731,
+              "se": 0.0033008821113483288
+            }
+          }
+        }
+      },
+      "second_pass": {
+        "0.02": {
+          "missed": 0.008466666666666666,
+          "cleared": 0.7542832500000001,
+          "uncleared": 0.17536687499999998,
+          "found": 0.9350666666666666,
+          "flight": 14376.924786545596,
+          "verifier": 9576.924786545596,
+          "looks": 230.9968,
+          "empty_looks": 227.7914,
+          "messages": 670.414,
+          "broadcast": 61298.1734,
+          "candidates": 112.5598,
+          "n": 5000,
+          "missed_lo": 0.0067,
+          "missed_hi": 0.01032083333333333,
+          "missed_se": 0.0009598973628759056,
+          "verifier_load": 0.986123617296863,
+          "lambda": {
+            "rgb|None|1": 0.08606,
+            "rgb|None|2": 0.54151
+          },
+          "ltt": {
+            "missed": 0.0053,
+            "cleared": 0.602745375,
+            "uncleared": 0.32690475,
+            "found": 0.9350666666666666,
+            "flight": 14376.924786545596,
+            "verifier": 9576.924786545596,
+            "looks": 230.9968,
+            "empty_looks": 227.7914,
+            "messages": 670.414,
+            "broadcast": 61298.1734,
+            "candidates": 112.5598,
+            "n": 5000,
+            "missed_lo": 0.003949166666666667,
+            "missed_hi": 0.007,
+            "missed_se": 0.0007645252773976516,
+            "verifier_load": 0.986123617296863,
+            "lambda": {
+              "rgb|None|1": 0.02224,
+              "rgb|None|2": 0.1136
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.007508434131490167,
+              "n": 4051,
+              "se": 0.0010126958635285005
+            },
+            "rgb|None|2": {
+              "missed": 0.009743886000385135,
+              "n": 1731,
+              "se": 0.0019171111183335257
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.020766666666666666,
+          "cleared": 0.9041775000000002,
+          "uncleared": 0.025472625000000002,
+          "found": 0.9350666666666666,
+          "flight": 14376.924786545596,
+          "verifier": 9576.924786545596,
+          "looks": 230.9968,
+          "empty_looks": 227.7914,
+          "messages": 670.414,
+          "broadcast": 61298.1734,
+          "candidates": 112.5598,
+          "n": 5000,
+          "missed_lo": 0.018298333333333333,
+          "missed_hi": 0.023517499999999997,
+          "missed_se": 0.0014219462982630242,
+          "verifier_load": 0.986123617296863,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.013333333333333334,
+            "cleared": 0.85924025,
+            "uncleared": 0.070409875,
+            "found": 0.9350666666666666,
+            "flight": 14376.924786545596,
+            "verifier": 9576.924786545596,
+            "looks": 230.9968,
+            "empty_looks": 227.7914,
+            "messages": 670.414,
+            "broadcast": 61298.1734,
+            "candidates": 112.5598,
+            "n": 5000,
+            "missed_lo": 0.011266666666666666,
+            "missed_hi": 0.015585833333333332,
+            "missed_se": 0.0011383385781476687,
+            "verifier_load": 0.986123617296863,
+            "lambda": {
+              "rgb|None|1": 0.33312,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.020928988727063277,
+              "n": 4051,
+              "se": 0.0016379528146140208
+            },
+            "rgb|None|2": {
+              "missed": 0.020537261698440206,
+              "n": 1731,
+              "se": 0.002806984694776
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.020766666666666666,
+          "cleared": 0.9041775000000002,
+          "uncleared": 0.025472625000000002,
+          "found": 0.9350666666666666,
+          "flight": 14376.924786545596,
+          "verifier": 9576.924786545596,
+          "looks": 230.9968,
+          "empty_looks": 227.7914,
+          "messages": 670.414,
+          "broadcast": 61298.1734,
+          "candidates": 112.5598,
+          "n": 5000,
+          "missed_lo": 0.018298333333333333,
+          "missed_hi": 0.023517499999999997,
+          "missed_se": 0.0014219462982630242,
+          "verifier_load": 0.986123617296863,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.020766666666666666,
+            "cleared": 0.9041775000000002,
+            "uncleared": 0.025472625000000002,
+            "found": 0.9350666666666666,
+            "flight": 14376.924786545596,
+            "verifier": 9576.924786545596,
+            "looks": 230.9968,
+            "empty_looks": 227.7914,
+            "messages": 670.414,
+            "broadcast": 61298.1734,
+            "candidates": 112.5598,
+            "n": 5000,
+            "missed_lo": 0.018298333333333333,
+            "missed_hi": 0.023517499999999997,
+            "missed_se": 0.0014219462982630242,
+            "verifier_load": 0.986123617296863,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.020928988727063277,
+              "n": 4051,
+              "se": 0.0016379528146140208
+            },
+            "rgb|None|2": {
+              "missed": 0.020537261698440206,
+              "n": 1731,
+              "se": 0.002806984694776
+            }
+          }
+        }
+      },
+      "greedy_lowest": {
+        "0.02": {
+          "missed": 0.008533333333333334,
+          "cleared": 0.7976215,
+          "uncleared": 0.132028625,
+          "found": 0.9350666666666666,
+          "flight": 14376.924786545596,
+          "verifier": 9576.924786545596,
+          "looks": 230.9968,
+          "empty_looks": 227.7914,
+          "messages": 670.414,
+          "broadcast": 61298.1734,
+          "candidates": 112.5598,
+          "n": 5000,
+          "missed_lo": 0.006715833333333333,
+          "missed_hi": 0.010401666666666665,
+          "missed_se": 0.0009609364713666678,
+          "verifier_load": 0.986123617296863,
+          "lambda": {
+            "rgb|None|1": 0.08606,
+            "rgb|None|2": 0.54151
+          },
+          "ltt": {
+            "missed": 0.0053,
+            "cleared": 0.603154375,
+            "uncleared": 0.32649575,
+            "found": 0.9350666666666666,
+            "flight": 14376.924786545596,
+            "verifier": 9576.924786545596,
+            "looks": 230.9968,
+            "empty_looks": 227.7914,
+            "messages": 670.414,
+            "broadcast": 61298.1734,
+            "candidates": 112.5598,
+            "n": 5000,
+            "missed_lo": 0.003949166666666667,
+            "missed_hi": 0.007,
+            "missed_se": 0.0007645252773976516,
+            "verifier_load": 0.986123617296863,
+            "lambda": {
+              "rgb|None|1": 0.02224,
+              "rgb|None|2": 0.1136
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.007508434131490167,
+              "n": 4051,
+              "se": 0.0010126958635285005
+            },
+            "rgb|None|2": {
+              "missed": 0.009936452917388794,
+              "n": 1731,
+              "se": 0.001921373503669277
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.020766666666666666,
+          "cleared": 0.9041747500000001,
+          "uncleared": 0.025475374999999998,
+          "found": 0.9350666666666666,
+          "flight": 14376.924786545596,
+          "verifier": 9576.924786545596,
+          "looks": 230.9968,
+          "empty_looks": 227.7914,
+          "messages": 670.414,
+          "broadcast": 61298.1734,
+          "candidates": 112.5598,
+          "n": 5000,
+          "missed_lo": 0.018298333333333333,
+          "missed_hi": 0.023517499999999997,
+          "missed_se": 0.0014219462982630242,
+          "verifier_load": 0.986123617296863,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.013333333333333334,
+            "cleared": 0.859197125,
+            "uncleared": 0.070453,
+            "found": 0.9350666666666666,
+            "flight": 14376.924786545596,
+            "verifier": 9576.924786545596,
+            "looks": 230.9968,
+            "empty_looks": 227.7914,
+            "messages": 670.414,
+            "broadcast": 61298.1734,
+            "candidates": 112.5598,
+            "n": 5000,
+            "missed_lo": 0.011266666666666666,
+            "missed_hi": 0.015585833333333332,
+            "missed_se": 0.0011383385781476687,
+            "verifier_load": 0.986123617296863,
+            "lambda": {
+              "rgb|None|1": 0.33312,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.020928988727063277,
+              "n": 4051,
+              "se": 0.0016379528146140208
+            },
+            "rgb|None|2": {
+              "missed": 0.020537261698440206,
+              "n": 1731,
+              "se": 0.002806984694776
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.020766666666666666,
+          "cleared": 0.9041747500000001,
+          "uncleared": 0.025475374999999998,
+          "found": 0.9350666666666666,
+          "flight": 14376.924786545596,
+          "verifier": 9576.924786545596,
+          "looks": 230.9968,
+          "empty_looks": 227.7914,
+          "messages": 670.414,
+          "broadcast": 61298.1734,
+          "candidates": 112.5598,
+          "n": 5000,
+          "missed_lo": 0.018298333333333333,
+          "missed_hi": 0.023517499999999997,
+          "missed_se": 0.0014219462982630242,
+          "verifier_load": 0.986123617296863,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.020766666666666666,
+            "cleared": 0.9041747500000001,
+            "uncleared": 0.025475374999999998,
+            "found": 0.9350666666666666,
+            "flight": 14376.924786545596,
+            "verifier": 9576.924786545596,
+            "looks": 230.9968,
+            "empty_looks": 227.7914,
+            "messages": 670.414,
+            "broadcast": 61298.1734,
+            "candidates": 112.5598,
+            "n": 5000,
+            "missed_lo": 0.018298333333333333,
+            "missed_hi": 0.023517499999999997,
+            "missed_se": 0.0014219462982630242,
+            "verifier_load": 0.986123617296863,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.020928988727063277,
+              "n": 4051,
+              "se": 0.0016379528146140208
+            },
+            "rgb|None|2": {
+              "missed": 0.020537261698440206,
+              "n": 1731,
+              "se": 0.002806984694776
+            }
+          }
+        }
+      },
+      "single_uav": {
+        "0.02": {
+          "missed": 0.0109,
+          "cleared": 0.7452856249999998,
+          "uncleared": 0.192537875,
+          "found": 0.9257333333333334,
+          "flight": 9588.882463029404,
+          "verifier": 4788.882463029404,
+          "looks": 110.7466,
+          "empty_looks": 107.5726,
+          "messages": 221.4932,
+          "broadcast": 8362.7202,
+          "candidates": 99.4824,
+          "n": 5000,
+          "missed_lo": 0.0089,
+          "missed_hi": 0.013050833333333331,
+          "missed_se": 0.0010423316607770347,
+          "verifier_load": 0.9713399779316024,
+          "lambda": {
+            "rgb|None|1": 0.08606,
+            "rgb|None|2": 0.54151
+          },
+          "ltt": {
+            "missed": 0.0053,
+            "cleared": 0.588993125,
+            "uncleared": 0.348830375,
+            "found": 0.9257333333333334,
+            "flight": 9588.882463029404,
+            "verifier": 4788.882463029404,
+            "looks": 110.7466,
+            "empty_looks": 107.5726,
+            "messages": 221.4932,
+            "broadcast": 8362.7202,
+            "candidates": 99.4824,
+            "n": 5000,
+            "missed_lo": 0.003949166666666667,
+            "missed_hi": 0.007,
+            "missed_se": 0.0007645252773976516,
+            "verifier_load": 0.9713399779316024,
+            "lambda": {
+              "rgb|None|1": 0.02224,
+              "rgb|None|2": 0.1136
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.007508434131490167,
+              "n": 4051,
+              "se": 0.0010126958635285005
+            },
+            "rgb|None|2": {
+              "missed": 0.019025611399961485,
+              "n": 1731,
+              "se": 0.0025307394992217258
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.0265,
+          "cleared": 0.912308625,
+          "uncleared": 0.025514875,
+          "found": 0.9257333333333334,
+          "flight": 9588.882463029404,
+          "verifier": 4788.882463029404,
+          "looks": 110.7466,
+          "empty_looks": 107.5726,
+          "messages": 221.4932,
+          "broadcast": 8362.7202,
+          "candidates": 99.4824,
+          "n": 5000,
+          "missed_lo": 0.023414166666666666,
+          "missed_hi": 0.02975083333333333,
+          "missed_se": 0.001587817793129913,
+          "verifier_load": 0.9713399779316024,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.015733333333333332,
+            "cleared": 0.8124295,
+            "uncleared": 0.125394,
+            "found": 0.9257333333333334,
+            "flight": 9588.882463029404,
+            "verifier": 4788.882463029404,
+            "looks": 110.7466,
+            "empty_looks": 107.5726,
+            "messages": 221.4932,
+            "broadcast": 8362.7202,
+            "candidates": 99.4824,
+            "n": 5000,
+            "missed_lo": 0.0134,
+            "missed_hi": 0.0185,
+            "missed_se": 0.0012127599110148708,
+            "verifier_load": 0.9713399779316024,
+            "lambda": {
+              "rgb|None|1": 0.33312,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.025368221838229243,
+              "n": 4051,
+              "se": 0.001805160167809303
+            },
+            "rgb|None|2": {
+              "missed": 0.029722703639514732,
+              "n": 1731,
+              "se": 0.0032469011704439193
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.0265,
+          "cleared": 0.912308625,
+          "uncleared": 0.025514875,
+          "found": 0.9257333333333334,
+          "flight": 9588.882463029404,
+          "verifier": 4788.882463029404,
+          "looks": 110.7466,
+          "empty_looks": 107.5726,
+          "messages": 221.4932,
+          "broadcast": 8362.7202,
+          "candidates": 99.4824,
+          "n": 5000,
+          "missed_lo": 0.023414166666666666,
+          "missed_hi": 0.02975083333333333,
+          "missed_se": 0.001587817793129913,
+          "verifier_load": 0.9713399779316024,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.0265,
+            "cleared": 0.912308625,
+            "uncleared": 0.025514875,
+            "found": 0.9257333333333334,
+            "flight": 9588.882463029404,
+            "verifier": 4788.882463029404,
+            "looks": 110.7466,
+            "empty_looks": 107.5726,
+            "messages": 221.4932,
+            "broadcast": 8362.7202,
+            "candidates": 99.4824,
+            "n": 5000,
+            "missed_lo": 0.023414166666666666,
+            "missed_hi": 0.02975083333333333,
+            "missed_se": 0.001587817793129913,
+            "verifier_load": 0.9713399779316024,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.025368221838229243,
+              "n": 4051,
+              "se": 0.001805160167809303
+            },
+            "rgb|None|2": {
+              "missed": 0.029722703639514732,
+              "n": 1731,
+              "se": 0.0032469011704439193
+            }
+          }
+        }
+      },
+      "low_lawnmower": {
+        "0.02": {
+          "missed": 0.5259,
+          "cleared": 0.8846893749999999,
+          "uncleared": 0.005622625000000001,
+          "found": 0.4700333333333333,
+          "flight": 12800.0,
+          "verifier": 12800.0,
+          "looks": 1600.0,
+          "empty_looks": 1596.6672,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 175.5008,
+          "n": 5000,
+          "missed_lo": 0.516765,
+          "missed_hi": 0.5355208333333333,
+          "missed_se": 0.005003638759515189,
+          "verifier_load": 0.997917,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 0.0891
+          },
+          "ltt": {
+            "missed": 0.4918333333333333,
+            "cleared": 0.8462782499999999,
+            "uncleared": 0.044033749999999997,
+            "found": 0.4700333333333333,
+            "flight": 12800.0,
+            "verifier": 12800.0,
+            "looks": 1600.0,
+            "empty_looks": 1596.6672,
+            "messages": 0.0,
+            "broadcast": 0.0,
+            "candidates": 175.5008,
+            "n": 5000,
+            "missed_lo": 0.48223166666666667,
+            "missed_hi": 0.5017525,
+            "missed_se": 0.005035822752147567,
+            "verifier_load": 0.997917,
+            "lambda": {
+              "rgb|None|1": 0.0891,
+              "rgb|None|2": 0.06298
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.5266065991936147,
+              "n": 4051,
+              "se": 0.005731022989928836
+            },
+            "rgb|None|2": {
+              "missed": 0.5133834007317544,
+              "n": 1731,
+              "se": 0.009711567716882507
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.5299666666666667,
+          "cleared": 0.8903119999999999,
+          "uncleared": 0.0,
+          "found": 0.4700333333333333,
+          "flight": 12800.0,
+          "verifier": 12800.0,
+          "looks": 1600.0,
+          "empty_looks": 1596.6672,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 175.5008,
+          "n": 5000,
+          "missed_lo": 0.5205491666666666,
+          "missed_hi": 0.5394891666666667,
+          "missed_se": 0.0049999844190817665,
+          "verifier_load": 0.997917,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.5299666666666667,
+            "cleared": 0.8903119999999999,
+            "uncleared": 0.0,
+            "found": 0.4700333333333333,
+            "flight": 12800.0,
+            "verifier": 12800.0,
+            "looks": 1600.0,
+            "empty_looks": 1596.6672,
+            "messages": 0.0,
+            "broadcast": 0.0,
+            "candidates": 175.5008,
+            "n": 5000,
+            "missed_lo": 0.5205491666666666,
+            "missed_hi": 0.5394891666666667,
+            "missed_se": 0.0049999844190817665,
+            "verifier_load": 0.997917,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.5266065991936147,
+              "n": 4051,
+              "se": 0.005731022989928836
+            },
+            "rgb|None|2": {
+              "missed": 0.5306085114577316,
+              "n": 1731,
+              "se": 0.009675697780839194
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.5299666666666667,
+          "cleared": 0.8903119999999999,
+          "uncleared": 0.0,
+          "found": 0.4700333333333333,
+          "flight": 12800.0,
+          "verifier": 12800.0,
+          "looks": 1600.0,
+          "empty_looks": 1596.6672,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 175.5008,
+          "n": 5000,
+          "missed_lo": 0.5205491666666666,
+          "missed_hi": 0.5394891666666667,
+          "missed_se": 0.0049999844190817665,
+          "verifier_load": 0.997917,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.5299666666666667,
+            "cleared": 0.8903119999999999,
+            "uncleared": 0.0,
+            "found": 0.4700333333333333,
+            "flight": 12800.0,
+            "verifier": 12800.0,
+            "looks": 1600.0,
+            "empty_looks": 1596.6672,
+            "messages": 0.0,
+            "broadcast": 0.0,
+            "candidates": 175.5008,
+            "n": 5000,
+            "missed_lo": 0.5205491666666666,
+            "missed_hi": 0.5394891666666667,
+            "missed_se": 0.0049999844190817665,
+            "verifier_load": 0.997917,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.5266065991936147,
+              "n": 4051,
+              "se": 0.005731022989928836
+            },
+            "rgb|None|2": {
+              "missed": 0.5306085114577316,
+              "n": 1731,
+              "se": 0.009675697780839194
+            }
+          }
+        }
+      },
+      "b3_fixed": {
+        "0.02": {
+          "missed": 0.020233333333333332,
+          "cleared": 0.8969216250000002,
+          "uncleared": 0.039302125,
+          "found": 0.9438333333333332,
+          "flight": 14379.79986569894,
+          "verifier": 9579.799865698942,
+          "looks": 134.0244,
+          "empty_looks": 130.7872,
+          "messages": 398.443,
+          "broadcast": 25288.388,
+          "candidates": 102.042,
+          "n": 5000,
+          "missed_lo": 0.01739833333333333,
+          "missed_hi": 0.0231,
+          "missed_se": 0.0013903069731483065,
+          "verifier_load": 0.9758461892013693,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.01865383032995968,
+              "n": 4051,
+              "se": 0.0015568726989786414
+            },
+            "rgb|None|2": {
+              "missed": 0.02434045830926247,
+              "n": 1731,
+              "se": 0.00287766183330117
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.020233333333333332,
+          "cleared": 0.8969216250000002,
+          "uncleared": 0.039302125,
+          "found": 0.9438333333333332,
+          "flight": 14379.79986569894,
+          "verifier": 9579.799865698942,
+          "looks": 134.0244,
+          "empty_looks": 130.7872,
+          "messages": 398.443,
+          "broadcast": 25288.388,
+          "candidates": 102.042,
+          "n": 5000,
+          "missed_lo": 0.01739833333333333,
+          "missed_hi": 0.0231,
+          "missed_se": 0.0013903069731483065,
+          "verifier_load": 0.9758461892013693,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.01865383032995968,
+              "n": 4051,
+              "se": 0.0015568726989786414
+            },
+            "rgb|None|2": {
+              "missed": 0.02434045830926247,
+              "n": 1731,
+              "se": 0.00287766183330117
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.020233333333333332,
+          "cleared": 0.8969216250000002,
+          "uncleared": 0.039302125,
+          "found": 0.9438333333333332,
+          "flight": 14379.79986569894,
+          "verifier": 9579.799865698942,
+          "looks": 134.0244,
+          "empty_looks": 130.7872,
+          "messages": 398.443,
+          "broadcast": 25288.388,
+          "candidates": 102.042,
+          "n": 5000,
+          "missed_lo": 0.01739833333333333,
+          "missed_hi": 0.0231,
+          "missed_se": 0.0013903069731483065,
+          "verifier_load": 0.9758461892013693,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.01865383032995968,
+              "n": 4051,
+              "se": 0.0015568726989786414
+            },
+            "rgb|None|2": {
+              "missed": 0.02434045830926247,
+              "n": 1731,
+              "se": 0.00287766183330117
+            }
+          }
+        }
+      },
+      "b0_visited": {
+        "0.02": {
+          "missed": 0.020233333333333332,
+          "cleared": 0.878146875,
+          "uncleared": 0.060589625,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.01739833333333333,
+          "missed_hi": 0.0231,
+          "missed_se": 0.0013903069731483065,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.01865383032995968,
+              "n": 4051,
+              "se": 0.0015568726989786414
+            },
+            "rgb|None|2": {
+              "missed": 0.02434045830926247,
+              "n": 1731,
+              "se": 0.00287766183330117
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.020233333333333332,
+          "cleared": 0.878146875,
+          "uncleared": 0.060589625,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.01739833333333333,
+          "missed_hi": 0.0231,
+          "missed_se": 0.0013903069731483065,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.01865383032995968,
+              "n": 4051,
+              "se": 0.0015568726989786414
+            },
+            "rgb|None|2": {
+              "missed": 0.02434045830926247,
+              "n": 1731,
+              "se": 0.00287766183330117
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.020233333333333332,
+          "cleared": 0.878146875,
+          "uncleared": 0.060589625,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.01739833333333333,
+          "missed_hi": 0.0231,
+          "missed_se": 0.0013903069731483065,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.01865383032995968,
+              "n": 4051,
+              "se": 0.0015568726989786414
+            },
+            "rgb|None|2": {
+              "missed": 0.02434045830926247,
+              "n": 1731,
+              "se": 0.00287766183330117
+            }
+          }
+        }
+      },
+      "b1_assumed_pod": {
+        "0.02": {
+          "missed": 0.005566666666666666,
+          "cleared": 0.4682922500000001,
+          "uncleared": 0.4704442499999999,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.004233333333333333,
+          "missed_hi": 0.007,
+          "missed_se": 0.0007176465417371763,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.005685838887517485,
+              "n": 4051,
+              "se": 0.0008561435731752288
+            },
+            "rgb|None|2": {
+              "missed": 0.006787983824378971,
+              "n": 1731,
+              "se": 0.001729260105829839
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.012733333333333331,
+          "cleared": 0.563311125,
+          "uncleared": 0.375425375,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.0105,
+          "missed_hi": 0.014984166666666666,
+          "missed_se": 0.0011240020801294038,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.013070846704517402,
+              "n": 4051,
+              "se": 0.0013405234352406308
+            },
+            "rgb|None|2": {
+              "missed": 0.014018871557866358,
+              "n": 1731,
+              "se": 0.002401172022534192
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.0237,
+          "cleared": 0.7042751249999999,
+          "uncleared": 0.23446137500000006,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.020798333333333332,
+          "missed_hi": 0.026585833333333333,
+          "missed_se": 0.0015004817967765633,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.025458734468855423,
+              "n": 4051,
+              "se": 0.0018413614434390118
+            },
+            "rgb|None|2": {
+              "missed": 0.02185634507991527,
+              "n": 1731,
+              "se": 0.002859377441190664
+            }
+          }
+        }
+      },
+      "b1_pod_table": {
+        "0.02": {
+          "missed": 0.005566666666666666,
+          "cleared": 0.4682922500000001,
+          "uncleared": 0.4704442499999999,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.004233333333333333,
+          "missed_hi": 0.007,
+          "missed_se": 0.0007176465417371763,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.005685838887517485,
+              "n": 4051,
+              "se": 0.0008561435731752288
+            },
+            "rgb|None|2": {
+              "missed": 0.006787983824378971,
+              "n": 1731,
+              "se": 0.001729260105829839
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.012733333333333331,
+          "cleared": 0.563311125,
+          "uncleared": 0.375425375,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.0105,
+          "missed_hi": 0.014984166666666666,
+          "missed_se": 0.0011240020801294038,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.013070846704517402,
+              "n": 4051,
+              "se": 0.0013405234352406308
+            },
+            "rgb|None|2": {
+              "missed": 0.014018871557866358,
+              "n": 1731,
+              "se": 0.002401172022534192
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.0237,
+          "cleared": 0.7042751249999999,
+          "uncleared": 0.23446137500000006,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.020798333333333332,
+          "missed_hi": 0.026585833333333333,
+          "missed_se": 0.0015004817967765633,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.025458734468855423,
+              "n": 4051,
+              "se": 0.0018413614434390118
+            },
+            "rgb|None|2": {
+              "missed": 0.02185634507991527,
+              "n": 1731,
+              "se": 0.002859377441190664
+            }
+          }
+        }
+      },
+      "b4_platt": {
+        "0.02": {
+          "missed": 0.014766666666666666,
+          "cleared": 0.788895,
+          "uncleared": 0.1498415,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.0122,
+          "missed_hi": 0.017384166666666666,
+          "missed_se": 0.0012256610933246612,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.012252118818398747,
+              "n": 4051,
+              "se": 0.0012985492615417602
+            },
+            "rgb|None|2": {
+              "missed": 0.019949932601579047,
+              "n": 1731,
+              "se": 0.0025960102567167817
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.01836666666666667,
+          "cleared": 0.861467,
+          "uncleared": 0.07726949999999999,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.0157825,
+          "missed_hi": 0.021235,
+          "missed_se": 0.0013394039804430877,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.015909651937793135,
+              "n": 4051,
+              "se": 0.0014588730534004506
+            },
+            "rgb|None|2": {
+              "missed": 0.02434045830926247,
+              "n": 1731,
+              "se": 0.00287766183330117
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.021766666666666667,
+          "cleared": 0.8914965,
+          "uncleared": 0.047240000000000004,
+          "found": 0.0,
+          "flight": 4800.0,
+          "verifier": 0.0,
+          "looks": 0.0,
+          "empty_looks": 0.0,
+          "messages": 0.0,
+          "broadcast": 0.0,
+          "candidates": 98.0216,
+          "n": 5000,
+          "missed_lo": 0.018914166666666666,
+          "missed_hi": 0.024966666666666665,
+          "missed_se": 0.0014376254411136938,
+          "verifier_load": 0.0,
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.01902410927343043,
+              "n": 4051,
+              "se": 0.0015639067058584937
+            },
+            "rgb|None|2": {
+              "missed": 0.02987675717311766,
+              "n": 1731,
+              "se": 0.0032465409680175104
+            }
+          }
+        }
+      },
+      "sweepbound_drop": {
+        "0.02": {
+          "missed": 0.011266666666666666,
+          "cleared": 0.76585275,
+          "uncleared": 0.16776262499999997,
+          "found": 0.9501666666666668,
+          "flight": 14195.48698742656,
+          "verifier": 9395.486987426564,
+          "looks": 172.1206,
+          "empty_looks": 168.8634,
+          "messages": 559.1162,
+          "broadcast": 20376.957,
+          "candidates": 106.2154,
+          "n": 5000,
+          "missed_lo": 0.0092825,
+          "missed_hi": 0.013366666666666666,
+          "missed_se": 0.0010631999241985314,
+          "verifier_load": 0.981076059460634,
+          "lambda": {
+            "rgb|None|1": 0.08606,
+            "rgb|None|2": 0.54151
+          },
+          "ltt": {
+            "missed": 0.0053,
+            "cleared": 0.609158375,
+            "uncleared": 0.324457,
+            "found": 0.9501666666666668,
+            "flight": 14195.48698742656,
+            "verifier": 9395.486987426564,
+            "looks": 172.1206,
+            "empty_looks": 168.8634,
+            "messages": 559.1162,
+            "broadcast": 20376.957,
+            "candidates": 106.2154,
+            "n": 5000,
+            "missed_lo": 0.003949166666666667,
+            "missed_hi": 0.007,
+            "missed_se": 0.0007645252773976516,
+            "verifier_load": 0.981076059460634,
+            "lambda": {
+              "rgb|None|1": 0.02224,
+              "rgb|None|2": 0.1136
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.007508434131490167,
+              "n": 4051,
+              "se": 0.0010126958635285005
+            },
+            "rgb|None|2": {
+              "missed": 0.02014249951858271,
+              "n": 1731,
+              "se": 0.002602289377121037
+            }
+          }
+        },
+        "0.05": {
+          "missed": 0.022266666666666667,
+          "cleared": 0.92707475,
+          "uncleared": 0.006540625,
+          "found": 0.9501666666666668,
+          "flight": 14195.48698742656,
+          "verifier": 9395.486987426564,
+          "looks": 172.1206,
+          "empty_looks": 168.8634,
+          "messages": 559.1162,
+          "broadcast": 20376.957,
+          "candidates": 106.2154,
+          "n": 5000,
+          "missed_lo": 0.0193825,
+          "missed_hi": 0.025266666666666666,
+          "missed_se": 0.0014769141363614703,
+          "verifier_load": 0.981076059460634,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.022266666666666667,
+            "cleared": 0.92563025,
+            "uncleared": 0.007985125,
+            "found": 0.9501666666666668,
+            "flight": 14195.48698742656,
+            "verifier": 9395.486987426564,
+            "looks": 172.1206,
+            "empty_looks": 168.8634,
+            "messages": 559.1162,
+            "broadcast": 20376.957,
+            "candidates": 106.2154,
+            "n": 5000,
+            "missed_lo": 0.0193825,
+            "missed_hi": 0.025266666666666666,
+            "missed_se": 0.0014769141363614703,
+            "verifier_load": 0.981076059460634,
+            "lambda": {
+              "rgb|None|1": 1.58789,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.019283304533859954,
+              "n": 4051,
+              "se": 0.001611815333676241
+            },
+            "rgb|None|2": {
+              "missed": 0.030839591758135953,
+              "n": 1731,
+              "se": 0.0033008821113483288
+            }
+          }
+        },
+        "0.1": {
+          "missed": 0.022266666666666667,
+          "cleared": 0.92707475,
+          "uncleared": 0.006540625,
+          "found": 0.9501666666666668,
+          "flight": 14195.48698742656,
+          "verifier": 9395.486987426564,
+          "looks": 172.1206,
+          "empty_looks": 168.8634,
+          "messages": 559.1162,
+          "broadcast": 20376.957,
+          "candidates": 106.2154,
+          "n": 5000,
+          "missed_lo": 0.0193825,
+          "missed_hi": 0.025266666666666666,
+          "missed_se": 0.0014769141363614703,
+          "verifier_load": 0.981076059460634,
+          "lambda": {
+            "rgb|None|1": 20.0,
+            "rgb|None|2": 20.0
+          },
+          "ltt": {
+            "missed": 0.022266666666666667,
+            "cleared": 0.92707475,
+            "uncleared": 0.006540625,
+            "found": 0.9501666666666668,
+            "flight": 14195.48698742656,
+            "verifier": 9395.486987426564,
+            "looks": 172.1206,
+            "empty_looks": 168.8634,
+            "messages": 559.1162,
+            "broadcast": 20376.957,
+            "candidates": 106.2154,
+            "n": 5000,
+            "missed_lo": 0.0193825,
+            "missed_hi": 0.025266666666666666,
+            "missed_se": 0.0014769141363614703,
+            "verifier_load": 0.981076059460634,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            }
+          },
+          "per_bin": {
+            "rgb|None|1": {
+              "missed": 0.019283304533859954,
+              "n": 4051,
+              "se": 0.001611815333676241
+            },
+            "rgb|None|2": {
+              "missed": 0.030839591758135953,
+              "n": 1731,
+              "se": 0.0033008821113483288
+            }
+          }
+        }
+      }
+    }
+  }
+}
