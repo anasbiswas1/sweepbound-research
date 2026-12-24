@@ -1,21 +1,29 @@
-"""Per-bin miss model from the score pools (plan v1, Sections 4.3, 4.4 and 4.6; amendment 2.3, 2.5 and 2.10).
+"""Per-bin evidence model from the score pools (plan v1, Sections 4.3, 4.4 and 4.6; amendments 2.3, 2.5, 2.10 and 9).
 
-Everything here is prior-free. For a bin b the clearance statistic of a scout look with score s is
+For a bin b the clearance statistic of a scout look with score s is the evidence ratio
 
-    m_b(s) = P(S <= s | a person is present, b),                                     (amendment 2.3)
+    R_b(s) = f_b(s | a person is present) / f_b(s | the cell is empty),                   (amendment 9)
 
-the empirical distribution of the matched scores of annotated people in that bin. After a second look by a verifier
-of bin b' the statistic is the joint version on the paired pool,
+the ratio of the score's frequency among annotated people to its frequency among empty frames, estimated on a fixed
+partition of the score range (the exact zero, "no detection at all", is its own part). Cells are cleared in the
+order of this ratio, which for a given budget of missed people clears the most area (the ordering of the
+Neyman-Pearson lemma); conformal risk control sets the cut per bin. The miss curve of amendment 2.3,
 
-    m_{b,b'}(s, v) = P(S <= s and V <= v | a person is present, b, b'),
+    m_b(s) = P(S <= s | a person is present, b),
 
-the share of paired looks at the same person whose scout and verifier scores both sit at or below the observed pair.
-The independence ablation replaces it by m_b(s) * m_b'(v). Candidate thresholds tau come from the negative pools at a
-fixed false-alarm rate. The expected gain of a second look (plan v1, Eq. 8) is the chance that the cell is resolved
-by the look: the person is found, or the joint statistic falls to or below the development level lambda_0."""
+is kept for diagnostics and for the logistic baseline B4. After a second look by a verifier of bin b' the statistic
+multiplies the scout's evidence by the verifier's likelihood ratio conditioned on the scout's score band, from the
+paired pool of looks at the same person,
+
+    R_{b,b'}(s, v) = R_b(s) * P(V in band(v) | present, band(s)) / P(V in band(v) | empty),
+
+so a second look that tends to miss the same people the scout missed (correlated misses) adds little evidence, and
+the budget is not spent on it. The independence ablation uses the unconditional verifier ratio. Candidate thresholds
+tau come from the negative pools at a fixed false-alarm rate. The expected gain of a second look (plan v1, Eq. 8,
+amendment 9) counts a found person as resolving the cells one person accounts for, and an empty cell as resolved when
+its evidence falls to or below the development level lambda_0."""
 from __future__ import annotations
 
-import bisect
 from collections import defaultdict
 
 import numpy as np
@@ -41,17 +49,67 @@ def quantile_threshold(sorted_xs: np.ndarray, rate: float) -> float:
     return float(sorted_xs[min(max(k, 0), sorted_xs.size - 1)])
 
 
+# ---------------------------------------------------------------------------------------------- evidence tables
+def evidence_edges(neg: np.ndarray, n_bins: int | None = None) -> np.ndarray:
+    """Inner edges of the score partition on (0, 1]: quantiles of the non-zero empty-frame scores, so that each part
+    holds about the same share of empty cells; the exact zero is its own part."""
+    n_bins = config.EVIDENCE_BINS if n_bins is None else n_bins
+    nz = neg[neg > 0]
+    if nz.size < 2 * n_bins:
+        nz = np.linspace(0.0, 1.0, 2 * n_bins + 1)[1:]
+    qs = np.quantile(nz, np.linspace(0, 1, n_bins + 1)[1:-1])
+    return np.unique(np.round(qs, 6))
+
+
+def part_index(s, edges: np.ndarray) -> np.ndarray:
+    """0 for the exact zero, then 1 + the band of the inner edges."""
+    s = np.asarray(s, dtype=float)
+    idx = 1 + np.searchsorted(edges, s, side="right")
+    return np.where(s <= 0.0, 0, idx).astype(int)
+
+
+def lr_table(pos: np.ndarray, neg: np.ndarray, edges: np.ndarray, smooth: float | None = None) -> np.ndarray:
+    """Evidence ratio per part: (share of people in the part) / (share of empty frames in the part), each share
+    smoothed by `smooth` pseudo-counts so that no part is ever exactly zero or infinite."""
+    smooth = config.EVIDENCE_SMOOTH if smooth is None else smooth
+    k = len(edges) + 2
+    cp = np.bincount(part_index(pos, edges), minlength=k).astype(float) if pos.size else np.zeros(k)
+    cn = np.bincount(part_index(neg, edges), minlength=k).astype(float) if neg.size else np.zeros(k)
+    fp = (cp + smooth) / (cp.sum() + smooth * k)
+    fn = (cn + smooth) / (cn.sum() + smooth * k)
+    return fp / fn
+
+
+def score_band(s: float) -> int:
+    for i, (lo, hi) in enumerate(config.SCOUT_SCORE_BANDS):
+        if lo <= s < hi:
+            return i
+    return len(config.SCOUT_SCORE_BANDS) - 1
+
+
+def verifier_part(v) -> np.ndarray:
+    """Verifier score parts: the exact zero, then the fixed verifier bands."""
+    v = np.asarray(v, dtype=float)
+    edges = np.asarray([hi for (lo, hi) in config.VERIFIER_SCORE_BANDS[:-1]], dtype=float)
+    idx = 1 + np.searchsorted(edges, v, side="right")
+    return np.where(v <= 0.0, 0, idx).astype(int)
+
+
+N_VERIFIER_PARTS = len(config.VERIFIER_SCORE_BANDS) + 1
+
+
 class MissModel:
     """Built from one split of the pools (the development split for the policy's statistics and gains). Keyed by bin
     key strings. The paired pools of every split are kept apart in `pairs_by_split` for the simulator's truth draws
     (amendment 7): a calibration or test mission draws its verifier scores from its own split's pairs, never from the
-    development pairs that fit the joint statistic."""
+    development pairs that fit the statistic."""
 
     def __init__(self, pools: dict, pairs: list, split: str = "development", model_scout: str = "scout_rgb",
                  fa_rate: float | None = None):
         fa_rate = config.FA_TARGET if fa_rate is None else fa_rate
         self.split = split
         self.pos, self.neg, self.tau = {}, {}, {}
+        self.edges, self.lr = {}, {}
         self.models = {}
         for model, by_split in pools.items():
             for b, cell in by_split.get(split, {}).items():
@@ -60,7 +118,9 @@ class MissModel:
                 self.pos[key] = _sorted(cell["positives"])
                 self.neg[key] = _sorted(cell["negatives"])
                 self.tau[key] = quantile_threshold(self.neg[key], fa_rate)
-        # paired pool by (kind, scout bin, verifier bin): arrays of (s, v); and by scout score band for conditioning
+                self.edges[key] = evidence_edges(self.neg[key])
+                self.lr[key] = lr_table(self.pos[key], self.neg[key], self.edges[key])
+        # paired pool by (kind, scout bin, verifier bin): arrays of (s, v), per split
         self.pairs = defaultdict(list)
         by_split = defaultdict(lambda: defaultdict(list))
         for p in pairs:
@@ -72,6 +132,7 @@ class MissModel:
         self.pairs = {k: np.asarray(v, dtype=float) for k, v in self.pairs.items()}
         self.pairs_by_split = {sp: {k: np.asarray(v, dtype=float) for k, v in d.items()} for sp, d in by_split.items()}
         self.model_scout = model_scout
+        self._cond_cache = {}
 
     # ------------------------------------------------------------------------------------------------ single look
     def has_bin(self, model: str, b: str) -> bool:
@@ -81,7 +142,7 @@ class MissModel:
         return int(self.pos.get((model, b), np.zeros(0)).size)
 
     def m(self, model: str, b: str, s) -> float:
-        """Scout or verifier statistic m_b(s); 1.0 (never clearable) when the bin has no positives."""
+        """Miss curve m_b(s) (amendment 2.3), kept for diagnostics and B4; 1.0 when the bin has no positives."""
         return ecdf(self.pos.get((model, b), np.zeros(0)), s)
 
     def m_array(self, model: str, b: str, s: np.ndarray) -> np.ndarray:
@@ -90,8 +151,28 @@ class MissModel:
             return np.ones_like(np.asarray(s, dtype=float))
         return np.searchsorted(xs, np.asarray(s, dtype=float), side="right") / xs.size
 
+    def evidence_array(self, model: str, b: str, s) -> np.ndarray:
+        """Evidence ratio R_b(s) per cell (amendment 9); infinity (never clearable) when the bin is unknown."""
+        key = (model, b)
+        s = np.asarray(s, dtype=float)
+        if key not in self.lr:
+            return np.full(s.shape, np.inf)
+        return self.lr[key][part_index(s, self.edges[key])]
+
+    def evidence(self, model: str, b: str, s) -> float:
+        return float(self.evidence_array(model, b, np.asarray([s]))[0])
+
     def candidate_threshold(self, model: str, b: str) -> float:
         return self.tau.get((model, b), 1.0)
+
+    def evidence_table(self, model: str, b: str) -> dict:
+        """The partition and the ratio per part, for reports and figures."""
+        key = (model, b)
+        if key not in self.lr:
+            return {}
+        return {"edges": self.edges[key].tolist(), "ratio": self.lr[key].tolist(),
+                "share_present": np.bincount(part_index(self.pos[key], self.edges[key]), minlength=len(self.lr[key])).tolist(),
+                "share_empty": np.bincount(part_index(self.neg[key], self.edges[key]), minlength=len(self.lr[key])).tolist()}
 
     # --------------------------------------------------------------------------------------------- paired looks
     def pair_key(self, kind: str, scout_bin: str, verifier_bin: str):
@@ -106,8 +187,69 @@ class MissModel:
         lo, hi = config.SCOUT_SCORE_BANDS[score_band]
         return int(((arr[:, 0] >= lo) & (arr[:, 0] < hi)).sum())
 
+    def verifier_part_shares(self, verifier_model: str, verifier_bin: str) -> tuple:
+        """(share of people, share of empty frames) per verifier part, smoothed; from the verifier's own pools."""
+        key = (verifier_model, verifier_bin)
+        pos, neg = self.pos.get(key, np.zeros(0)), self.neg.get(key, np.zeros(0))
+        sm = config.EVIDENCE_SMOOTH
+        cp = np.bincount(verifier_part(pos), minlength=N_VERIFIER_PARTS).astype(float) if pos.size else np.zeros(N_VERIFIER_PARTS)
+        cn = np.bincount(verifier_part(neg), minlength=N_VERIFIER_PARTS).astype(float) if neg.size else np.zeros(N_VERIFIER_PARTS)
+        return (cp + sm) / (cp.sum() + sm * N_VERIFIER_PARTS), (cn + sm) / (cn.sum() + sm * N_VERIFIER_PARTS)
+
+    def conditional_verifier_shares(self, kind: str, scout_bin: str, verifier_bin: str, band: int) -> np.ndarray | None:
+        """P(V in part | present, scout score band) from the paired pool of the same person (amendment 9); None when
+        the band holds too few pairs (then the unconditional share of people is used, i.e. independence)."""
+        ck = (kind, scout_bin, verifier_bin, band)
+        if ck in self._cond_cache:
+            return self._cond_cache[ck]
+        arr = self.pairs.get((kind, scout_bin, verifier_bin))
+        out = None
+        if arr is not None:
+            lo, hi = config.SCOUT_SCORE_BANDS[band]
+            sel = arr[(arr[:, 0] >= lo) & (arr[:, 0] < hi), 1]
+            if sel.size >= config.N_MIN_PAIRS_PER_CELL:
+                sm = config.EVIDENCE_SMOOTH
+                c = np.bincount(verifier_part(sel), minlength=N_VERIFIER_PARTS).astype(float)
+                out = (c + sm) / (c.sum() + sm * N_VERIFIER_PARTS)
+        self._cond_cache[ck] = out
+        return out
+
+    def verifier_lr(self, kind: str | None, scout_bin: str | None, verifier_bin: str, verifier_model: str, v, s=None,
+                    conditional: bool = True) -> np.ndarray:
+        """Likelihood ratio of the verifier score parts: conditioned on the scout score band of each cell when
+        `conditional` (the paired statistic), unconditional otherwise (the independence ablation and the
+        verifier-only statistic)."""
+        v = np.asarray(v, dtype=float)
+        fp, fn = self.verifier_part_shares(verifier_model, verifier_bin)
+        parts = verifier_part(v)
+        if not conditional or s is None or kind is None:
+            return fp[parts] / fn[parts]
+        s = np.asarray(s, dtype=float)
+        out = np.empty(v.shape, dtype=float)
+        bands = np.asarray([score_band(float(x)) for x in np.atleast_1d(s)]).reshape(v.shape)
+        for band in np.unique(bands):
+            cond = self.conditional_verifier_shares(kind, scout_bin, verifier_bin, int(band))
+            share = fp if cond is None else cond
+            sel = bands == band
+            out[sel] = share[parts[sel]] / fn[parts[sel]]
+        return out
+
+    def evidence_pair_array(self, kind: str, scout_bin: str, verifier_bin: str, verifier_model: str, s, v,
+                            conditional: bool = True) -> np.ndarray:
+        """R_{b,b'}(s, v): the scout's evidence times the verifier's conditional likelihood ratio (amendment 9)."""
+        s = np.asarray(s, dtype=float); v = np.asarray(v, dtype=float)
+        return self.evidence_array(self.model_scout, scout_bin, s) * self.verifier_lr(kind, scout_bin, verifier_bin, verifier_model, v, s, conditional)
+
+    def evidence_pair(self, kind: str, scout_bin: str, verifier_bin: str, verifier_model: str, s: float, v: float,
+                      conditional: bool = True) -> float:
+        return float(self.evidence_pair_array(kind, scout_bin, verifier_bin, verifier_model, np.asarray([s]), np.asarray([v]), conditional)[0])
+
+    def evidence_verifier_only(self, verifier_model: str, verifier_bin: str, v) -> np.ndarray:
+        """The single-UAV statistic: the verifier's own unconditional likelihood ratio, the scout's look ignored."""
+        return self.verifier_lr(None, None, verifier_bin, verifier_model, v, None, conditional=False)
+
     def joint(self, kind: str, scout_bin: str, verifier_bin: str, s, v) -> float:
-        """m_{b,b'}(s, v) on the paired pool; 1.0 when no pairs exist."""
+        """Joint miss share m_{b,b'}(s, v) on the paired pool (diagnostics; 1.0 when no pairs exist)."""
         arr = self.pairs.get((kind, scout_bin, verifier_bin))
         if arr is None or arr.shape[0] == 0:
             return 1.0
@@ -119,10 +261,6 @@ class MissModel:
         if arr is None or arr.shape[0] == 0:
             return np.ones_like(s)
         return ((arr[None, :, 0] <= s[:, None]) & (arr[None, :, 1] <= v[:, None])).mean(axis=1)
-
-    def independent(self, kind: str, scout_bin: str, verifier_bin: str, s, v, verifier_model: str) -> float:
-        """Independence ablation: the product of the two marginals, each from its own pool."""
-        return self.m(self.model_scout, scout_bin, s) * self.m(verifier_model, verifier_bin, v)
 
     def sample_verifier_given_scout(self, kind: str, scout_bin: str, verifier_bin: str, s: float, rng: np.random.Generator,
                                     n: int = 1):
@@ -165,51 +303,52 @@ class MissModel:
         return {"n": int(arr.shape[0]), "q": q, "joint": float(joint), "product": float(ms * mv), "excess": float(joint - ms * mv),
                 "spearman": None if rho is None or np.isnan(rho) else float(rho)}
 
+    def silence_table(self, kind: str, scout_bin: str, verifier_bin: str, verifier_model: str) -> dict:
+        """What a silent second look is worth (amendment 9): the verifier's likelihood ratio for its lowest part,
+        conditioned on each scout band, against the unconditional ratio."""
+        fp, fn = self.verifier_part_shares(verifier_model, verifier_bin)
+        rows = {}
+        for band in range(len(config.SCOUT_SCORE_BANDS)):
+            cond = self.conditional_verifier_shares(kind, scout_bin, verifier_bin, band)
+            rows[str(band)] = {"n_pairs": self.n_pairs(kind, scout_bin, verifier_bin, band),
+                               "lr_silent_conditional": None if cond is None else float(cond[0] / fn[0]),
+                               "lr_low_conditional": None if cond is None else float(cond[1] / fn[1])}
+        return {"lr_silent_unconditional": float(fp[0] / fn[0]), "lr_low_unconditional": float(fp[1] / fn[1]), "by_scout_band": rows}
+
     # -------------------------------------------------------------------------------------------- presence weight
     def presence_weight(self, scout_bin: str, s: float, prior: float) -> float:
-        """Posterior presence weight from the prior and the scout score band likelihoods (ordering only)."""
-        key = (self.model_scout, scout_bin)
-        pos, neg = self.pos.get(key, np.zeros(0)), self.neg.get(key, np.zeros(0))
-        if pos.size == 0 or neg.size == 0:
-            return prior
-        lo, hi = config.SCOUT_SCORE_BANDS[score_band(s)]
-        fp = ((pos >= lo) & (pos < hi)).mean() + 1e-3
-        fn = ((neg >= lo) & (neg < hi)).mean() + 1e-3
-        return float(prior * fp / (prior * fp + (1 - prior) * fn))
+        """Posterior presence weight from the prior and the scout's evidence ratio (amendment 9)."""
+        ratio = self.evidence(self.model_scout, scout_bin, float(s))
+        if not np.isfinite(ratio):
+            return 1.0
+        return float(prior * ratio / (prior * ratio + (1.0 - prior)))
 
     # ------------------------------------------------------------------------------------------------------- gain
     def gain(self, kind: str, scout_bin: str, verifier_bin: str, verifier_model: str, s: float, prior: float,
-             lam0: float | None = None, k_frames: int = 1, n_draw: int = 200, rng: np.random.Generator | None = None) -> dict:
-        """Expected gain of one second look at a non-candidate cell with scout score s (plan v1, Eq. 8; amendment 2.4,
-        2.5, 2.10). A present person is resolved when the verifier finds them (score at or above tau_V) or when the
-        joint statistic falls to or below lambda_0; an empty cell is resolved when the maximum of k negative verifier
-        draws leaves the joint statistic at or below lambda_0. Returns the gain and its two parts; gain 0 with
-        reason 'thin' when the conditioning cell has too few pairs."""
-        lam0 = config.LAMBDA_0 if lam0 is None else lam0
+             lam0: float, k_frames: int = 1, n_draw: int = 200, rng: np.random.Generator | None = None,
+             find_value: float | None = None) -> dict:
+        """Expected gain of one second look at a non-candidate cell with scout score s (plan v1, Eq. 8; amendments
+        2.4, 2.5, 2.10 and 9). A present person is resolved when the verifier finds them (score at or above tau_V);
+        an empty cell is resolved when the evidence after the maximum of k negative verifier draws falls to or below
+        lambda_0. gain = w * find_value * P(found | present) + (1 - w) * P(cleared | empty), where find_value is the
+        number of cells one person accounts for (1 / prior by default). Reason 'thin' when the scout band holds too
+        few pairs for a conditional estimate."""
         rng = np.random.default_rng(config.NS_DEV) if rng is None else rng
         tau_v = self.candidate_threshold(verifier_model, verifier_bin)
         vs = self.sample_verifier_given_scout(kind, scout_bin, verifier_bin, s, rng, n_draw)
         if vs is None:
             return {"gain": 0.0, "present_part": 0.0, "empty_part": 0.0, "reason": "thin", "weight": prior}
         w = self.presence_weight(scout_bin, s, prior)
-        joint_present = self.joint_array(kind, scout_bin, verifier_bin, np.full(vs.size, s), vs)
-        resolved_present = float(((vs >= tau_v) | (joint_present <= lam0)).mean())
+        fv = (1.0 / max(prior, 1e-9)) if find_value is None else find_value
+        found = float((vs >= tau_v).mean())
         neg = self.neg.get((verifier_model, verifier_bin), np.zeros(0))
         if neg.size:
             draws = rng.choice(neg, size=(n_draw, max(1, k_frames)), replace=True).max(axis=1)
-            joint_empty = self.joint_array(kind, scout_bin, verifier_bin, np.full(draws.size, s), draws)
-            resolved_empty = float((joint_empty <= lam0).mean())
+            ev = self.evidence_pair_array(kind, scout_bin, verifier_bin, verifier_model, np.full(draws.size, s), draws)
+            cleared = float((ev <= lam0).mean())
         else:
-            resolved_empty = 0.0
-        return {"gain": w * resolved_present + (1 - w) * resolved_empty, "present_part": resolved_present,
-                "empty_part": resolved_empty, "reason": "ok", "weight": w}
-
-
-def score_band(s: float) -> int:
-    for i, (lo, hi) in enumerate(config.SCOUT_SCORE_BANDS):
-        if lo <= s < hi:
-            return i
-    return len(config.SCOUT_SCORE_BANDS) - 1
+            cleared = 0.0
+        return {"gain": w * fv * found + (1 - w) * cleared, "present_part": found, "empty_part": cleared, "reason": "ok", "weight": w}
 
 
 def frames_per_cell(scout_alt_band: int | None, verifier_alt_band: int | None) -> int:

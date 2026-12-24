@@ -70,6 +70,34 @@ def scenarios_from_pools(pools: dict, pairs: list, bands: dict, n_min: int | Non
     return out
 
 
+def attach_levels(scenarios: list, path: Path | None = None) -> list:
+    """Reads the development levels written by notebook 03 (reports/03_levels.json) into each scenario as
+    scenario['lambda0']: the scout-only CRC level at LAMBDA_0_ALPHA on the development missions, the smallest over
+    the scenario's bins. The allocation uses it as the resolution level; the certificate uses lambda hat."""
+    path = (config.REPORTS / "03_levels.json") if path is None else path
+    levels = json.loads(path.read_text()) if path.exists() else {}
+    for sc in scenarios:
+        sc["lambda0"] = levels.get(sc["name"], {}).get("lambda0")
+    return scenarios
+
+
+def restatistic(mission: dict, model: estimate.MissModel, scenario: dict, kind: str) -> dict:
+    """A copy of the mission with the scout statistic replaced: 'miss_curve' is the ordering of amendment 2.3 (the
+    ablation of amendment 9), 'evidence' the ordering in use."""
+    m = dict(mission)
+    r = np.ones(mission["s"].size, dtype=float)
+    for bi, b in enumerate(scenario["scout_bins"]):
+        mask = mission["bins"] == bi
+        if not mask.any():
+            continue
+        if kind == "miss_curve":
+            r[mask] = model.m_array(scenario["scout_model"], b, mission["s"][mask])
+        else:
+            r[mask] = model.evidence_array(scenario["scout_model"], b, mission["s"][mask])
+    m["r"] = r
+    return m
+
+
 # -------------------------------------------------------------------------------------------------------- missions
 def _seed(*parts) -> int:
     h = hashlib.sha256("|".join(str(p) for p in parts).encode()).hexdigest()
@@ -92,7 +120,7 @@ def prior_map(rng: np.random.Generator, shape, kind: str, k: int, centre=None) -
 def make_mission(model: estimate.MissModel, pools: dict, scenario: dict, split: str, profile: int, prior_kind: str,
                  seed: int, grid=None, wrong_prior: bool = False, light_weights=None, pool_swap: dict | None = None) -> dict:
     """One mission as arrays over the grid (row-major). Scores are drawn from the pools of `split`; the statistic r
-    and the candidate thresholds come from the development miss model."""
+    (the evidence ratio of amendment 9) and the candidate thresholds come from the development model."""
     grid = config.GRID if grid is None else grid
     h, w = grid
     n = h * w
@@ -133,7 +161,7 @@ def make_mission(model: estimate.MissModel, pools: dict, scenario: dict, split: 
         pm, em = mask & present, mask & ~present
         s[pm] = rng.choice(pos, size=int(pm.sum()), replace=True)
         s[em] = rng.choice(neg, size=int(em.sum()), replace=True)
-        r[mask] = model.m_array(scenario["scout_model"], b, s[mask])
+        r[mask] = model.evidence_array(scenario["scout_model"], b, s[mask])        # amendment 9: evidence ratio
         cand[mask] = s[mask] >= model.candidate_threshold(scenario["scout_model"], b)
     return {"scenario": scenario["name"], "split": split, "profile": int(profile), "prior": prior_kind, "seed": int(seed),
             "grid": [h, w], "bins": bin_idx, "present": present, "s": s, "r": r, "candidate": cand, "refused": refused,

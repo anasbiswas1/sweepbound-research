@@ -1,0 +1,17 @@
+{
+  "scout_alt_1": {
+    "lambda0": 0.5052,
+    "alpha": 0.05,
+    "per_bin": {
+      "rgb|1|1": 0.5052,
+      "rgb|1|2": 20.0
+    }
+  },
+  "scout_alt_None": {
+    "lambda0": 0.13513,
+    "alpha": 0.05,
+    "per_bin": {
+      "rgb|None|1": 0.13513
+    }
+  }
+}

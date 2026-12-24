@@ -42,8 +42,20 @@ def test_miss_model_basics():
     neg = np.asarray(pools["scout_rgb"]["development"]["rgb|1|0"]["negatives"])
     assert (neg > tau).mean() <= config.FA_TARGET + 1e-9
     assert m.m("scout_rgb", "rgb|9|9", 0.5) == 1.0                              # unknown bin: never clearable
+    assert np.isinf(m.evidence("scout_rgb", "rgb|9|9", 0.5))
+    # evidence ratio (amendment 9): people score high (beta(4, 2)), empty cells low (beta(1, 6)): the ratio rises with s
+    ev = m.evidence_array("scout_rgb", "rgb|1|0", np.array([0.05, 0.3, 0.6, 0.9]))
+    assert np.all(np.isfinite(ev)) and np.all(np.diff(ev) >= 0) and ev[0] < 1.0 < ev[3]
+    tab = m.evidence_table("scout_rgb", "rgb|1|0")
+    assert len(tab["ratio"]) == len(tab["edges"]) + 2
     j = m.joint("rgb_thermal", "rgb|None|2", "thermal|None|None", 0.3, 0.3)
     assert 0 <= j <= 1
+    # a strong thermal score multiplies the evidence up, a weak one down
+    e_lo = m.evidence_pair("rgb_thermal", "rgb|None|2", "thermal|None|None", "verifier_thermal", 0.3, 0.05)
+    e_hi = m.evidence_pair("rgb_thermal", "rgb|None|2", "thermal|None|None", "verifier_thermal", 0.3, 0.9)
+    assert e_lo < m.evidence("scout_rgb", "rgb|None|2", 0.3) < e_hi
+    v_only = m.evidence_verifier_only("verifier_thermal", "thermal|None|None", np.array([0.05, 0.9]))
+    assert v_only[0] < 1.0 < v_only[1]
 
 
 def test_correlated_misses_are_detected():
@@ -61,11 +73,11 @@ def test_gain_and_sampling():
     rng = np.random.default_rng(0)
     vs = m.sample_verifier_given_scout("rgb_thermal", "rgb|None|2", "thermal|None|None", 0.6, rng, 50)
     assert vs is not None and vs.shape == (50,)
-    g_low = m.gain("rgb_thermal", "rgb|None|2", "thermal|None|None", "verifier_thermal", 0.3, 0.01)   # band (0.2, 0.5): about 200 pairs
-    g_high = m.gain("rgb_thermal", "rgb|None|2", "thermal|None|None", "verifier_thermal", 0.6, 0.01)  # band (0.5, 1]: about 900 pairs
-    assert g_low["reason"] == "ok" and 0 <= g_low["gain"] <= 1 and 0 <= g_high["gain"] <= 1
-    assert m.gain("rgb_thermal", "rgb|None|2", "thermal|None|None", "verifier_thermal", 0.02, 0.01)["reason"] == "thin"  # band [0, 0.05): a handful of pairs
-    assert m.gain("rgb_thermal", "rgb|1|0", "thermal|None|None", "verifier_thermal", 0.5, 0.01)["reason"] == "thin"
+    g_low = m.gain("rgb_thermal", "rgb|None|2", "thermal|None|None", "verifier_thermal", 0.3, 0.01, lam0=0.3)   # band (0.2, 0.5): about 200 pairs
+    g_high = m.gain("rgb_thermal", "rgb|None|2", "thermal|None|None", "verifier_thermal", 0.6, 0.01, lam0=0.3)  # band (0.5, 1]: about 900 pairs
+    assert g_low["reason"] == "ok" and g_low["gain"] >= 0 and g_high["gain"] >= 0 and 0 <= g_low["empty_part"] <= 1 and 0 <= g_high["present_part"] <= 1
+    assert m.gain("rgb_thermal", "rgb|None|2", "thermal|None|None", "verifier_thermal", 0.02, 0.01, lam0=0.3)["reason"] == "thin"  # band [0, 0.05): a handful of pairs
+    assert m.gain("rgb_thermal", "rgb|1|0", "thermal|None|None", "verifier_thermal", 0.5, 0.01, lam0=0.3)["reason"] == "thin"
 
 
 def test_scenarios_missions_and_scout_crc():
@@ -77,6 +89,8 @@ def test_scenarios_missions_and_scout_crc():
     assert names["scout_alt_None"]["kind"] == "rgb_thermal" and names["scout_alt_1"]["kind"] is None
     sc = names["scout_alt_1"]
     cal = simulator.make_batch(m, pools, sc, "calibration", 300, 1000, grid=(20, 20))
+    alt = simulator.restatistic(cal[0], m, sc, "miss_curve")
+    assert alt["r"].shape == cal[0]["r"].shape and not np.array_equal(alt["r"], cal[0]["r"])
     assert all(int(x["present"].sum()) == x["profile"] for x in cal)
     same = simulator.make_mission(m, pools, sc, "calibration", config.PEOPLE_PROFILES[0], config.PRIOR_KINDS[0], 1000, grid=(20, 20))
     assert np.array_equal(same["s"], cal[0]["s"])                                 # deterministic in the seed
