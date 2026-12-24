@@ -205,10 +205,12 @@ def load_batch(name: str) -> list | None:
         return None
     z = np.load(p, allow_pickle=False)
     meta = json.loads(str(z["meta"]))
-    out = []
+    keys = ("bins", "present", "s", "r", "candidate", "refused", "pi")
+    arrays = {key: z[key] for key in keys}            # read each array once: z[key] re-reads the file on every access,
+    out = []                                          # and a slice of that fresh copy would keep the whole copy alive
     for i, m in enumerate(meta):
         m = dict(m)
-        for key in ("bins", "present", "s", "r", "candidate", "refused", "pi"):
-            m[key] = z[key][i]
+        for key in keys:
+            m[key] = arrays[key][i].copy()
         out.append(m)
     return out

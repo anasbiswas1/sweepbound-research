@@ -81,7 +81,9 @@ VERIFIER_SPEED_MPS = 6.0
 VERIFIER_DWELL_S = 8.0                   # seconds spent on one second look
 N_SCOUTS = 2
 N_VERIFIERS = {"verifier_rgb": 2, "verifier_thermal": 1}
-VERIFIER_BUDGET_S = 900.0                # flight seconds per verifier per mission
+VERIFIER_BUDGET_RATIO = 1.0              # amendment 8: each verifier flies as long as the scout pass of the mission's grid
+                                         # (the earlier fixed 900 s bought about 17 looks on 1,600 cells)
+SMALL_INSTANCE_BUDGET_S = 315.0          # flight seconds per verifier on the 10 x 10 allocation instances of gate G2 and claim C4
 IOU_MATCH = 0.3                          # a detection matches a person box at this IoU or above
 
 # ---------------------------------------------------------------- pools and bins (amendment 2)

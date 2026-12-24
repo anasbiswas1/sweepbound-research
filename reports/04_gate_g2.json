@@ -1,0 +1,2033 @@
+{
+  "small_instances": {
+    "scout_alt_None": {
+      "n": 200,
+      "mean_ratio": 0.964261595210433,
+      "min_ratio": 0.6874675460337127,
+      "share_at_least_95": 0.435,
+      "mean_messages": 30.12,
+      "mean_broadcast": 254.585,
+      "time_limit_hits": 93,
+      "seconds": 3499,
+      "rows": [
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 13.57109600464963,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.682806030100659,
+          "exact_value": 13.52832643210737,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043461027481213,
+          "exact_value": 10.193965453986882,
+          "ratio": 1.083333181511037,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591539649472534,
+          "exact_value": 14.440919042937033,
+          "ratio": 0.9411824558437695,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.734931560077658,
+          "exact_value": 12.736031238379253,
+          "ratio": 0.9999136561240302,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.682806030100659,
+          "exact_value": 14.373846834114081,
+          "ratio": 0.8823529411764706,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.441468945820391,
+          "exact_value": 14.441475885702923,
+          "ratio": 0.9999995194478329,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.582815631767103,
+          "exact_value": 14.430887801343081,
+          "ratio": 0.9412321555506067,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.441143071981866,
+          "exact_value": 15.29023598478163,
+          "ratio": 0.9444682924681564,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.874709004068427,
+          "exact_value": 13.57109600464963,
+          "ratio": 0.875,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 14.373846834114081,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.778948067034563,
+          "exact_value": 13.461654933753785,
+          "ratio": 0.8750000000000001,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.742249944354407,
+          "exact_value": 13.591668951361727,
+          "ratio": 0.9375044367217156,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.740851690486128,
+          "exact_value": 12.740766490432277,
+          "ratio": 1.0000066872000137,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.735045666683336,
+          "exact_value": 14.435433495343558,
+          "ratio": 0.8822073594666404,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 15.267483005230835,
+          "ratio": 0.8888888888888888,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 14.373846834114081,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892933682354041,
+          "exact_value": 11.043427888979512,
+          "ratio": 1.0769241038122113,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591032601757187,
+          "exact_value": 14.441044962947174,
+          "ratio": 0.9411391375505755,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892146398350784,
+          "exact_value": 11.042637455985977,
+          "ratio": 1.0769298952130595,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.874709004068427,
+          "exact_value": 15.267483005230835,
+          "ratio": 0.7777777777777778,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.837285628093948,
+          "exact_value": 12.682806030100659,
+          "ratio": 0.9333333333333333,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.778948067034563,
+          "exact_value": 13.461654933753785,
+          "ratio": 0.8750000000000001,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591980064997887,
+          "exact_value": 13.59197852020921,
+          "ratio": 1.0000001136544379,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043399432743715,
+          "exact_value": 12.742431114743988,
+          "ratio": 0.8666634595313323,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.439677470209462,
+          "exact_value": 14.440761127730031,
+          "ratio": 0.9999249584207519,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.419289504940233,
+          "exact_value": 14.419289504940233,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.682806030100659,
+          "exact_value": 13.52832643210737,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.741968517710891,
+          "exact_value": 13.591659322874973,
+          "ratio": 0.9374843950264381,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591996752912406,
+          "exact_value": 13.591996832432955,
+          "ratio": 0.999999994149458,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.73724850731394,
+          "exact_value": 13.584813159676683,
+          "ratio": 0.9376093993785252,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.8823529411764706,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 13.52832643210737,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.303008367113396,
+          "exact_value": 14.303008367113396,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.890548010667434,
+          "exact_value": 12.740992585308787,
+          "ratio": 0.9332513091937615,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.742459525174807,
+          "exact_value": 13.591991970019171,
+          "ratio": 0.9374975760198918,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 10.191814881831744,
+          "exact_value": 10.191778508053087,
+          "ratio": 1.0000035689333937,
+          "messages": 24,
+          "broadcast": 222,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 14.373846834114081,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892987876659566,
+          "exact_value": 11.043488957502301,
+          "ratio": 1.0769230559677578,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892944383019628,
+          "exact_value": 11.892943732589854,
+          "ratio": 1.0000000546903935,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.042867549477414,
+          "exact_value": 11.041040795203061,
+          "ratio": 1.00016545127477,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 13.57109600464963,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.682806030100659,
+          "exact_value": 13.52832643210737,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 10.937594633674951,
+          "exact_value": 11.778948067034563,
+          "ratio": 0.9285714285714286,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591889241465857,
+          "exact_value": 14.441280689230371,
+          "ratio": 0.941183094072955,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043490353481618,
+          "exact_value": 14.441497107394149,
+          "ratio": 0.7647053675499663,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.742479060797514,
+          "exact_value": 14.441485597569237,
+          "ratio": 0.882352371209116,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.874709004068427,
+          "exact_value": 12.722902504359029,
+          "ratio": 0.9333333333333333,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.837285628093948,
+          "exact_value": 14.373846834114081,
+          "ratio": 0.8235294117647058,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 10.193905025701957,
+          "exact_value": 11.043372177139526,
+          "ratio": 0.9230790072260701,
+          "messages": 24,
+          "broadcast": 222,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.741811131635194,
+          "exact_value": 13.591299291924411,
+          "ratio": 0.9374976488970439,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.732835365599474,
+          "exact_value": 13.58522027293702,
+          "ratio": 0.9372564529530983,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.8823529411764706,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 13.52832643210737,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591947911970479,
+          "exact_value": 14.441447590641395,
+          "ratio": 0.9411762793626434,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.041125316790056,
+          "exact_value": 11.04060604670202,
+          "ratio": 1.000047032752173,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.040350025900002,
+          "exact_value": 10.192697657673028,
+          "ratio": 1.0831627108637785,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.8823529411764706,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 13.52832643210737,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591856742737347,
+          "exact_value": 14.441309457069703,
+          "ratio": 0.9411789687868984,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 10.193977479468677,
+          "exact_value": 10.19397520099681,
+          "ratio": 1.0000002235116157,
+          "messages": 24,
+          "broadcast": 222,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.74224854830047,
+          "exact_value": 14.441256648558007,
+          "ratio": 0.8823503977801553,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 13.57109600464963,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.837285628093948,
+          "exact_value": 13.52832643210737,
+          "ratio": 0.8749999999999999,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.303008367113396,
+          "exact_value": 14.303008367113396,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043452860060624,
+          "exact_value": 11.043426995509007,
+          "ratio": 1.0000023420765698,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.888509340064143,
+          "exact_value": 11.888515570015903,
+          "ratio": 0.999999475968911,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.877531608588836,
+          "exact_value": 11.029670400088927,
+          "ratio": 1.0768709469770803,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 13.57109600464963,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.682806030100659,
+          "exact_value": 12.682806030100659,
+          "ratio": 1.0,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591738128333699,
+          "exact_value": 14.441390383798465,
+          "ratio": 0.9411654811009073,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.891897965383553,
+          "exact_value": 12.741989522258496,
+          "ratio": 0.9332842367049549,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892646318612961,
+          "exact_value": 11.892472822081949,
+          "ratio": 1.0000145887683418,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 15.219367236120792,
+          "ratio": 0.9444444444444444,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.0434932695271,
+          "exact_value": 10.193997662444406,
+          "ratio": 1.0833329215104994,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591408472497829,
+          "exact_value": 14.440888752673041,
+          "ratio": 0.9411753462876049,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043188660707546,
+          "exact_value": 13.591868125427634,
+          "ratio": 0.8124849769582428,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.419289504940233,
+          "exact_value": 14.419289504940233,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 14.373846834114081,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.303008367113396,
+          "exact_value": 14.303008367113396,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.042373864589393,
+          "exact_value": 10.19264821996778,
+          "ratio": 1.083366523231614,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043339257994774,
+          "exact_value": 11.043393828928865,
+          "ratio": 0.9999950584996844,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591144211524302,
+          "exact_value": 13.591805661580777,
+          "ratio": 0.9999513346443479,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.8823529411764706,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 14.373846834114081,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892104168747249,
+          "exact_value": 14.440865061721539,
+          "ratio": 0.8235035863793021,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892191547358001,
+          "exact_value": 13.591288518272213,
+          "ratio": 0.8749863216699479,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.74192597817192,
+          "exact_value": 14.441095062414606,
+          "ratio": 0.882337933730174,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.419289504940233,
+          "exact_value": 14.419289504940233,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 14.373846834114081,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.620301500394174,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.8823529411764707,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591958664485407,
+          "exact_value": 14.441430809442725,
+          "ratio": 0.9411781175863905,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 9.344471480804334,
+          "exact_value": 8.494980390677565,
+          "ratio": 1.099999181994464,
+          "messages": 22,
+          "broadcast": 209,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.89294189528808,
+          "exact_value": 11.892883735078568,
+          "ratio": 1.0000048903370122,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.026515503777825,
+          "exact_value": 13.57109600464963,
+          "ratio": 0.8125,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 14.373846834114081,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.778948067034563,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.823529411764706,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 9.343614510989479,
+          "exact_value": 13.591353606285404,
+          "ratio": 0.6874675460337127,
+          "messages": 22,
+          "broadcast": 209,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.739829803713404,
+          "exact_value": 13.590037290163487,
+          "ratio": 0.9374389143828571,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.583870109475003,
+          "exact_value": 13.586914910191057,
+          "ratio": 0.9997759019809735,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 15.219367236120792,
+          "ratio": 0.9444444444444444,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.620301500394174,
+          "exact_value": 13.461654933753785,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.74246705852669,
+          "exact_value": 13.591965102881774,
+          "ratio": 0.9374999834148359,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 10.193423009077131,
+          "exact_value": 10.193789215475674,
+          "ratio": 0.9999640755374865,
+          "messages": 24,
+          "broadcast": 222,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.741884101560997,
+          "exact_value": 14.440862700558712,
+          "ratio": 0.8823492311901848,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.419289504940233,
+          "exact_value": 14.419289504940233,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 14.373846834114081,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.441184989843324,
+          "exact_value": 14.441348017095663,
+          "ratio": 0.9999887110779307,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.734054357835422,
+          "exact_value": 12.736057096230788,
+          "ratio": 0.9998427505168803,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.440432149802735,
+          "exact_value": 14.440987160273288,
+          "ratio": 0.9999615669992368,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 14.373846834114081,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.620301500394174,
+          "exact_value": 13.461654933753785,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 10.193987398208215,
+          "exact_value": 10.193996459060394,
+          "ratio": 0.9999991111580021,
+          "messages": 24,
+          "broadcast": 222,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.742490924249005,
+          "exact_value": 13.591991138364927,
+          "ratio": 0.9374999434984833,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.042345352333813,
+          "exact_value": 11.042206503591133,
+          "ratio": 1.0000125743656971,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.837285628093948,
+          "exact_value": 12.682806030100659,
+          "ratio": 0.9333333333333333,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.620301500394174,
+          "exact_value": 13.461654933753785,
+          "ratio": 0.9375,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.441473237459357,
+          "exact_value": 14.441473237459357,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591763285361104,
+          "exact_value": 14.441250165095022,
+          "ratio": 0.9411763614630015,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.891759824635455,
+          "exact_value": 11.89101096446809,
+          "ratio": 1.000062976997465,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.026515503777825,
+          "exact_value": 12.722902504359029,
+          "ratio": 0.8666666666666667,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.837285628093948,
+          "exact_value": 13.52832643210737,
+          "ratio": 0.8749999999999999,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.742373394282264,
+          "exact_value": 13.591889365764503,
+          "ratio": 0.9374983161927425,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043384042891525,
+          "exact_value": 9.344476801002042,
+          "ratio": 1.1818087066904914,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.582625546441855,
+          "exact_value": 13.583573187853426,
+          "ratio": 0.9999302362199941,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.837285628093948,
+          "exact_value": 13.52832643210737,
+          "ratio": 0.8749999999999999,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.778948067034563,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.823529411764706,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043427765125735,
+          "exact_value": 10.193943101740407,
+          "ratio": 1.0833322939815404,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.44137273293202,
+          "exact_value": 15.290847346414969,
+          "ratio": 0.9444455500576223,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043370990184927,
+          "exact_value": 9.34443569812198,
+          "ratio": 1.1818125082078947,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 14.373846834114081,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.303008367113396,
+          "exact_value": 15.144361800473007,
+          "ratio": 0.9444444444444444,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.89285861277069,
+          "exact_value": 9.344437299346483,
+          "ratio": 1.2727206820257047,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.739175161074735,
+          "exact_value": 14.43653734958977,
+          "ratio": 0.8824259483134806,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591265986778236,
+          "exact_value": 14.441081011220888,
+          "ratio": 0.9411529494376262,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 13.57109600464963,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 14.373846834114081,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.778948067034563,
+          "exact_value": 13.461654933753785,
+          "ratio": 0.8750000000000001,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.74187509123654,
+          "exact_value": 13.5913481061997,
+          "ratio": 0.9374989877144216,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892773981305645,
+          "exact_value": 5.946395586975179,
+          "ratio": 1.999997108728395,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.725411603534647,
+          "exact_value": 12.729832718638988,
+          "ratio": 0.9996526965277504,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.8823529411764706,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 14.373846834114081,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.620301500394174,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.8823529411764707,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591764875192407,
+          "exact_value": 13.591764875192407,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591624856586728,
+          "exact_value": 14.441367560577335,
+          "ratio": 0.9411591249633261,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892117673275832,
+          "exact_value": 14.440739298397295,
+          "ratio": 0.8235116933795542,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.57109600464963,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 14.373846834114081,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.44136604390886,
+          "exact_value": 14.441386509819047,
+          "ratio": 0.9999985828292751,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.742279672464457,
+          "exact_value": 13.591710145815497,
+          "ratio": 0.9375037825087408,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 12.735919985463404,
+          "exact_value": 13.589726010648285,
+          "ratio": 0.9371726829138515,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.419289504940233,
+          "exact_value": 14.419289504940233,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 13.52832643210737,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 10.937594633674951,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.7647058823529413,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.89277824008163,
+          "exact_value": 11.043157049620381,
+          "ratio": 1.076936440063619,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.891949348473105,
+          "exact_value": 10.19317638392876,
+          "ratio": 1.1666578601762199,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.742059939588993,
+          "exact_value": 12.742219215639338,
+          "ratio": 0.9999875001326182,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.722902504359029,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.8823529411764706,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 13.52832643210737,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.591947381457043,
+          "exact_value": 14.441416222266326,
+          "ratio": 0.9411782869674832,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 10.193930462908058,
+          "exact_value": 10.193955074309027,
+          "ratio": 0.999997585686734,
+          "messages": 24,
+          "broadcast": 222,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 12.738752563211953,
+          "exact_value": 13.588551823788169,
+          "ratio": 0.937462117258989,
+          "messages": 30,
+          "broadcast": 255,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.874709004068427,
+          "exact_value": 14.419289504940233,
+          "ratio": 0.8235294117647058,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.373846834114081,
+          "exact_value": 15.219367236120792,
+          "ratio": 0.9444444444444444,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 14.303008367113396,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043464089786838,
+          "exact_value": 9.344460360403179,
+          "ratio": 1.1818193521996334,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.043483310766769,
+          "exact_value": 10.193993804141728,
+          "ratio": 1.0833323546145281,
+          "messages": 26,
+          "broadcast": 234,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 11.880664747302196,
+          "exact_value": 13.581038048874559,
+          "ratio": 0.8747979870571624,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.419289504940233,
+          "exact_value": 14.419289504940233,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.837285628093948,
+          "exact_value": 12.682806030100659,
+          "ratio": 0.9333333333333333,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 13.461654933753785,
+          "exact_value": 13.461654933753785,
+          "ratio": 1.0,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 11.892650406884014,
+          "exact_value": 11.892650052531204,
+          "ratio": 1.0000000297959504,
+          "messages": 28,
+          "broadcast": 245,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 10.193495090867644,
+          "exact_value": 9.343629395823534,
+          "ratio": 1.0909566999119196,
+          "messages": 24,
+          "broadcast": 222,
+          "exact_status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+          "time_limit_hit": true
+        },
+        {
+          "open": 24,
+          "auction_value": 14.440161513214363,
+          "exact_value": 14.440889394327785,
+          "ratio": 0.9999495958251915,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 14.419289504940233,
+          "exact_value": 14.419289504940233,
+          "ratio": 1.0,
+          "messages": 34,
+          "broadcast": 272,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 24,
+          "auction_value": 13.52832643210737,
+          "exact_value": 14.373846834114081,
+          "ratio": 0.9411764705882353,
+          "messages": 32,
+          "broadcast": 264,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        }
+      ]
+    }
+  },
+  "sweepbound_vs_b3": {
+    "scout_alt_None": {
+      "sweepbound_certified_area": 0.07829875,
+      "sweepbound_missed": 0.006833333333333332,
+      "sweepbound_flight": 9590.41897581061,
+      "b3_cleared_area": 0.8824393749999999,
+      "b3_missed": 0.18383333333333335,
+      "b3_flight": 9591.690652924537,
+      "scout_only_certified_area": 0.0,
+      "area_gain_over_scout_only_points": 7.829875
+    }
+  },
+  "verdict": {
+    "allocation_ok": true,
+    "area_or_validity_ok": true,
+    "note": "G2 passes when the auction reaches 95 in 100 of the exact value and SweepBound beats B3 on certified area at equal flight time (or B3 exceeds alpha); otherwise the gain and bid rules are reworked on development data and logged as an amendment (plan v1, 7.4)"
+  }
+}

@@ -34,3 +34,12 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   every alpha) and writes the second-look gain table by scout score band. Test missions are not generated here (the
   freeze is notebook 05). All randomness is seeded by (scenario, split, profile, prior, seed). Executed offline in
   fixture mode before upload.
+
+- Notebook 04 (agents and allocation): CPU, no model calls. Writes `src/agents.py` (verifier fleet, sequential
+  single-item auction with marginal route costs, team-orienteering exact reference allocator through SciPy's HiGHS,
+  second-look execution against the paired pool, agent-loss injection) and `src/baselines.py` (B0 to B7 rules, the
+  certification of any policy from calibration missions, batch helpers, result storage). On the development missions
+  of notebook 03, one half calibrates every certified policy and the other half evaluates all policies at every alpha;
+  gate G2 compares the auction with the exact allocator on small instances and SweepBound's certified area with B3's
+  at equal flight time. Results are stored per (scenario, policy, half) under `data/results/` so a rerun skips
+  finished policies. Executed offline in fixture mode before upload.

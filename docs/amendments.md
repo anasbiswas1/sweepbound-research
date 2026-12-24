@@ -147,3 +147,58 @@ pitch, date and time, source video and frame) is read as the plan's altitude and
 4. **Tests.** The unit tests that build synthetic pools now size their synthetic calibration sets from the production
    minimums (`N_MIN_CALIBRATION_MISSIONS_PER_BIN`, `N_MIN_PAIRS_PER_CELL`) instead of the fixture values, after one
    of them failed on the production configuration at the start of notebook 03. No science changed with that fix.
+
+## Amendment 6 (before notebook 04, 23 December 2026): definitions fixed in code for the agents, baselines and claims
+
+1. **Second-look gain (plan v1, Eq. 8).** A look at an open cell is a gain when it resolves the cell: a present
+   person is found (verifier score at or above the verifier's candidate threshold) or the joint statistic falls to or
+   below the development level lambda_0; an empty cell is resolved when the maximum of its k negative draws leaves the
+   joint statistic at or below lambda_0. The gain is the presence weight times the present-case probability plus one
+   minus the weight times the empty-case probability; the presence weight is the prior updated by the scout score
+   band's likelihood ratio from the development pools. Both probabilities are tabulated once per (scout bin, scout
+   score band) from the paired pool; a thin conditioning cell (amendment 2.10) gives no gain.
+2. **Auction and exact reference.** The sequential single-item auction awards the best gain per marginal cost, where
+   the cost is the travel from the end of the bidder's route plus the dwell; candidates are confirmed first at cost
+   alone. The exact reference solves the team-orienteering programme with the same route costs (a mixed-integer
+   programme), not an assignment with fixed costs, so the auction is compared with the true optimum of plan v1 Eq. (9).
+3. **Agent loss.** The first verifier is lost after half of its awarded looks; its remaining cells return to the pool
+   and are re-auctioned among the verifiers still flying.
+4. **C2 comparator (amendment 2.8).** The same fleet and budgets, the lowest scout scores re-looked first, the second
+   look's own marginal statistic, no paired model and no gain-based auction (policy `second_pass`). B5 keeps one
+   verifier-altitude UAV with the same rule.
+5. **Fixed-rule baselines.** B0 clears every non-candidate cell whose scout score is below a fixed confidence. B1 ranks
+   cells by the residual probability of containment, prior times one minus the assumed probability of detection
+   (constant 0.8, or a table by altitude band), and clears them in that order until the summed residual reaches
+   alpha times the expected number of people. B3 re-looks every cell whose scout score reaches a fixed level and
+   clears at a fixed verifier confidence. B4 clears when a logistic fit of the miss curve is at or below the nominal
+   alpha, without conformal adjustment. B2 flies the whole grid at the verifier's altitude in lawnmower order until the
+   same total flight time is spent and is certified on its own looks.
+6. **Scenarios.** One scenario per usable scout altitude band family: the highest recorded band with enough positives
+   and the unrecorded band of the land data; the verifier is the thermal detector where visual-thermal pairs exist,
+   else the visual scout at the lowest recorded band where high-low pairs exist, else none.
+7. **Claim C6 (amendment 2.6).** A bin-mix shift reverses the light-band proportions of the test missions; the per-bin
+   certificate is the main result, the single global lambda of plan v1 Eq. (6) the ablation that breaks, and the
+   weighted global lambda with the observable bin frequencies the repair. Within-bin drift feeds a bin from its
+   neighbouring band's pool while telemetry still names the bin; the empty-cell drift check (a two-sample
+   Kolmogorov-Smirnov test at level 0.01 against the calibration negative pool) refuses the bin.
+8. **Claim D1.** The front end answers two multiple-choice questions (accepted miss rate; priority region) with a
+   local open model; split-conformal prediction sets over the option letters at level 0.9 trigger a question when a
+   set is not exactly one stated option. The certificate is computed from the parsed alpha alone, so D1 holds when
+   every committed parse gives the same certificate as the true parameters and ambiguous instructions trigger a
+   question at least 90 in 100 times.
+
+## Amendment 8 (before notebook 04's first result, 23 December 2026): the verifier flight budget follows the scout pass
+
+1. **Problem.** Plan v1 gave every verifier a fixed 900 s of flight per mission. On the 40 x 40 grid of 60 m cells
+   (2.4 km by 2.4 km) a verifier at 6 m/s with an 8 s dwell buys about 17 looks with that budget, most of them spent
+   confirming candidates, so no second-look question exists at that scale: every re-look policy makes the same
+   handful of looks and claim C2 (ten points of certified area) could not be reached by any policy. The first
+   production run of notebook 04 died before any policy result was produced; the budget was examined on synthetic
+   pools only, and nothing from the calibration or test split was looked at.
+2. **Rule.** Each verifier flies for as long as the scout pass of the mission's grid (`VERIFIER_BUDGET_RATIO` = 1):
+   the verifiers fly alongside the scouts for the whole sweep, 4,800 s on the default grid. The budget scales with
+   the grid and the cell size, so the equal-flight-time comparisons (B2, the C2 comparator, the cell-size ablation)
+   keep their meaning. The small 10 x 10 allocation instances of gate G2 and claim C4 keep a fixed tight budget of
+   315 s per verifier so that the exact allocator and the auction have a real choice to make.
+3. **What is unchanged.** Dwell, speeds, the number of verifiers per detector, the gain rule, the auction, the
+   candidate-first rule, every claim and every margin.
