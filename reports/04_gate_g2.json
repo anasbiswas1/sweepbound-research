@@ -1,639 +1,29 @@
 {
   "small_instances": {
     "scout_alt_None": {
-      "n": 163,
+      "n": 196,
       "mean_ratio": 1.0,
-      "min_ratio": 0.9999999999999998,
+      "min_ratio": 0.9999999999999997,
       "share_at_least_95": 1.0,
-      "mean_messages": 6.049079754601227,
-      "mean_broadcast": 7.515337423312883,
+      "mean_messages": 13.494897959183673,
+      "mean_broadcast": 30.540816326530614,
       "time_limit_hits": 0,
-      "seconds": 1,
+      "seconds": 8,
       "rows": [
         {
-          "open": 4,
-          "auction_value": 45.187705007118105,
-          "exact_value": 45.187705007118105,
-          "ratio": 1.0,
-          "messages": 12,
-          "broadcast": 20,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 23.780615953892937,
-          "exact_value": 23.780615953892937,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
           "open": 2,
-          "auction_value": 65.98702836185133,
-          "exact_value": 65.98702836185133,
+          "auction_value": 42.18235163100393,
+          "exact_value": 42.18235163100393,
           "ratio": 1.0,
           "messages": 6,
           "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 24.043239350985726,
-          "exact_value": 24.043239350985726,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 5.727829576388886,
-          "exact_value": 5.727829576388886,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 28.85243672010322,
-          "exact_value": 28.85243672010322,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 1.010125575751889,
-          "exact_value": 1.010125575751889,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 7,
-          "auction_value": 95.23605615034933,
-          "exact_value": 95.23605615034933,
-          "ratio": 1.0,
-          "messages": 21,
-          "broadcast": 56,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 18.79093694041593,
-          "exact_value": 18.79093694041593,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 10.911273346560076,
-          "exact_value": 10.911273346560076,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.296926251779526,
-          "exact_value": 11.296926251779526,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 49.59816083113754,
-          "exact_value": 49.59816083113754,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 17.236420507870765,
-          "exact_value": 17.236420507870765,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 31.5018047984096,
-          "exact_value": 31.5018047984096,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 13.860817883371144,
-          "exact_value": 13.860817883371144,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 1.0697405656682635,
-          "exact_value": 1.0697405656682635,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 10.833804899552804,
-          "exact_value": 10.833804899552804,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 43.430248626316306,
-          "exact_value": 43.430248626316306,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 29.495032009252686,
-          "exact_value": 29.495032009252686,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.296926251779526,
-          "exact_value": 11.296926251779526,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 23.780615953892937,
-          "exact_value": 23.780615953892937,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 20.73258252663151,
-          "exact_value": 20.73258252663151,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 10.787226718268009,
-          "exact_value": 10.787226718268009,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 31.5018047984096,
-          "exact_value": 31.5018047984096,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 23.780615953892937,
-          "exact_value": 23.780615953892937,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 34.566040355853275,
-          "exact_value": 34.566040355853275,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 13.421079369063984,
-          "exact_value": 13.421079369063984,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 21.533202616906642,
-          "exact_value": 21.533202616906642,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 39.95894511050268,
-          "exact_value": 39.95894511050268,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 20.5373669752433,
-          "exact_value": 20.5373669752433,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 31.5018047984096,
-          "exact_value": 31.5018047984096,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 33.89077875533858,
-          "exact_value": 33.89077875533858,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 5.895963534334019,
-          "exact_value": 5.895963534334019,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 12.077810131395678,
-          "exact_value": 12.077810131395678,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 8.766014681339374,
-          "exact_value": 8.766014681339374,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 47.2527071976144,
-          "exact_value": 47.2527071976144,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 23.780615953892937,
-          "exact_value": 23.780615953892937,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 21.806993596548025,
-          "exact_value": 21.806993596548025,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 5.2312836443590465,
-          "exact_value": 5.2312836443590465,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.296926251779526,
-          "exact_value": 11.296926251779526,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 6.4208817281043205,
-          "exact_value": 6.4208817281043205,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 1.8694791456185085,
-          "exact_value": 1.8694791456185085,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 10.780425832845982,
-          "exact_value": 10.780425832845982,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.296926251779526,
-          "exact_value": 11.296926251779526,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 4,
-          "auction_value": 72.18068898907919,
-          "exact_value": 72.1806889890792,
-          "ratio": 0.9999999999999998,
-          "messages": 12,
-          "broadcast": 20,
           "exact_status": "optimal",
           "time_limit_hit": false
         },
         {
           "open": 6,
-          "auction_value": 37.301321883710315,
-          "exact_value": 37.301321883710315,
+          "auction_value": 20.8818991102056,
+          "exact_value": 20.8818991102056,
           "ratio": 1.0,
           "messages": 18,
           "broadcast": 42,
@@ -641,19 +31,49 @@
           "time_limit_hit": false
         },
         {
-          "open": 1,
-          "auction_value": 11.296926251779526,
-          "exact_value": 11.296926251779526,
+          "open": 6,
+          "auction_value": 16.51650966531098,
+          "exact_value": 16.516509665310977,
+          "ratio": 1.0000000000000002,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 11,
+          "auction_value": 74.84696813919169,
+          "exact_value": 74.8469681391917,
+          "ratio": 0.9999999999999998,
+          "messages": 33,
+          "broadcast": 132,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 8,
+          "auction_value": 39.473680331477816,
+          "exact_value": 39.473680331477816,
           "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
+          "messages": 24,
+          "broadcast": 72,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 29.590779993484393,
+          "exact_value": 29.590779993484396,
+          "ratio": 0.9999999999999999,
+          "messages": 12,
+          "broadcast": 20,
           "exact_status": "optimal",
           "time_limit_hit": false
         },
         {
           "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
+          "auction_value": 2.507160119958758,
+          "exact_value": 2.507160119958758,
           "ratio": 1.0,
           "messages": 6,
           "broadcast": 6,
@@ -662,8 +82,8 @@
         },
         {
           "open": 2,
-          "auction_value": 70.70333655290545,
-          "exact_value": 70.70333655290545,
+          "auction_value": 2.502143155083858,
+          "exact_value": 2.502143155083858,
           "ratio": 1.0,
           "messages": 6,
           "broadcast": 6,
@@ -671,9 +91,59 @@
           "time_limit_hit": false
         },
         {
+          "open": 7,
+          "auction_value": 26.79712429462404,
+          "exact_value": 26.797124294624037,
+          "ratio": 1.0000000000000002,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 5.154153652853498,
+          "exact_value": 5.154153652853497,
+          "ratio": 1.0000000000000004,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 48.09301918707255,
+          "exact_value": 48.09301918707255,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 7.632997054641692,
+          "exact_value": 7.632997054641691,
+          "ratio": 1.0000000000000002,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 9,
+          "auction_value": 88.43807480429201,
+          "exact_value": 88.43807480429199,
+          "ratio": 1.0000000000000002,
+          "messages": 27,
+          "broadcast": 90,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
           "open": 2,
-          "auction_value": 1.8381920130674052,
-          "exact_value": 1.8381920130674052,
+          "auction_value": 15.877612800037886,
+          "exact_value": 15.877612800037886,
           "ratio": 1.0,
           "messages": 6,
           "broadcast": 6,
@@ -681,79 +151,19 @@
           "time_limit_hit": false
         },
         {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
+          "open": 5,
+          "auction_value": 5.409888735532363,
+          "exact_value": 5.409888735532363,
           "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
+          "messages": 15,
+          "broadcast": 30,
           "exact_status": "optimal",
           "time_limit_hit": false
         },
         {
           "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 48.64024409511285,
-          "exact_value": 48.64024409511285,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 13.900234095025803,
-          "exact_value": 13.900234095025803,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 3.4252845113196733,
-          "exact_value": 3.4252845113196733,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 47.2527071976144,
-          "exact_value": 47.2527071976144,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
+          "auction_value": 55.08824277851823,
+          "exact_value": 55.08824277851823,
           "ratio": 1.0,
           "messages": 6,
           "broadcast": 6,
@@ -762,598 +172,38 @@
         },
         {
           "open": 6,
-          "auction_value": 92.79809819207273,
-          "exact_value": 92.79809819207273,
-          "ratio": 1.0,
-          "messages": 17,
-          "broadcast": 41,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 14.450053950298706,
-          "exact_value": 14.450053950298706,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 31.5018047984096,
-          "exact_value": 31.5018047984096,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 5,
-          "auction_value": 56.48463125889763,
-          "exact_value": 56.48463125889763,
-          "ratio": 1.0,
-          "messages": 15,
-          "broadcast": 30,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 4,
-          "auction_value": 31.707487938523915,
-          "exact_value": 31.707487938523915,
-          "ratio": 1.0,
-          "messages": 12,
-          "broadcast": 20,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 0.9607419369110435,
-          "exact_value": 0.9607419369110435,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 30.876800182063445,
-          "exact_value": 30.876800182063445,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 12.564328926720684,
-          "exact_value": 12.564328926720684,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.296926251779526,
-          "exact_value": 11.296926251779526,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 43.03546982883754,
-          "exact_value": 43.03546982883754,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 1.8419910933102854,
-          "exact_value": 1.8419910933102854,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.495245275044802,
-          "exact_value": 11.495245275044802,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 24.35486701349636,
-          "exact_value": 24.35486701349636,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 16.190156530717097,
-          "exact_value": 16.190156530717097,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 31.5018047984096,
-          "exact_value": 31.5018047984096,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.296926251779526,
-          "exact_value": 11.296926251779526,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 46.43680783342382,
-          "exact_value": 46.43680783342382,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 2.7560548220545966,
-          "exact_value": 2.7560548220545966,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 17.048655493392236,
-          "exact_value": 17.048655493392236,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 31.5018047984096,
-          "exact_value": 31.5018047984096,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 33.89077875533858,
-          "exact_value": 33.89077875533858,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 13.141211393674727,
-          "exact_value": 13.141211393674727,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 47.2527071976144,
-          "exact_value": 47.2527071976144,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.296926251779526,
-          "exact_value": 11.296926251779526,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.365980615049178,
-          "exact_value": 11.365980615049178,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 3.9826505986172087,
-          "exact_value": 3.9826505986172087,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 1.2294912797115372,
-          "exact_value": 1.2294912797115372,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 0.9699271857258742,
-          "exact_value": 0.9699271857258742,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 39.6578095824713,
-          "exact_value": 39.6578095824713,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 21.94709642235655,
-          "exact_value": 21.94709642235655,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 66.03204185181102,
-          "exact_value": 66.03204185181102,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 5.102607994487371,
-          "exact_value": 5.102607994487371,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 1.018409176782154,
-          "exact_value": 1.018409176782154,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.074676024785436,
-          "exact_value": 7.074676024785436,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 5,
-          "auction_value": 55.618829135354055,
-          "exact_value": 55.61882913535405,
+          "auction_value": 32.750615562256264,
+          "exact_value": 32.75061556225626,
           "ratio": 1.0000000000000002,
-          "messages": 15,
-          "broadcast": 30,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 85.19940509846232,
+          "exact_value": 85.19940509846234,
+          "ratio": 0.9999999999999998,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 9,
+          "auction_value": 78.47388024144065,
+          "exact_value": 78.47388024144064,
+          "ratio": 1.0000000000000002,
+          "messages": 24,
+          "broadcast": 84,
           "exact_status": "optimal",
           "time_limit_hit": false
         },
         {
           "open": 1,
-          "auction_value": 1.0602723559333769,
-          "exact_value": 1.0602723559333769,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 23.780615953892937,
-          "exact_value": 23.780615953892937,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 5.450584282658816,
-          "exact_value": 5.450584282658816,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 10.955212367306846,
-          "exact_value": 10.955212367306846,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 2.1548208435252993,
-          "exact_value": 2.1548208435252993,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 20.41810967247557,
-          "exact_value": 20.41810967247557,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 8.217055353322214,
-          "exact_value": 8.217055353322214,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
+          "auction_value": 1.2471790071995832,
+          "exact_value": 1.2471790071995832,
           "ratio": 1.0,
           "messages": 3,
           "broadcast": 2,
@@ -1362,9 +212,89 @@
         },
         {
           "open": 4,
-          "auction_value": 59.067570061434864,
-          "exact_value": 59.06757006143486,
+          "auction_value": 6.9711204534190605,
+          "exact_value": 6.971120453419061,
+          "ratio": 0.9999999999999999,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 11.532098144240896,
+          "exact_value": 11.532098144240894,
           "ratio": 1.0000000000000002,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 6.119260730689384,
+          "exact_value": 6.119260730689384,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 42.18235163100393,
+          "exact_value": 42.18235163100393,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 10,
+          "auction_value": 39.261655065327346,
+          "exact_value": 39.261655065327346,
+          "ratio": 1.0,
+          "messages": 29,
+          "broadcast": 109,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 23.05558727302529,
+          "exact_value": 23.05558727302529,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 47.76682609891902,
+          "exact_value": 47.766826098919026,
+          "ratio": 0.9999999999999999,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 4.854931078182885,
+          "exact_value": 4.854931078182885,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 4.206024817516549,
+          "exact_value": 4.206024817516549,
+          "ratio": 1.0,
           "messages": 12,
           "broadcast": 20,
           "exact_status": "optimal",
@@ -1372,8 +302,78 @@
         },
         {
           "open": 5,
-          "auction_value": 21.807343252175244,
-          "exact_value": 21.807343252175244,
+          "auction_value": 25.373986469548555,
+          "exact_value": 25.373986469548562,
+          "ratio": 0.9999999999999997,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 48.883909977655584,
+          "exact_value": 48.88390997765559,
+          "ratio": 0.9999999999999999,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 17.763688672510565,
+          "exact_value": 17.76368867251056,
+          "ratio": 1.0000000000000002,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 46.43361067245296,
+          "exact_value": 46.43361067245296,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 31.43332057942868,
+          "exact_value": 31.43332057942868,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 2.5703241241369663,
+          "exact_value": 2.570324124136966,
+          "ratio": 1.0000000000000002,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 63.273527446505895,
+          "exact_value": 63.273527446505895,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 19.630827532663673,
+          "exact_value": 19.630827532663673,
           "ratio": 1.0,
           "messages": 15,
           "broadcast": 30,
@@ -1382,8 +382,8 @@
         },
         {
           "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
+          "auction_value": 10.41930142330368,
+          "exact_value": 10.41930142330368,
           "ratio": 1.0,
           "messages": 3,
           "broadcast": 2,
@@ -1392,8 +392,8 @@
         },
         {
           "open": 7,
-          "auction_value": 79.07848376245668,
-          "exact_value": 79.07848376245668,
+          "auction_value": 7.755525039570092,
+          "exact_value": 7.755525039570092,
           "ratio": 1.0,
           "messages": 21,
           "broadcast": 56,
@@ -1401,100 +401,20 @@
           "time_limit_hit": false
         },
         {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
+          "open": 6,
+          "auction_value": 11.84194561539224,
+          "exact_value": 11.84194561539224,
           "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 2.4674552039410322,
-          "exact_value": 2.4674552039410322,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 3,
-          "auction_value": 47.2527071976144,
-          "exact_value": 47.2527071976144,
-          "ratio": 1.0,
-          "messages": 9,
-          "broadcast": 12,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 11.296926251779526,
-          "exact_value": 11.296926251779526,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 7.926871984630979,
-          "exact_value": 7.926871984630979,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 31.917363548084666,
-          "exact_value": 31.917363548084666,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 19.708122775758547,
-          "exact_value": 19.708122775758547,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 5.484745793291025,
-          "exact_value": 5.484745793291025,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
+          "messages": 18,
+          "broadcast": 42,
           "exact_status": "optimal",
           "time_limit_hit": false
         },
         {
           "open": 4,
-          "auction_value": 45.187705007118105,
-          "exact_value": 45.187705007118105,
-          "ratio": 1.0,
+          "auction_value": 3.945756359421273,
+          "exact_value": 3.9457563594212735,
+          "ratio": 0.9999999999999999,
           "messages": 12,
           "broadcast": 20,
           "exact_status": "optimal",
@@ -1502,8 +422,68 @@
         },
         {
           "open": 5,
-          "auction_value": 39.634359923154896,
-          "exact_value": 39.634359923154896,
+          "auction_value": 44.48007263920022,
+          "exact_value": 44.48007263920023,
+          "ratio": 0.9999999999999999,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 47.632838400113656,
+          "exact_value": 47.632838400113656,
+          "ratio": 1.0,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 4.988716028798333,
+          "exact_value": 4.988716028798333,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 9,
+          "auction_value": 28.845540767690125,
+          "exact_value": 28.845540767690128,
+          "ratio": 0.9999999999999999,
+          "messages": 25,
+          "broadcast": 87,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 8,
+          "auction_value": 19.40475093106471,
+          "exact_value": 19.40475093106471,
+          "ratio": 1.0,
+          "messages": 24,
+          "broadcast": 72,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 17.386434040236413,
+          "exact_value": 17.386434040236413,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 6.267900299896895,
+          "exact_value": 6.267900299896895,
           "ratio": 1.0,
           "messages": 15,
           "broadcast": 30,
@@ -1512,8 +492,8 @@
         },
         {
           "open": 1,
-          "auction_value": 36.61401068529059,
-          "exact_value": 36.61401068529059,
+          "auction_value": 1.251071577541929,
+          "exact_value": 1.251071577541929,
           "ratio": 1.0,
           "messages": 3,
           "broadcast": 2,
@@ -1522,8 +502,8 @@
         },
         {
           "open": 3,
-          "auction_value": 25.06956711965133,
-          "exact_value": 25.06956711965133,
+          "auction_value": 21.947095059816323,
+          "exact_value": 21.947095059816323,
           "ratio": 1.0,
           "messages": 9,
           "broadcast": 12,
@@ -1531,9 +511,49 @@
           "time_limit_hit": false
         },
         {
+          "open": 6,
+          "auction_value": 46.36047180780302,
+          "exact_value": 46.36047180780302,
+          "ratio": 1.0,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 21.567570789815413,
+          "exact_value": 21.56757078981541,
+          "ratio": 1.0000000000000002,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 4.821816040288557,
+          "exact_value": 4.821816040288557,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 44.48007263920022,
+          "exact_value": 44.48007263920023,
+          "ratio": 0.9999999999999999,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
           "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
+          "auction_value": 14.963429041289098,
+          "exact_value": 14.963429041289098,
           "ratio": 1.0,
           "messages": 3,
           "broadcast": 2,
@@ -1542,8 +562,178 @@
         },
         {
           "open": 2,
-          "auction_value": 22.593852503559052,
-          "exact_value": 22.593852503559052,
+          "auction_value": 20.83860284660736,
+          "exact_value": 20.83860284660736,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 11,
+          "auction_value": 48.40516966471077,
+          "exact_value": 48.40516966471077,
+          "ratio": 1.0,
+          "messages": 33,
+          "broadcast": 132,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 2.9568853079619766,
+          "exact_value": 2.9568853079619766,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 69.15594218835196,
+          "exact_value": 69.15594218835196,
+          "ratio": 1.0,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 24.12040640956918,
+          "exact_value": 24.120406409569178,
+          "ratio": 1.0000000000000002,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 5.004286310167716,
+          "exact_value": 5.004286310167716,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 2.791201025302327,
+          "exact_value": 2.791201025302327,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 12.37880574049763,
+          "exact_value": 12.37880574049763,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 25.827695550410322,
+          "exact_value": 25.827695550410322,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 1.253580059979379,
+          "exact_value": 1.253580059979379,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 14.963429041289098,
+          "exact_value": 14.963429041289098,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 41.12245851725224,
+          "exact_value": 41.12245851725224,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 44.46614595505683,
+          "exact_value": 44.46614595505684,
+          "ratio": 0.9999999999999999,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 8,
+          "auction_value": 16.724846980525903,
+          "exact_value": 16.724846980525903,
+          "ratio": 1.0,
+          "messages": 24,
+          "broadcast": 72,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 18.130877433969037,
+          "exact_value": 18.130877433969037,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 22.8668263495898,
+          "exact_value": 22.8668263495898,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 19.630827532663673,
+          "exact_value": 19.630827532663673,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 20.56122925862612,
+          "exact_value": 20.56122925862612,
           "ratio": 1.0,
           "messages": 6,
           "broadcast": 6,
@@ -1552,8 +742,8 @@
         },
         {
           "open": 4,
-          "auction_value": 31.707487938523915,
-          "exact_value": 31.707487938523915,
+          "auction_value": 6.227234641592599,
+          "exact_value": 6.227234641592599,
           "ratio": 1.0,
           "messages": 12,
           "broadcast": 20,
@@ -1561,39 +751,19 @@
           "time_limit_hit": false
         },
         {
-          "open": 1,
-          "auction_value": 0.9082669835526865,
-          "exact_value": 0.9082669835526865,
+          "open": 3,
+          "auction_value": 8.132265613538552,
+          "exact_value": 8.132265613538552,
           "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 1,
-          "auction_value": 10.718909499256693,
-          "exact_value": 10.718909499256693,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 4,
-          "auction_value": 45.187705007118105,
-          "exact_value": 45.187705007118105,
-          "ratio": 1.0,
-          "messages": 12,
-          "broadcast": 20,
+          "messages": 9,
+          "broadcast": 12,
           "exact_status": "optimal",
           "time_limit_hit": false
         },
         {
           "open": 2,
-          "auction_value": 15.853743969261958,
-          "exact_value": 15.853743969261958,
+          "auction_value": 16.208587244163635,
+          "exact_value": 16.208587244163635,
           "ratio": 1.0,
           "messages": 6,
           "broadcast": 6,
@@ -1601,29 +771,19 @@
           "time_limit_hit": false
         },
         {
-          "open": 1,
-          "auction_value": 31.0290650592423,
-          "exact_value": 31.0290650592423,
-          "ratio": 1.0,
-          "messages": 3,
-          "broadcast": 2,
-          "exact_status": "optimal",
-          "time_limit_hit": false
-        },
-        {
-          "open": 2,
-          "auction_value": 3.6742354262905352,
-          "exact_value": 3.6742354262905352,
-          "ratio": 1.0,
-          "messages": 6,
-          "broadcast": 6,
+          "open": 6,
+          "auction_value": 64.83973886883128,
+          "exact_value": 64.83973886883126,
+          "ratio": 1.0000000000000002,
+          "messages": 18,
+          "broadcast": 42,
           "exact_status": "optimal",
           "time_limit_hit": false
         },
         {
           "open": 1,
-          "auction_value": 15.7509023992048,
-          "exact_value": 15.7509023992048,
+          "auction_value": 14.963429041289098,
+          "exact_value": 14.963429041289098,
           "ratio": 1.0,
           "messages": 3,
           "broadcast": 2,
@@ -1632,11 +792,1181 @@
         },
         {
           "open": 3,
-          "auction_value": 33.89077875533858,
-          "exact_value": 33.89077875533858,
+          "auction_value": 12.774972643712228,
+          "exact_value": 12.774972643712228,
           "ratio": 1.0,
           "messages": 9,
           "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 5.089762468675989,
+          "exact_value": 5.089762468675989,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 3.40430385459512,
+          "exact_value": 3.4043038545951196,
+          "ratio": 1.0000000000000002,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 2.928782749382029,
+          "exact_value": 2.928782749382029,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 8,
+          "auction_value": 68.07840857466097,
+          "exact_value": 68.07840857466095,
+          "ratio": 1.0000000000000002,
+          "messages": 24,
+          "broadcast": 72,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 59.516828346363255,
+          "exact_value": 59.51682834636325,
+          "ratio": 1.0000000000000002,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 31.257904269911037,
+          "exact_value": 31.257904269911037,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 6.226147973282803,
+          "exact_value": 6.226147973282803,
+          "ratio": 1.0,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 51.399939407181805,
+          "exact_value": 51.399939407181805,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 18.957963095856847,
+          "exact_value": 18.957963095856847,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 42.18235163100393,
+          "exact_value": 42.18235163100393,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 19.630827532663673,
+          "exact_value": 19.630827532663673,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 11.666480430503263,
+          "exact_value": 11.666480430503263,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 3.351772848907882,
+          "exact_value": 3.3517728489078826,
+          "ratio": 0.9999999999999999,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 0.9621582646622544,
+          "exact_value": 0.9621582646622544,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 3.297149053886947,
+          "exact_value": 3.2971490538869475,
+          "ratio": 0.9999999999999999,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 41.97291251924147,
+          "exact_value": 41.97291251924147,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 8,
+          "auction_value": 23.7209300840826,
+          "exact_value": 23.7209300840826,
+          "ratio": 1.0,
+          "messages": 23,
+          "broadcast": 71,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 24.302766280224873,
+          "exact_value": 24.30276628022487,
+          "ratio": 1.0000000000000002,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 6.013024762270744,
+          "exact_value": 6.013024762270744,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 29.46330774157729,
+          "exact_value": 29.46330774157729,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 1.2596102846180088,
+          "exact_value": 1.2596102846180088,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 21.613246289610423,
+          "exact_value": 21.613246289610423,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 18.379755955121745,
+          "exact_value": 18.379755955121745,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 11,
+          "auction_value": 58.88614718976281,
+          "exact_value": 58.886147189762795,
+          "ratio": 1.0000000000000002,
+          "messages": 33,
+          "broadcast": 132,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 32.96197022304681,
+          "exact_value": 32.961970223046805,
+          "ratio": 1.0000000000000002,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 5.515606331609129,
+          "exact_value": 5.515606331609129,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 42.297899156520685,
+          "exact_value": 42.297899156520685,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 44.48007263920022,
+          "exact_value": 44.48007263920022,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 17.128684377579816,
+          "exact_value": 17.128684377579816,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 11.527793636512644,
+          "exact_value": 11.527793636512644,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 29.844307392280673,
+          "exact_value": 29.844307392280676,
+          "ratio": 0.9999999999999999,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 55.33083763849903,
+          "exact_value": 55.33083763849903,
+          "ratio": 1.0,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 3.8804978934425325,
+          "exact_value": 3.880497893442532,
+          "ratio": 1.0000000000000002,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 64.83973886883128,
+          "exact_value": 64.83973886883126,
+          "ratio": 1.0000000000000002,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 31.177929660120125,
+          "exact_value": 31.177929660120128,
+          "ratio": 0.9999999999999999,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 10.41930142330368,
+          "exact_value": 10.41930142330368,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 17.681107564847295,
+          "exact_value": 17.68110756484729,
+          "ratio": 1.0000000000000002,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 4.835453620554114,
+          "exact_value": 4.835453620554114,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 0.9591717467738711,
+          "exact_value": 0.9591717467738711,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 2.507160119958758,
+          "exact_value": 2.507160119958758,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 16.21450061883103,
+          "exact_value": 16.21450061883103,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 15.269330658111393,
+          "exact_value": 15.269330658111393,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 3.103319345191044,
+          "exact_value": 3.103319345191044,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 1.903217624159013,
+          "exact_value": 1.903217624159013,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 3.258169141069887,
+          "exact_value": 3.258169141069887,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 83.94582503848294,
+          "exact_value": 83.94582503848295,
+          "ratio": 0.9999999999999998,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 12,
+          "auction_value": 68.51473751031928,
+          "exact_value": 68.51473751031926,
+          "ratio": 1.0000000000000002,
+          "messages": 33,
+          "broadcast": 150,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 20.83860284660736,
+          "exact_value": 20.83860284660736,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 6.589320921734235,
+          "exact_value": 6.589320921734234,
+          "ratio": 1.0000000000000002,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 10,
+          "auction_value": 28.367714703107318,
+          "exact_value": 28.367714703107318,
+          "ratio": 1.0,
+          "messages": 29,
+          "broadcast": 109,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 14.085950482323423,
+          "exact_value": 14.085950482323423,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 6.267900299896895,
+          "exact_value": 6.267900299896895,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 5.004286310167716,
+          "exact_value": 5.004286310167716,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 8.730253050397081,
+          "exact_value": 8.730253050397081,
+          "ratio": 1.0,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 109.70201055186932,
+          "exact_value": 109.70201055186934,
+          "ratio": 0.9999999999999999,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 16.791716390611153,
+          "exact_value": 16.791716390611153,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 8.913551937749263,
+          "exact_value": 8.913551937749263,
+          "ratio": 1.0,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 9,
+          "auction_value": 49.49439287911773,
+          "exact_value": 49.49439287911773,
+          "ratio": 1.0,
+          "messages": 27,
+          "broadcast": 90,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 31.177929660120125,
+          "exact_value": 31.177929660120128,
+          "ratio": 0.9999999999999999,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 3.7415370215987496,
+          "exact_value": 3.7415370215987496,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 41.54040906992878,
+          "exact_value": 41.54040906992878,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 33.63986030872843,
+          "exact_value": 33.63986030872843,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 10.998724574104559,
+          "exact_value": 10.998724574104559,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 21.613246289610423,
+          "exact_value": 21.613246289610423,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 17.128684377579816,
+          "exact_value": 17.128684377579816,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 12.774972643712227,
+          "exact_value": 12.774972643712228,
+          "ratio": 0.9999999999999999,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 0.832006417072911,
+          "exact_value": 0.832006417072911,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 6.898784400583829,
+          "exact_value": 6.89878440058383,
+          "ratio": 0.9999999999999999,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 5.531772004637082,
+          "exact_value": 5.531772004637082,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 3.7607401799381366,
+          "exact_value": 3.7607401799381366,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 6.2553578877096445,
+          "exact_value": 6.2553578877096445,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 35.83055991673751,
+          "exact_value": 35.83055991673751,
+          "ratio": 1.0,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 67.96797448230204,
+          "exact_value": 67.96797448230203,
+          "ratio": 1.0000000000000002,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 9,
+          "auction_value": 65.09486683407488,
+          "exact_value": 65.09486683407489,
+          "ratio": 0.9999999999999998,
+          "messages": 26,
+          "broadcast": 89,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 31.26539349052839,
+          "exact_value": 31.265393490528393,
+          "ratio": 0.9999999999999999,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 6.267900299896895,
+          "exact_value": 6.267900299896895,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 30.504154022533843,
+          "exact_value": 30.504154022533843,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 25.549945287424457,
+          "exact_value": 25.549945287424457,
+          "ratio": 1.0,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 73.08287087416363,
+          "exact_value": 73.08287087416363,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 10.399051654093165,
+          "exact_value": 10.399051654093165,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 4.817803488612978,
+          "exact_value": 4.817803488612977,
+          "ratio": 1.0000000000000002,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 85.19940509846234,
+          "exact_value": 85.19940509846231,
+          "ratio": 1.0000000000000004,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 29.926858082578196,
+          "exact_value": 29.926858082578196,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 12.774972643712228,
+          "exact_value": 12.774972643712228,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 54.527519763595585,
+          "exact_value": 54.52751976359559,
+          "ratio": 0.9999999999999999,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 12.804283763121273,
+          "exact_value": 12.804283763121273,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 3.666242410244492,
+          "exact_value": 3.666242410244492,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 7.521480359876274,
+          "exact_value": 7.521480359876274,
+          "ratio": 1.0,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 9,
+          "auction_value": 29.291482309023205,
+          "exact_value": 29.291482309023205,
+          "ratio": 1.0,
+          "messages": 27,
+          "broadcast": 90,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 0.9542209858662279,
+          "exact_value": 0.9542209858662279,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 3.4891296484621024,
+          "exact_value": 3.489129648462103,
+          "ratio": 0.9999999999999999,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 17.8367030390179,
+          "exact_value": 17.8367030390179,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 2.507160119958758,
+          "exact_value": 2.507160119958758,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 18.379755955121745,
+          "exact_value": 18.379755955121745,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 6.235895035997916,
+          "exact_value": 6.235895035997916,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 17.355708973530806,
+          "exact_value": 17.355708973530806,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 1,
+          "auction_value": 22.609369595650254,
+          "exact_value": 22.609369595650254,
+          "ratio": 1.0,
+          "messages": 3,
+          "broadcast": 2,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 4,
+          "auction_value": 4.773867920762861,
+          "exact_value": 4.773867920762861,
+          "ratio": 1.0,
+          "messages": 12,
+          "broadcast": 20,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 3.7607401799381366,
+          "exact_value": 3.7607401799381366,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 17.128684377579816,
+          "exact_value": 17.128684377579816,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 2.4943580143991664,
+          "exact_value": 2.4943580143991664,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 3.471548482254758,
+          "exact_value": 3.471548482254758,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 29.045138162201578,
+          "exact_value": 29.045138162201578,
+          "ratio": 1.0,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 14.317556316990093,
+          "exact_value": 14.317556316990093,
+          "ratio": 1.0,
+          "messages": 19,
+          "broadcast": 53,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 46.465162285050525,
+          "exact_value": 46.465162285050525,
+          "ratio": 1.0,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 8,
+          "auction_value": 90.26139049005961,
+          "exact_value": 90.26139049005961,
+          "ratio": 1.0,
+          "messages": 23,
+          "broadcast": 71,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 15.269330658111393,
+          "exact_value": 15.269330658111397,
+          "ratio": 0.9999999999999998,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 8,
+          "auction_value": 89.74619011110977,
+          "exact_value": 89.74619011110975,
+          "ratio": 1.0000000000000002,
+          "messages": 23,
+          "broadcast": 71,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 20.7136595849218,
+          "exact_value": 20.7136595849218,
+          "ratio": 1.0,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 7,
+          "auction_value": 15.613678468562053,
+          "exact_value": 15.613678468562053,
+          "ratio": 1.0,
+          "messages": 21,
+          "broadcast": 56,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 3,
+          "auction_value": 30.504154022533843,
+          "exact_value": 30.504154022533843,
+          "ratio": 1.0,
+          "messages": 9,
+          "broadcast": 12,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 9,
+          "auction_value": 29.29148230902321,
+          "exact_value": 29.29148230902321,
+          "ratio": 1.0,
+          "messages": 27,
+          "broadcast": 90,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 6,
+          "auction_value": 70.70667083810432,
+          "exact_value": 70.70667083810432,
+          "ratio": 1.0,
+          "messages": 18,
+          "broadcast": 42,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 2,
+          "auction_value": 1.9101282613389516,
+          "exact_value": 1.9101282613389516,
+          "ratio": 1.0,
+          "messages": 6,
+          "broadcast": 6,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 4.5626505345339154,
+          "exact_value": 4.5626505345339154,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 5,
+          "auction_value": 44.48007263920022,
+          "exact_value": 44.48007263920022,
+          "ratio": 1.0,
+          "messages": 15,
+          "broadcast": 30,
+          "exact_status": "optimal",
+          "time_limit_hit": false
+        },
+        {
+          "open": 11,
+          "auction_value": 53.888196287823305,
+          "exact_value": 53.888196287823305,
+          "ratio": 1.0,
+          "messages": 33,
+          "broadcast": 132,
           "exact_status": "optimal",
           "time_limit_hit": false
         }
@@ -1645,14 +1975,14 @@
   },
   "sweepbound_vs_b3": {
     "scout_alt_None": {
-      "sweepbound_certified_area": 0.8068287499999999,
-      "sweepbound_missed": 0.024166666666666663,
-      "sweepbound_flight": 8971.356462582928,
-      "b3_cleared_area": 0.9600975,
-      "b3_missed": 0.09316666666666666,
-      "b3_flight": 14377.727298447364,
-      "scout_only_certified_area": 0.8068287499999999,
-      "area_gain_over_scout_only_points": 0.0
+      "sweepbound_certified_area": 0.79158625,
+      "sweepbound_missed": 0.012833333333333332,
+      "sweepbound_flight": 11195.38166536818,
+      "b3_cleared_area": 0.972174375,
+      "b3_missed": 0.08733333333333335,
+      "b3_flight": 14374.88699244175,
+      "scout_only_certified_area": 0.792845625,
+      "area_gain_over_scout_only_points": -0.12593749999999515
     }
   },
   "verdict": {

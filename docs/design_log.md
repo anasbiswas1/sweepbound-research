@@ -73,3 +73,5 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
 - Notebook 02 (fourth run, 24 December 2026, amendment 11): recomputed on the stratified split; the calibration split now holds the paired flight Baker and the test split the paired flight Carnation.
 
 - Notebook 03 (fourth run, 24 December 2026, amendment 11): recomputed on the stratified split; the calibration split now holds the paired flight Baker and the test split the paired flight Carnation.
+
+- Notebook 04 (fourth run, 24 December 2026, amendment 11): recomputed on the stratified split; the calibration split now holds the paired flight Baker and the test split the paired flight Carnation.
