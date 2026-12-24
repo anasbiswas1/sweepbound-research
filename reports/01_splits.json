@@ -56,16 +56,16 @@
     "mobdrone:DJI_0915_0018_60m": "test",
     "mobdrone:DJI_0915_0011_30m": "test",
     "wisard:200426_SkookumCreek_Mavic_Mini": "development",
-    "wisard:200614_SuddenValley_Phantom": "development",
-    "wisard:210529_Carnation_Enterprise": "development",
-    "wisard:220109_Baker_Enterprise": "development",
+    "wisard:200528_Everson_Mavic_Mini": "calibration",
+    "wisard:200614_SuddenValley_Phantom": "test",
+    "wisard:200505_Bellingham_Mavic_Mini": "development",
+    "wisard:210327_Airfield_FLIR": "development",
+    "wisard:210924_FHL_Enterprise": "development",
+    "wisard:220109_Baker_Enterprise": "calibration",
+    "wisard:210529_Carnation_Enterprise": "test",
     "wisard:210417_MtErie_Enterprise": "development",
-    "wisard:200528_Everson_Mavic_Mini": "development",
-    "wisard:200910_Carnation_FLIR": "calibration",
-    "wisard:200505_Bellingham_Mavic_Mini": "calibration",
+    "wisard:200910_Carnation_FLIR": "development",
     "wisard:200929_Karen_FLIR": "calibration",
-    "wisard:200704_Baker_FLIR": "test",
-    "wisard:210924_FHL_Enterprise": "test",
-    "wisard:210327_Airfield_FLIR": "test"
+    "wisard:200704_Baker_FLIR": "test"
   }
 }

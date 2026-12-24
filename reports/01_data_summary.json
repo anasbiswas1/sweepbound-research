@@ -1,5 +1,5 @@
 {
-  "suite_version": 5,
+  "suite_version": 6,
   "fixture": false,
   "gpu": true,
   "acquisition": {
@@ -82,33 +82,33 @@
       "epochs_done": 12,
       "epochs": 12,
       "metrics": {
-        "metrics/precision(B)": 0.93157,
-        "metrics/recall(B)": 0.84139,
-        "metrics/mAP50(B)": 0.90028,
-        "metrics/mAP50-95(B)": 0.46015
+        "metrics/precision(B)": 0.93139,
+        "metrics/recall(B)": 0.86483,
+        "metrics/mAP50(B)": 0.92083,
+        "metrics/mAP50-95(B)": 0.47615
       },
       "export": {
         "yaml": "/content/scratch/yolo/scout_rgb/data.yaml",
         "train": 8000,
-        "val": 1348,
+        "val": 1322,
         "train_groups": 30,
-        "val_groups": 8
+        "val_groups": 7
       }
     },
     "verifier_thermal": {
       "epochs_done": 12,
       "epochs": 12,
       "metrics": {
-        "metrics/precision(B)": 0.87349,
-        "metrics/recall(B)": 0.72679,
-        "metrics/mAP50(B)": 0.81876,
-        "metrics/mAP50-95(B)": 0.39011
+        "metrics/precision(B)": 0.88371,
+        "metrics/recall(B)": 0.67564,
+        "metrics/mAP50(B)": 0.76792,
+        "metrics/mAP50-95(B)": 0.35236
       },
       "export": {
         "yaml": "/content/scratch/yolo/verifier_thermal/data.yaml",
-        "train": 3529,
-        "val": 708,
-        "train_groups": 2,
+        "train": 8000,
+        "val": 1500,
+        "train_groups": 3,
         "val_groups": 1
       }
     }
@@ -119,26 +119,26 @@
       "model": "scout_rgb",
       "cached": 16854,
       "new": 16854,
-      "img_per_s": 14.651951474835165
+      "img_per_s": 16.19191684974452
     },
     "mobdrone__scout_rgb": {
       "dataset": "mobdrone",
       "model": "scout_rgb",
       "cached": 12643,
       "new": 12643,
-      "img_per_s": 30.24105824286353
+      "img_per_s": 32.80681149935338
     },
     "wisard__verifier_thermal": {
       "dataset": "wisard",
       "model": "verifier_thermal",
       "cached": 24084,
       "new": 24084,
-      "img_per_s": 41.35003351049433
+      "img_per_s": 41.92476403027495
     }
   },
   "mobdrone_frames": {
     "stage": "mobdrone_frames",
-    "finished_at": "2026-12-24 02:45:25",
+    "finished_at": "2026-12-24 07:07:24",
     "written": 0,
     "missing_past_video_end": 0,
     "unmatched_clips": 0,

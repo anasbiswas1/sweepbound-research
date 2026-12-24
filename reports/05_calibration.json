@@ -1,0 +1,518 @@
+{
+  "alphas": [
+    0.02,
+    0.05,
+    0.1
+  ],
+  "levels": {
+    "scout_alt_1": {
+      "0.02": {
+        "scout_only": {
+          "crc": {
+            "rgb|1|1": {
+              "lambda": null,
+              "index": null,
+              "n": 674,
+              "risk_at": null
+            },
+            "rgb|1|2": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 477,
+              "risk_at": 0.0
+            }
+          },
+          "ltt": {
+            "rgb|1|1": {
+              "lambda": null,
+              "index": null,
+              "n": 674,
+              "delta": 0.05
+            },
+            "rgb|1|2": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 477,
+              "delta": 0.05,
+              "risk_at": 0.0
+            }
+          }
+        }
+      },
+      "0.05": {
+        "scout_only": {
+          "crc": {
+            "rgb|1|1": {
+              "lambda": 0.14996,
+              "index": 98,
+              "n": 693,
+              "risk_at": 0.046464646464646465
+            },
+            "rgb|1|2": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 456,
+              "risk_at": 0.003289473684210526
+            }
+          },
+          "ltt": {
+            "rgb|1|1": {
+              "lambda": 0.05481,
+              "index": 69,
+              "n": 693,
+              "delta": 0.05,
+              "risk_at": 0.03143338143338144
+            },
+            "rgb|1|2": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 456,
+              "delta": 0.05,
+              "risk_at": 0.003289473684210526
+            }
+          }
+        }
+      },
+      "0.1": {
+        "scout_only": {
+          "crc": {
+            "rgb|1|1": {
+              "lambda": 7.06136,
+              "index": 209,
+              "n": 697,
+              "risk_at": 0.08589191774270682
+            },
+            "rgb|1|2": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 479,
+              "risk_at": 0.0006958942240779401
+            }
+          },
+          "ltt": {
+            "rgb|1|1": {
+              "lambda": 2.7667,
+              "index": 182,
+              "n": 697,
+              "delta": 0.05,
+              "risk_at": 0.07120994739359156
+            },
+            "rgb|1|2": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 479,
+              "delta": 0.05,
+              "risk_at": 0.0006958942240779401
+            }
+          }
+        }
+      }
+    },
+    "scout_alt_None": {
+      "0.02": {
+        "scout_only": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 0.31079,
+              "index": 119,
+              "n": 1000,
+              "risk_at": 0.011666666666666664
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.12177,
+              "index": 92,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.007
+            }
+          }
+        },
+        "sweepbound": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 0.31079,
+              "index": 119,
+              "n": 1000,
+              "risk_at": 0.011666666666666664
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.12177,
+              "index": 92,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.007
+            }
+          }
+        },
+        "independent": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 0.31079,
+              "index": 119,
+              "n": 1000,
+              "risk_at": 0.011666666666666664
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.12177,
+              "index": 92,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.007
+            }
+          }
+        },
+        "second_pass": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 0.31079,
+              "index": 119,
+              "n": 1000,
+              "risk_at": 0.0125
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.12177,
+              "index": 92,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.007833333333333333
+            }
+          }
+        },
+        "greedy_lowest": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 0.31079,
+              "index": 119,
+              "n": 1000,
+              "risk_at": 0.0125
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.12177,
+              "index": 92,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.007833333333333333
+            }
+          }
+        },
+        "single_uav": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 0.31079,
+              "index": 119,
+              "n": 1000,
+              "risk_at": 0.011833333333333333
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.12177,
+              "index": 92,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.007166666666666667
+            }
+          }
+        },
+        "low_lawnmower": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": null,
+              "index": null,
+              "n": 1000,
+              "risk_at": null
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": null,
+              "index": null,
+              "n": 1000,
+              "delta": 0.05
+            }
+          }
+        }
+      },
+      "0.05": {
+        "scout_only": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.03883333333333334
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.47133,
+              "index": 131,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.0345
+            }
+          }
+        },
+        "sweepbound": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.040833333333333326
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.47133,
+              "index": 131,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.0345
+            }
+          }
+        },
+        "independent": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.040833333333333326
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.47133,
+              "index": 131,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.0345
+            }
+          }
+        },
+        "second_pass": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.035166666666666666
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 1.16192,
+              "index": 157,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.03483333333333334
+            }
+          }
+        },
+        "greedy_lowest": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.03483333333333333
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.03483333333333334
+            }
+          }
+        },
+        "single_uav": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.037
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.47133,
+              "index": 131,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.0345
+            }
+          }
+        },
+        "low_lawnmower": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 0.01073,
+              "index": 22,
+              "n": 1000,
+              "risk_at": 0.0485
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.00758,
+              "index": 12,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.03483333333333335
+            }
+          }
+        }
+      },
+      "0.1": {
+        "scout_only": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.03833333333333333
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.03833333333333334
+            }
+          }
+        },
+        "sweepbound": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.03983333333333333
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.03983333333333333
+            }
+          }
+        },
+        "independent": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.03983333333333333
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.03983333333333333
+            }
+          }
+        },
+        "second_pass": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.03583333333333333
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.035833333333333335
+            }
+          }
+        },
+        "greedy_lowest": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.0345
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.0345
+            }
+          }
+        },
+        "single_uav": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "risk_at": 0.036666666666666674
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 20.0,
+              "index": 239,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.036666666666666674
+            }
+          }
+        },
+        "low_lawnmower": {
+          "crc": {
+            "rgb|None|1": {
+              "lambda": 0.07491,
+              "index": 78,
+              "n": 1000,
+              "risk_at": 0.09883333333333334
+            }
+          },
+          "ltt": {
+            "rgb|None|1": {
+              "lambda": 0.02935,
+              "index": 51,
+              "n": 1000,
+              "delta": 0.05,
+              "risk_at": 0.07900000000000006
+            }
+          }
+        }
+      }
+    }
+  }
+}

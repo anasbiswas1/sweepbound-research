@@ -490,26 +490,51 @@ def video_group(record: dict) -> str:
     return f"{ds}:{g}"
 
 
+SMALL_STRATUM = 6                                 # strata with fewer groups are dealt by size, not drawn at random
+
+
+def group_stratum(records: list) -> tuple:
+    """What kind of group this is: which cameras it holds and whether it holds synchronised pairs (amendment 11)."""
+    return (tuple(sorted({r["modality"] for r in records})), any(r.get("pair_id") for r in records))
+
+
 def assign_splits(index: dict, fractions: dict | None = None, seed: int | None = None) -> dict:
-    """Group -> split, drawn per dataset so every dataset is present in every split. The same function serves
-    notebook 01 (the detectors train on the development groups only, amendment 10) and notebook 02 (the pools)."""
+    """Group -> split, drawn per dataset and per stratum (camera set, paired or not), so every split holds groups of
+    every kind that has at least three groups: in particular every split holds a flight with synchronised visual and
+    thermal pairs (amendment 11). The same function serves notebook 01 (the detectors train on the development
+    groups only, amendment 10) and notebook 02 (the pools)."""
     import random
+    from collections import defaultdict
     fractions = fractions or config.SPLIT_FRACTIONS
     rng = random.Random(config.NS_FIXTURE if seed is None else seed)
     out = {}
     for ds, recs in sorted(index.items()):
-        groups = sorted({video_group(r) for r in recs})
-        rng.shuffle(groups)
-        n = len(groups)
-        n_dev = int(round(n * fractions["development"]))
-        n_cal = int(round(n * fractions["calibration"]))
-        if n >= 3:                                   # every split gets at least one group of each dataset
-            n_dev, n_cal = max(1, n_dev), max(1, n_cal)
+        by_group = defaultdict(list)
+        for r in recs:
+            by_group[video_group(r)].append(r)
+        strata = defaultdict(list)
+        for g, rs in sorted(by_group.items()):
+            strata[group_stratum(rs)].append(g)
+        for key in sorted(strata):
+            groups = sorted(strata[key])
+            n = len(groups)
+            if n < SMALL_STRATUM:
+                # few groups of this kind: deal them by size, largest first, development, calibration, test, development,
+                # ... so that the development split, which fits the tables, holds the most frames of the kind
+                groups.sort(key=lambda g: (-len(by_group[g]), g))
+                order = ("development", "calibration", "test") if n >= 3 else ("development", "test")
+                for i, g in enumerate(groups):
+                    out[g] = order[i % len(order)]
+                continue
+            rng.shuffle(groups)
+            n_dev = int(round(n * fractions["development"]))
+            n_cal = int(round(n * fractions["calibration"]))
+            n_dev, n_cal = max(1, n_dev), max(1, n_cal)  # every split gets at least one group of this kind
             while n_dev + n_cal >= n:
                 if n_cal > 1:
                     n_cal -= 1
                 else:
                     n_dev -= 1
-        for i, g in enumerate(groups):
-            out[g] = "development" if i < n_dev else ("calibration" if i < n_dev + n_cal else "test")
+            for i, g in enumerate(groups):
+                out[g] = "development" if i < n_dev else ("calibration" if i < n_dev + n_cal else "test")
     return out

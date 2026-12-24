@@ -281,3 +281,23 @@ pitch, date and time, source video and frame) is read as the plan's altitude and
    detect at all (score exactly zero) and people it detected with a tiny score (below 0.05) have different
    verifier-score distributions, so the first scout band is now the exact zero alone and the tiny scores form the
    next band. The conditional verifier shares of amendment 9 are otherwise unchanged.
+
+## Amendment 11 (before the fourth freeze, 24 December 2026): every split holds a flight with synchronised pairs
+
+1. **What was found.** The pools of the third run showed the calibration split without a single synchronised
+   visual-thermal pair: WiSARD holds only four flights with pairs, and the random draw of amendment 10 put three of
+   them in development and one in test. Calibration missions would then draw the verifier's truth for a present
+   person from the plain positive pool (amendment 7's fallback), uncorrelated with the scout, while test missions
+   draw it from real pairs. The certificate would be calibrated on one kind of mission and tested on another, and
+   the exchangeability it rests on would not hold. The run was stopped while the test missions were being
+   generated; no test result existed, and the calibration result files were deleted.
+2. **Rule.** Groups are assigned to splits per dataset and per *stratum* (the set of cameras a group holds, and
+   whether it holds pairs). A stratum with at least six groups is drawn at random with the 50/25/25 fractions and at
+   least one group per split, as before. A stratum with fewer groups is dealt by size, largest first, to
+   development, calibration, test, development, and so on, so that every split holds a group of that kind and the
+   development split, which fits the evidence and gain tables, holds the most frames. On WiSARD this gives the
+   paired flights FHL and MtErie to development, Baker to calibration and Carnation to test; the visual-only and
+   thermal-only flights are dealt the same way; MOBDrone's video families are drawn at random as before.
+3. **Consequences.** The detectors are retrained on the new development split (the training recipe name changes,
+   so the stored runs are retrained and the score caches rebuilt); the pools, tables, levels and gates are
+   recomputed; the fourth freeze (preregistration v4) records this before any test result exists.

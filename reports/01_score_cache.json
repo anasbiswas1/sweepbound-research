@@ -4,20 +4,20 @@
     "model": "scout_rgb",
     "cached": 16854,
     "new": 16854,
-    "img_per_s": 14.651951474835165
+    "img_per_s": 16.19191684974452
   },
   "mobdrone__scout_rgb": {
     "dataset": "mobdrone",
     "model": "scout_rgb",
     "cached": 12643,
     "new": 12643,
-    "img_per_s": 30.24105824286353
+    "img_per_s": 32.80681149935338
   },
   "wisard__verifier_thermal": {
     "dataset": "wisard",
     "model": "verifier_thermal",
     "cached": 24084,
     "new": 24084,
-    "img_per_s": 41.35003351049433
+    "img_per_s": 41.92476403027495
   }
 }

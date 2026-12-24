@@ -24,7 +24,7 @@ DATASETS = ARCHIVES if FIXTURE else (SCRATCH / "datasets")   # extracted images 
                                                              # writes tens of thousands of small files at a few per second
 
 # ---------------------------------------------------------------- versions
-SUITE_VERSION = 5                        # amendments 8 to 10: evidence-ratio statistic, per-person pairs, verifier budget, detectors trained on the development split
+SUITE_VERSION = 6                        # amendments 8 to 11: evidence-ratio statistic, per-person pairs, verifier budget, detectors trained on the development split, stratified split
 
 # ---------------------------------------------------------------- datasets (plan v1, Section 5.1)
 # role: "main" (calibration and test pools), "paired" (same person seen by scout and verifier), "shift" (test only).
@@ -46,7 +46,7 @@ SPLIT_BY = ("video", "location")         # calibration, development and test nev
 SPLIT_FRACTIONS = {"development": 0.5, "calibration": 0.25, "test": 0.25}   # amendment 10: the detectors train on the development
                                                                              # groups alone, so that split carries the training flights
 DETECTOR_TRAIN_SPLIT = "development"     # amendment 10: no calibration or test flight is ever seen by a detector in training
-TRAINING_RECIPE = "dev_split_v10"        # changes when the training rule changes; a stored run with another recipe is retrained
+TRAINING_RECIPE = "dev_split_v11_stratified"   # changes when the training rule or the split changes; a stored run with another recipe is retrained
 MOBDRONE_FRAME_STRIDE = 10               # frames at 30 fps are near-duplicates: one annotated frame in ten is indexed
 
 # ---------------------------------------------------------------- detectors (plan v1, Section 5.2)

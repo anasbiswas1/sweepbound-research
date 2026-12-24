@@ -67,3 +67,5 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
 - Notebook 03 (third run, 24 December 2026, amendment 10): evidence tables, silence table, development levels, gate G1 and the scout certificate recomputed on the redrawn split; the development split is in-sample for the detectors, so the tables may be optimistic and the calibration missions, drawn from unseen flights, set the levels against that.
 
 - Notebook 04 (third run, 24 December 2026, amendment 10): gain tables, gate G2 and the development evaluation recomputed on the redrawn split with the exact-zero scout band.
+
+- Notebook 01 (third run, 24 December 2026, amendment 11): the split is stratified by group kind (cameras held, synchronised pairs or not) so that every split holds a paired flight; small strata are dealt by size, largest to development. Both detectors retrained on the new development groups; score caches rebuilt.
