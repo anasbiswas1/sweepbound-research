@@ -1,8 +1,8 @@
 {
   "bands": {
     "positives_per_band": {
-      "0": 1106,
-      "1": 2413
+      "0": 611,
+      "1": 1921
     },
     "scout_band": 1,
     "verifier_band": 0,
@@ -14,8 +14,7 @@
       "rgb_thermal": 9685
     },
     "by_split": {
-      "calibration": 1512,
-      "development": 5089,
+      "development": 6601,
       "test": 3084
     }
   },
@@ -23,12 +22,12 @@
     "scout_rgb": {
       "development": {
         "rgb|0|1": {
-          "images": 841,
-          "positives": 642,
-          "negatives": 841,
+          "images": 1543,
+          "positives": 1151,
+          "negatives": 1543,
           "refused": false,
           "datasets": {
-            "mobdrone": 841
+            "mobdrone": 1543
           }
         },
         "rgb|0|2": {
@@ -41,50 +40,50 @@
           }
         },
         "rgb|1|1": {
-          "images": 1548,
-          "positives": 1937,
-          "negatives": 1548,
+          "images": 2333,
+          "positives": 2480,
+          "negatives": 2333,
           "refused": false,
           "datasets": {
-            "mobdrone": 1548
+            "mobdrone": 2333
           }
         },
         "rgb|1|2": {
-          "images": 1038,
-          "positives": 825,
-          "negatives": 1038,
+          "images": 1854,
+          "positives": 1509,
+          "negatives": 1854,
           "refused": false,
           "datasets": {
-            "mobdrone": 1038
+            "mobdrone": 1854
           }
         },
         "rgb|None|1": {
-          "images": 4102,
-          "positives": 14018,
-          "negatives": 4102,
+          "images": 6233,
+          "positives": 18934,
+          "negatives": 6233,
           "refused": false,
           "datasets": {
-            "wisard": 4102
+            "wisard": 6233
           }
         },
         "rgb|None|2": {
-          "images": 4040,
-          "positives": 11946,
-          "negatives": 4040,
+          "images": 4090,
+          "positives": 12024,
+          "negatives": 4090,
           "refused": false,
           "datasets": {
-            "wisard": 4040
+            "wisard": 4090
           }
         }
       },
       "calibration": {
         "rgb|0|1": {
-          "images": 1065,
-          "positives": 1001,
-          "negatives": 1065,
+          "images": 459,
+          "positives": 506,
+          "negatives": 459,
           "refused": false,
           "datasets": {
-            "mobdrone": 1065
+            "mobdrone": 459
           }
         },
         "rgb|0|2": {
@@ -97,50 +96,41 @@
           }
         },
         "rgb|1|1": {
-          "images": 1432,
-          "positives": 1131,
-          "negatives": 1432,
+          "images": 1114,
+          "positives": 1116,
+          "negatives": 1114,
           "refused": false,
           "datasets": {
-            "mobdrone": 1432
+            "mobdrone": 1114
           }
         },
         "rgb|1|2": {
-          "images": 1532,
-          "positives": 1282,
-          "negatives": 1532,
+          "images": 854,
+          "positives": 805,
+          "negatives": 854,
           "refused": false,
           "datasets": {
-            "mobdrone": 1532
+            "mobdrone": 854
           }
         },
         "rgb|None|1": {
-          "images": 2888,
-          "positives": 5821,
-          "negatives": 2888,
+          "images": 757,
+          "positives": 905,
+          "negatives": 757,
           "refused": false,
           "datasets": {
-            "wisard": 2888
-          }
-        },
-        "rgb|None|2": {
-          "images": 50,
-          "positives": 78,
-          "negatives": 50,
-          "refused": true,
-          "datasets": {
-            "wisard": 50
+            "wisard": 757
           }
         }
       },
       "test": {
         "rgb|0|1": {
-          "images": 600,
-          "positives": 348,
-          "negatives": 600,
+          "images": 504,
+          "positives": 334,
+          "negatives": 504,
           "refused": false,
           "datasets": {
-            "mobdrone": 600
+            "mobdrone": 504
           }
         },
         "rgb|0|2": {
@@ -153,21 +143,21 @@
           }
         },
         "rgb|1|1": {
-          "images": 1945,
-          "positives": 2087,
-          "negatives": 1945,
+          "images": 1478,
+          "positives": 1559,
+          "negatives": 1478,
           "refused": false,
           "datasets": {
-            "mobdrone": 1945
+            "mobdrone": 1478
           }
         },
         "rgb|1|2": {
-          "images": 1098,
-          "positives": 1061,
-          "negatives": 1098,
+          "images": 960,
+          "positives": 854,
+          "negatives": 960,
           "refused": false,
           "datasets": {
-            "mobdrone": 1098
+            "mobdrone": 960
           }
         },
         "rgb|None|0": {
@@ -202,64 +192,59 @@
     "verifier_thermal": {
       "development": {
         "thermal|None|None": {
-          "images": 3529,
-          "positives": 6975,
-          "negatives": 3529,
+          "images": 4237,
+          "positives": 8799,
+          "negatives": 4237,
           "refused": false,
           "datasets": {
-            "wisard": 3529
+            "wisard": 4237
           }
         }
       },
       "calibration": {
         "thermal|None|None": {
-          "images": 3557,
-          "positives": 4000,
-          "negatives": 3557,
+          "images": 5560,
+          "positives": 6024,
+          "negatives": 5560,
           "refused": false,
           "datasets": {
-            "wisard": 3557
+            "wisard": 5560
           }
         }
       },
       "test": {
         "thermal|None|None": {
-          "images": 16998,
-          "positives": 16569,
-          "negatives": 16998,
+          "images": 14287,
+          "positives": 12721,
+          "negatives": 14287,
           "refused": false,
           "datasets": {
-            "wisard": 16998
+            "wisard": 14287
           }
         }
       }
     }
   },
   "pair_table": {
-    "rgb_thermal|calibration|rgb|None|1|0": 22,
-    "rgb_thermal|calibration|rgb|None|1|1": 51,
-    "rgb_thermal|calibration|rgb|None|1|2": 307,
-    "rgb_thermal|calibration|rgb|None|1|3": 1117,
-    "rgb_thermal|calibration|rgb|None|2|0": 1,
-    "rgb_thermal|calibration|rgb|None|2|1": 1,
-    "rgb_thermal|calibration|rgb|None|2|2": 2,
-    "rgb_thermal|calibration|rgb|None|2|3": 11,
-    "rgb_thermal|development|rgb|None|1|0": 336,
-    "rgb_thermal|development|rgb|None|1|1": 142,
-    "rgb_thermal|development|rgb|None|1|2": 159,
-    "rgb_thermal|development|rgb|None|1|3": 62,
-    "rgb_thermal|development|rgb|None|2|0": 18,
-    "rgb_thermal|development|rgb|None|2|1": 45,
-    "rgb_thermal|development|rgb|None|2|2": 149,
-    "rgb_thermal|development|rgb|None|2|3": 4178,
-    "rgb_thermal|test|rgb|None|1|0": 232,
-    "rgb_thermal|test|rgb|None|1|1": 155,
-    "rgb_thermal|test|rgb|None|1|2": 360,
-    "rgb_thermal|test|rgb|None|1|3": 1930,
-    "rgb_thermal|test|rgb|None|2|0": 29,
-    "rgb_thermal|test|rgb|None|2|1": 21,
-    "rgb_thermal|test|rgb|None|2|2": 57,
-    "rgb_thermal|test|rgb|None|2|3": 300
+    "rgb_thermal|development|rgb|None|1|0": 3,
+    "rgb_thermal|development|rgb|None|1|1": 19,
+    "rgb_thermal|development|rgb|None|1|2": 33,
+    "rgb_thermal|development|rgb|None|1|3": 207,
+    "rgb_thermal|development|rgb|None|1|4": 1934,
+    "rgb_thermal|development|rgb|None|2|1": 9,
+    "rgb_thermal|development|rgb|None|2|2": 13,
+    "rgb_thermal|development|rgb|None|2|3": 37,
+    "rgb_thermal|development|rgb|None|2|4": 4346,
+    "rgb_thermal|test|rgb|None|1|0": 60,
+    "rgb_thermal|test|rgb|None|1|1": 162,
+    "rgb_thermal|test|rgb|None|1|2": 117,
+    "rgb_thermal|test|rgb|None|1|3": 352,
+    "rgb_thermal|test|rgb|None|1|4": 1986,
+    "rgb_thermal|test|rgb|None|2|0": 14,
+    "rgb_thermal|test|rgb|None|2|1": 9,
+    "rgb_thermal|test|rgb|None|2|2": 5,
+    "rgb_thermal|test|rgb|None|2|3": 52,
+    "rgb_thermal|test|rgb|None|2|4": 327
   },
-  "seconds": 9.0
+  "seconds": 2.6
 }

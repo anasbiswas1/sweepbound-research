@@ -18,6 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import config
+import data_index
 import detector
 
 SPLITS = ("development", "calibration", "test")
@@ -30,39 +31,10 @@ def pools_dir() -> Path:
 
 
 # ------------------------------------------------------------------------------------------------------ grouping
-_CLIP_SUFFIX = re.compile(r"^(?P<base>.+?)(?:[_\-\s]*(?:clip|part|seg|c|p)?[_\-\s]*\d{1,3})$", re.IGNORECASE)
 
 
-def video_group(record: dict) -> str:
-    """Split unit: the video, flight or clip family a frame comes from (amendment 2.11).
-    MOBDrone clips cut from one video share a name stem; the trailing clip number is dropped."""
-    ds, g = record["dataset"], record["group"]
-    if ds == "mobdrone":
-        m = _CLIP_SUFFIX.match(g)
-        return f"{ds}:{m.group('base') if m else g}"
-    return f"{ds}:{g}"
-
-
-def assign_splits(index: dict, fractions: dict | None = None, seed: int | None = None) -> dict:
-    """Group -> split, drawn per dataset so every dataset is present in every split."""
-    fractions = fractions or config.SPLIT_FRACTIONS
-    rng = random.Random(config.NS_FIXTURE if seed is None else seed)
-    out = {}
-    for ds, recs in sorted(index.items()):
-        groups = sorted({video_group(r) for r in recs})
-        rng.shuffle(groups)
-        n = len(groups)
-        n_dev = int(round(n * fractions["development"]))
-        n_cal = int(round(n * fractions["calibration"]))
-        if n >= 3:
-            n_dev, n_cal = max(1, n_dev), max(1, n_cal)
-            if n_dev + n_cal >= n:
-                n_cal = max(1, n - n_dev - 1)
-        for i, g in enumerate(groups):
-            out[g] = "development" if i < n_dev else ("calibration" if i < n_dev + n_cal else "test")
-    return out
-
-
+video_group = data_index.video_group
+assign_splits = data_index.assign_splits          # amendment 10: one split function, used by notebooks 01 and 02
 # ---------------------------------------------------------------------------------------------------------- bins
 def alt_band(alt):
     if alt is None:
