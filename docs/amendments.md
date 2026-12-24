@@ -202,3 +202,54 @@ pitch, date and time, source video and frame) is read as the plan's altitude and
    315 s per verifier so that the exact allocator and the auction have a real choice to make.
 3. **What is unchanged.** Dwell, speeds, the number of verifiers per detector, the gain rule, the auction, the
    candidate-first rule, every claim and every margin.
+
+## Amendment 9 (before the second freeze, 24 December 2026): clear cells in the order of the evidence of absence
+
+1. **What the development data showed.** On the land data the scout detector returns no detection at all for 12 in
+   100 of the annotated people, but also for only 4.5 in 100 of the empty frames: a silent cell holds 2.7 times more
+   people than an average cell, while a weak detection (a score below the candidate threshold) is the usual signature
+   of an empty cell. The miss curve of amendment 2.3, m_b(s) = P(S <= s | present), orders cells by the scout's
+   score and so puts the silent cells first in line to be cleared. With that ordering no level could clear any cell
+   of the land scenario at alpha = 0.05 on the development missions (the silent cells alone hold more than alpha of
+   the people), the second-look policies could only clear the cells they visited, and a naive single-UAV rule that
+   revisits the silent cells looked better than the method. The first production run of notebook 04 showed this
+   before any calibration or test result was computed; the test missions of the first freeze (commit 7868015) had
+   been generated and partly run by notebook 05, but no test result was read, reported or committed, and those
+   result files were deleted before this amendment.
+2. **Scout statistic.** A cell's statistic is now the evidence ratio R_b(s) = f_b(s | present) / f_b(s | empty): the
+   frequency of the scout's score among annotated people divided by its frequency among empty frames of the same bin,
+   on a fixed partition of the score range (the exact zero is its own part; the rest is cut at quantiles of the empty
+   frames' scores, 24 parts, each share smoothed by half a count). Cells are cleared when R_b(s) is at or below the
+   bin's level. For a given budget of missed people this ordering clears the most area (the Neyman-Pearson
+   ordering); conformal risk control sets the level per bin exactly as before, so the guarantee of claim C1 is
+   unchanged. The miss curve stays in the code for diagnostics, for the logistic baseline B4 and as an ablation
+   ("miss-curve ordering", notebook 06). The levels now live on a geometric grid from 0.005 to 20.
+3. **Second-look statistic.** After a verifier look with score v the statistic is R_b(s) times the verifier's
+   likelihood ratio conditioned on the scout's score band, P(V in part | present, band of s) / P(V in part | empty),
+   estimated on the paired pool of looks at the same person (verifier parts: the exact zero and four score bands).
+   A verifier that tends to miss the people the scout missed adds little evidence for those cells, which is what
+   "correlated misses" means here, and the planner does not count on clearing them. The independence ablation uses
+   the unconditional ratio P(V in part | present) / P(V in part | empty). The single-UAV baseline B5 uses the
+   verifier's unconditional ratio alone.
+4. **Paired pool per person.** Until now one pair per instant was built from the best score on each side of the
+   frame, which hides individual misses in frames with several people (1 in 100 silent pairs against 8 in 100 silent
+   people). The two cameras share a mount, so when both frames hold the same number of people the people keep their
+   left-to-right order: the i-th box from the left on one side is now paired with the i-th on the other, one pair per
+   person; instants with different counts on the two sides are skipped. Empty instants seen by both cameras show
+   a correlation of 0.06 between the two false-alarm scores, so the empty-cell parts are treated as independent.
+5. **Development level and gain.** The level lambda_0 that defines an open cell and a resolved cell is the scout-only
+   CRC level at alpha = 0.05 on the development missions of each scenario (notebook 03 writes it), not a fixed
+   constant on the old scale. The gain of a second look counts a found person as resolving the cells one person
+   accounts for (N / expected people) and an empty cell as resolved when its evidence falls to or below lambda_0:
+   gain = w * (N / k) * P(found | present) + (1 - w) * P(cleared | empty), with w the presence weight from the
+   prior and R_b(s). A cell cleared while a person is present is a miss, not a resolution, and is no longer counted
+   as a gain.
+6. **Two verifiers of either kind.** The thermal fleet had one verifier, which leaves the auction with a single bidder
+   and makes the agent-loss test of claim C4 the loss of the whole fleet; the fleet now has two verifiers of either
+   kind, each with the budget of amendment 8.
+7. **Claim C3 restated.** Under conformal risk control any monotone statistic is valid on exchangeable missions, so
+   "the independence ablation exceeds alpha" could not fail by construction and was mis-specified. C3 now reads: in
+   the paired scenario at alpha = 0.05, the paired statistic certifies at least 2 points more area than the
+   independence ablation at equal flight time, and the independence statistic evaluated at the paired statistic's
+   calibrated levels (that is, without its own re-calibration) misses more than alpha + 0.02. The other claims and
+   margins are unchanged. The second freeze (preregistration v2) records all of this before any test result exists.

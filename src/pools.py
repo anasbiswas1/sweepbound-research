@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import json
 import random
+
+import numpy as np
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -158,11 +160,18 @@ def build_pairs(index: dict, scores: dict, splits: dict, seed: int | None = None
             da, db = scout[ds].get(ra["image_id"]), thermal[ds].get(rb["image_id"])
             if da is None or db is None:
                 continue
+            if len(ra["boxes"]) != len(rb["boxes"]):
+                continue                                           # amendment 9: only instants where both frames hold the same people
             sa, sb = detector.match_scores(ra["boxes"], da), detector.match_scores(rb["boxes"], db)
-            # one pair per instant (amendment 5): the two cameras share a mount but not a field of view, so boxes are
-            # not matched across modalities; each side contributes the best score on a labelled person in its frame
-            pairs.append({"kind": "rgb_thermal", "split": splits.get(video_group(ra)), "scout_bin": bin_key(bin_of(ra)),
-                          "verifier_bin": bin_key(bin_of(rb)), "s_scout": max(sa), "s_verifier": max(sb), "group": video_group(ra)})
+            # one pair per person (amendment 9): the two cameras share a mount, so when both frames hold the same number
+            # of people the people keep their left-to-right order; the i-th box from the left on one side is paired with
+            # the i-th on the other. Each pair is one person's scout score and verifier score.
+            oa = np.argsort([(b[0] + b[2]) / (2.0 * max(ra["width"], 1)) for b in ra["boxes"]], kind="stable")
+            ob = np.argsort([(b[0] + b[2]) / (2.0 * max(rb["width"], 1)) for b in rb["boxes"]], kind="stable")
+            for ia, ib in zip(oa, ob):
+                pairs.append({"kind": "rgb_thermal", "split": splits.get(video_group(ra)), "scout_bin": bin_key(bin_of(ra)),
+                              "verifier_bin": bin_key(bin_of(rb)), "s_scout": float(sa[ia]), "s_verifier": float(sb[ib]), "group": video_group(ra),
+                              "people_in_frame": len(ra["boxes"])})
     # the same tracked person at two altitude bands
     for ds, recs in index.items():
         if ds not in scout:

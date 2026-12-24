@@ -24,7 +24,7 @@ DATASETS = ARCHIVES if FIXTURE else (SCRATCH / "datasets")   # extracted images 
                                                              # writes tens of thousands of small files at a few per second
 
 # ---------------------------------------------------------------- versions
-SUITE_VERSION = 3                        # notebook 03: miss model, missions, scout-only certificate (amendments 2 to 5)
+SUITE_VERSION = 4                        # amendment 9: evidence-ratio statistic, per-person pairs, verifier budget of amendment 8
 
 # ---------------------------------------------------------------- datasets (plan v1, Section 5.1)
 # role: "main" (calibration and test pools), "paired" (same person seen by scout and verifier), "shift" (test only).
@@ -80,7 +80,7 @@ SCOUT_SPEED_MPS = 10.0
 VERIFIER_SPEED_MPS = 6.0
 VERIFIER_DWELL_S = 8.0                   # seconds spent on one second look
 N_SCOUTS = 2
-N_VERIFIERS = {"verifier_rgb": 2, "verifier_thermal": 1}
+N_VERIFIERS = {"verifier_rgb": 2, "verifier_thermal": 2}   # amendment 9: two verifiers of either kind, so the auction has bidders and an agent can be lost
 VERIFIER_BUDGET_RATIO = 1.0              # amendment 8: each verifier flies as long as the scout pass of the mission's grid
                                          # (the earlier fixed 900 s bought about 17 looks on 1,600 cells)
 SMALL_INSTANCE_BUDGET_S = 315.0          # flight seconds per verifier on the 10 x 10 allocation instances of gate G2 and claim C4
@@ -92,6 +92,9 @@ N_MIN_PAIRS_PER_CELL = 50                # fewer paired looks in a conditioning 
 TRUTH_NEIGHBOURS = 25                    # amendment 7: a simulated verifier score for a present person is drawn from the
                                          # 25 paired looks of the mission's own split whose scout score is nearest to s
 SCOUT_SCORE_BANDS = ((0.0, 0.05), (0.05, 0.2), (0.2, 0.5), (0.5, 1.0001))   # conditioning of the paired pool on the scout score
+VERIFIER_SCORE_BANDS = ((0.0, 0.2), (0.2, 0.45), (0.45, 0.7), (0.7, 1.0001))   # verifier score parts after the exact zero (amendment 9)
+EVIDENCE_BINS = 24                       # amendment 9: parts of the scout score range after the exact zero, equal shares of empty frames
+EVIDENCE_SMOOTH = 0.5                    # pseudo-count added to every part of the evidence tables
 PEOPLE_PROFILES = (1, 3, 6)              # fixed number of people per mission profile (amendment 2.2)
 PAIR_SAMPLES_PER_TRACK = 20              # at most this many high/low frame pairs per tracked person
 
@@ -100,8 +103,9 @@ FA_TARGET = 0.02                         # candidate threshold tau: at most this
 DRIFT_LEVEL = 0.01                       # two-sample test level for the in-flight drift check on empty cells (amendment 2.6)
 DRIFT_MIN_CELLS = 30                     # fewer empty cells than this: no drift test for that bin in that mission
 ALPHAS = (0.02, 0.05, 0.10)
-LAMBDA_GRID = tuple(round(x, 4) for x in [i / 1000 for i in range(1, 100)] + [i / 100 for i in range(10, 101)])
-LAMBDA_0 = 0.05                          # development level used by the allocation; the certificate uses lambda hat
+LAMBDA_GRID = tuple(round(0.005 * (20.0 / 0.005) ** (i / 239.0), 5) for i in range(240))   # evidence levels, geometric 0.005 to 20 (amendment 9)
+LAMBDA_0_ALPHA = 0.05                    # the development level lambda_0 of a scenario is its scout-only CRC level at this alpha on
+                                         # the development missions (notebook 03); the allocation uses lambda_0, the certificate lambda hat
 N_MIN_CALIBRATION_MISSIONS_PER_BIN = 200 # below this a bin is refused ("not cleared: no calibration")
 LTT_DELTA = 0.05                         # failure probability of the high-probability (Learn-then-Test) variant
 TAU_S = None                             # candidate threshold; set on development data in notebook 03
@@ -149,4 +153,5 @@ if FIXTURE:
     N_DEVELOPMENT_MISSIONS, N_CALIBRATION_MISSIONS, N_TEST_MISSIONS, N_SMALL_INSTANCES = 60, 40, 40, 6
     N_MIN_POSITIVES_PER_BIN, N_MIN_PAIRS_PER_CELL, N_MIN_CALIBRATION_MISSIONS_PER_BIN = 3, 2, 8
     TRUTH_NEIGHBOURS = 5
+    EVIDENCE_BINS = 6
     N_OPERATOR_INSTRUCTIONS, N_LLM_CALIBRATION_INSTRUCTIONS, N_B8_MISSIONS = 24, 16, 6

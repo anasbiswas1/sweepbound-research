@@ -51,3 +51,5 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   evaluates claims C1 to C5 against the frozen margins, and writes the certificate maps of one example mission.
   Results are stored under `data/results/05_*` so a rerun skips finished policies. Executed offline in fixture mode
   before upload.
+
+- Notebook 02 (second run, 24 December 2026, amendment 9): the paired pool is rebuilt per person by left-to-right order matching when both frames hold the same number of people; amendment 9 is appended to docs/amendments.md here, before notebook 03 builds the evidence-ratio statistic.

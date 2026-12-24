@@ -42,8 +42,7 @@ def test_certificate_constants():
     assert all(0 < a < 1 for a in config.ALPHAS)
     grid = config.LAMBDA_GRID
     assert all(grid[i] < grid[i + 1] for i in range(len(grid) - 1))
-    assert grid[0] > 0 and grid[-1] == 1.0
-    assert config.LAMBDA_0 in grid
+    assert grid[0] > 0 and grid[-1] >= 10 and all(b > a for a, b in zip(grid, grid[1:]))
     assert sum(config.SPLIT_FRACTIONS.values()) == 1.0
 
 

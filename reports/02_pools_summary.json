@@ -9,14 +9,14 @@
     "n_min": 200
   },
   "pairs": {
-    "total": 4640,
+    "total": 9685,
     "by_kind": {
-      "rgb_thermal": 4640
+      "rgb_thermal": 9685
     },
     "by_split": {
-      "calibration": 687,
-      "development": 2683,
-      "test": 1270
+      "calibration": 1512,
+      "development": 5089,
+      "test": 3084
     }
   },
   "pools": {
@@ -236,28 +236,30 @@
     }
   },
   "pair_table": {
-    "rgb_thermal|calibration|rgb|None|1|0": 5,
-    "rgb_thermal|calibration|rgb|None|1|1": 11,
-    "rgb_thermal|calibration|rgb|None|1|2": 35,
-    "rgb_thermal|calibration|rgb|None|1|3": 628,
+    "rgb_thermal|calibration|rgb|None|1|0": 22,
+    "rgb_thermal|calibration|rgb|None|1|1": 51,
+    "rgb_thermal|calibration|rgb|None|1|2": 307,
+    "rgb_thermal|calibration|rgb|None|1|3": 1117,
     "rgb_thermal|calibration|rgb|None|2|0": 1,
-    "rgb_thermal|calibration|rgb|None|2|3": 7,
-    "rgb_thermal|development|rgb|None|1|0": 82,
-    "rgb_thermal|development|rgb|None|1|1": 76,
-    "rgb_thermal|development|rgb|None|1|2": 178,
-    "rgb_thermal|development|rgb|None|1|3": 105,
-    "rgb_thermal|development|rgb|None|2|0": 9,
-    "rgb_thermal|development|rgb|None|2|1": 24,
-    "rgb_thermal|development|rgb|None|2|2": 76,
-    "rgb_thermal|development|rgb|None|2|3": 2133,
-    "rgb_thermal|test|rgb|None|1|0": 53,
-    "rgb_thermal|test|rgb|None|1|1": 37,
-    "rgb_thermal|test|rgb|None|1|2": 69,
-    "rgb_thermal|test|rgb|None|1|3": 890,
-    "rgb_thermal|test|rgb|None|2|0": 6,
-    "rgb_thermal|test|rgb|None|2|1": 1,
-    "rgb_thermal|test|rgb|None|2|2": 10,
-    "rgb_thermal|test|rgb|None|2|3": 204
+    "rgb_thermal|calibration|rgb|None|2|1": 1,
+    "rgb_thermal|calibration|rgb|None|2|2": 2,
+    "rgb_thermal|calibration|rgb|None|2|3": 11,
+    "rgb_thermal|development|rgb|None|1|0": 336,
+    "rgb_thermal|development|rgb|None|1|1": 142,
+    "rgb_thermal|development|rgb|None|1|2": 159,
+    "rgb_thermal|development|rgb|None|1|3": 62,
+    "rgb_thermal|development|rgb|None|2|0": 18,
+    "rgb_thermal|development|rgb|None|2|1": 45,
+    "rgb_thermal|development|rgb|None|2|2": 149,
+    "rgb_thermal|development|rgb|None|2|3": 4178,
+    "rgb_thermal|test|rgb|None|1|0": 232,
+    "rgb_thermal|test|rgb|None|1|1": 155,
+    "rgb_thermal|test|rgb|None|1|2": 360,
+    "rgb_thermal|test|rgb|None|1|3": 1930,
+    "rgb_thermal|test|rgb|None|2|0": 29,
+    "rgb_thermal|test|rgb|None|2|1": 21,
+    "rgb_thermal|test|rgb|None|2|2": 57,
+    "rgb_thermal|test|rgb|None|2|3": 300
   },
-  "seconds": 9.2
+  "seconds": 9.0
 }
