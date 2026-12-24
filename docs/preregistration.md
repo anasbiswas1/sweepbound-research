@@ -1,14 +1,17 @@
-# Preregistration v2 (frozen before any test result exists)
+# Preregistration v3 (frozen before any test result exists)
 
-Written and committed by notebook 05 on 2026-12-24. Repository state at the freeze: commit fe77fb9. Nothing below is
+Written and committed by notebook 05 on 2026-12-24. Repository state at the freeze: commit 748668f. Nothing below is
 changed after this commit; a failed claim is reported as found and followed by a numbered amendment (plan v1, 5.8).
 
-This freeze supersedes the first one (commit 7868015, 23 December 2026). After that freeze notebook 05 generated the
-test missions and ran ten of the policies on them, and the run was stopped there: no test result was read, reported
-or committed, and the result files were deleted. The reason was found on the development split and is recorded as
-amendment 9 (the clearance statistic is now the evidence ratio, the paired pool is per person, the development level
-is set per scenario, two verifiers of either kind fly, and claim C3 is restated). The test split, the seeds and the
-mission protocol are the same as in the first freeze.
+This freeze supersedes two earlier ones. After the first (commit 7868015, 23 December 2026) notebook 05 generated
+the test missions and ran ten of the policies on them, and the run was stopped there: no test result was read,
+reported or committed, and the result files were deleted; the reason, found on the development split, is amendment 9
+(the clearance statistic is the evidence ratio, the paired pool is per person, the development level is set per
+scenario, two verifiers of either kind fly, claim C3 is restated). After the second (commit 244c84e, 24 December
+2026) notebook 05 was stopped during calibration, before any test mission was run; the reason is amendment 10 (the
+detectors had been trained on flights of the calibration and test splits; they are now trained on the development
+split alone and the split fractions are 50/25/25). The seeds and the mission protocol are the same as in the first
+freeze; the test split is the redrawn one of amendment 10.
 
 ## Test protocol
 
@@ -20,7 +23,7 @@ mission protocol are the same as in the first freeze.
 - Scenarios and scout bins (from the pools that exist at the freeze): scout_alt_1 (verifier: none, pairs: none): rgb|1|1, rgb|1|2; scout_alt_None (verifier: verifier_thermal, pairs: rgb_thermal): rgb|None|1
 - Policies: b0_visited, b1_assumed_pod, b1_pod_table, b3_fixed, b4_platt, greedy_lowest, independent, low_lawnmower, scout_only, second_pass, single_uav, sweepbound, sweepbound_drop. Certified policies take one lambda per bin from the calibration missions (CRC main, LTT
   beside it); fixed-rule baselines are evaluated at the nominal alpha. The clearance statistic is the evidence ratio
-  of amendment 9 on the geometric grid of levels; the development levels lambda_0 are scout_alt_1: 0.5052; scout_alt_None: 0.13513.
+  of amendment 9 on the geometric grid of levels; the development levels lambda_0 are scout_alt_1: 1.82434; scout_alt_None: 0.47133.
 - Bins with fewer than 200 calibration missions with people are refused and reported as such.
 
 ## Claims and margins (plan v1, 5.6; amendment 2.7)
