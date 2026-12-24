@@ -14,8 +14,9 @@
       "rgb_thermal": 9685
     },
     "by_split": {
-      "development": 6601,
-      "test": 3084
+      "development": 4596,
+      "test": 946,
+      "calibration": 4143
     }
   },
   "pools": {
@@ -57,22 +58,31 @@
             "mobdrone": 1854
           }
         },
+        "rgb|None|0": {
+          "images": 2,
+          "positives": 0,
+          "negatives": 2,
+          "refused": true,
+          "datasets": {
+            "wisard": 2
+          }
+        },
         "rgb|None|1": {
-          "images": 6233,
-          "positives": 18934,
-          "negatives": 6233,
+          "images": 7706,
+          "positives": 16962,
+          "negatives": 7706,
           "refused": false,
           "datasets": {
-            "wisard": 6233
+            "wisard": 7706
           }
         },
         "rgb|None|2": {
-          "images": 4090,
-          "positives": 12024,
-          "negatives": 4090,
+          "images": 2334,
+          "positives": 4050,
+          "negatives": 2334,
           "refused": false,
           "datasets": {
-            "wisard": 4090
+            "wisard": 2334
           }
         }
       },
@@ -114,12 +124,21 @@
           }
         },
         "rgb|None|1": {
-          "images": 757,
-          "positives": 905,
-          "negatives": 757,
+          "images": 1434,
+          "positives": 3170,
+          "negatives": 1434,
           "refused": false,
           "datasets": {
-            "wisard": 757
+            "wisard": 1434
+          }
+        },
+        "rgb|None|2": {
+          "images": 2219,
+          "positives": 6066,
+          "negatives": 2219,
+          "refused": false,
+          "datasets": {
+            "wisard": 2219
           }
         }
       },
@@ -160,31 +179,22 @@
             "mobdrone": 960
           }
         },
-        "rgb|None|0": {
-          "images": 2,
-          "positives": 0,
-          "negatives": 2,
-          "refused": true,
-          "datasets": {
-            "wisard": 2
-          }
-        },
         "rgb|None|1": {
-          "images": 3520,
-          "positives": 5036,
-          "negatives": 3520,
+          "images": 1370,
+          "positives": 4743,
+          "negatives": 1370,
           "refused": false,
           "datasets": {
-            "wisard": 3520
+            "wisard": 1370
           }
         },
         "rgb|None|2": {
-          "images": 2252,
-          "positives": 3814,
-          "negatives": 2252,
+          "images": 1789,
+          "positives": 5722,
+          "negatives": 1789,
           "refused": false,
           "datasets": {
-            "wisard": 2252
+            "wisard": 1789
           }
         }
       }
@@ -192,59 +202,61 @@
     "verifier_thermal": {
       "development": {
         "thermal|None|None": {
-          "images": 4237,
-          "positives": 8799,
-          "negatives": 4237,
+          "images": 15851,
+          "positives": 13701,
+          "negatives": 15851,
           "refused": false,
           "datasets": {
-            "wisard": 4237
+            "wisard": 15851
           }
         }
       },
       "calibration": {
         "thermal|None|None": {
-          "images": 5560,
-          "positives": 6024,
-          "negatives": 5560,
+          "images": 5500,
+          "positives": 9109,
+          "negatives": 5500,
           "refused": false,
           "datasets": {
-            "wisard": 5560
+            "wisard": 5500
           }
         }
       },
       "test": {
         "thermal|None|None": {
-          "images": 14287,
-          "positives": 12721,
-          "negatives": 14287,
+          "images": 2733,
+          "positives": 4734,
+          "negatives": 2733,
           "refused": false,
           "datasets": {
-            "wisard": 14287
+            "wisard": 2733
           }
         }
       }
     }
   },
   "pair_table": {
-    "rgb_thermal|development|rgb|None|1|0": 3,
-    "rgb_thermal|development|rgb|None|1|1": 19,
-    "rgb_thermal|development|rgb|None|1|2": 33,
-    "rgb_thermal|development|rgb|None|1|3": 207,
-    "rgb_thermal|development|rgb|None|1|4": 1934,
-    "rgb_thermal|development|rgb|None|2|1": 9,
-    "rgb_thermal|development|rgb|None|2|2": 13,
-    "rgb_thermal|development|rgb|None|2|3": 37,
-    "rgb_thermal|development|rgb|None|2|4": 4346,
-    "rgb_thermal|test|rgb|None|1|0": 60,
-    "rgb_thermal|test|rgb|None|1|1": 162,
-    "rgb_thermal|test|rgb|None|1|2": 117,
-    "rgb_thermal|test|rgb|None|1|3": 352,
-    "rgb_thermal|test|rgb|None|1|4": 1986,
-    "rgb_thermal|test|rgb|None|2|0": 14,
-    "rgb_thermal|test|rgb|None|2|1": 9,
-    "rgb_thermal|test|rgb|None|2|2": 5,
-    "rgb_thermal|test|rgb|None|2|3": 52,
-    "rgb_thermal|test|rgb|None|2|4": 327
+    "rgb_thermal|calibration|rgb|None|1|4": 2,
+    "rgb_thermal|calibration|rgb|None|2|1": 5,
+    "rgb_thermal|calibration|rgb|None|2|2": 9,
+    "rgb_thermal|calibration|rgb|None|2|3": 48,
+    "rgb_thermal|calibration|rgb|None|2|4": 4079,
+    "rgb_thermal|development|rgb|None|1|0": 25,
+    "rgb_thermal|development|rgb|None|1|1": 57,
+    "rgb_thermal|development|rgb|None|1|2": 65,
+    "rgb_thermal|development|rgb|None|1|3": 404,
+    "rgb_thermal|development|rgb|None|1|4": 3623,
+    "rgb_thermal|development|rgb|None|2|0": 10,
+    "rgb_thermal|development|rgb|None|2|1": 3,
+    "rgb_thermal|development|rgb|None|2|2": 6,
+    "rgb_thermal|development|rgb|None|2|3": 20,
+    "rgb_thermal|development|rgb|None|2|4": 383,
+    "rgb_thermal|test|rgb|None|1|0": 3,
+    "rgb_thermal|test|rgb|None|1|2": 2,
+    "rgb_thermal|test|rgb|None|1|3": 12,
+    "rgb_thermal|test|rgb|None|1|4": 680,
+    "rgb_thermal|test|rgb|None|2|3": 4,
+    "rgb_thermal|test|rgb|None|2|4": 245
   },
-  "seconds": 2.6
+  "seconds": 2.5
 }

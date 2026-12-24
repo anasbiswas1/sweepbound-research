@@ -69,3 +69,5 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
 - Notebook 04 (third run, 24 December 2026, amendment 10): gain tables, gate G2 and the development evaluation recomputed on the redrawn split with the exact-zero scout band.
 
 - Notebook 01 (third run, 24 December 2026, amendment 11): the split is stratified by group kind (cameras held, synchronised pairs or not) so that every split holds a paired flight; small strata are dealt by size, largest to development. Both detectors retrained on the new development groups; score caches rebuilt.
+
+- Notebook 02 (fourth run, 24 December 2026, amendment 11): recomputed on the stratified split; the calibration split now holds the paired flight Baker and the test split the paired flight Carnation.
