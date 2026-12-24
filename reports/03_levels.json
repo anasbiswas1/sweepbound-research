@@ -8,10 +8,11 @@
     }
   },
   "scout_alt_None": {
-    "lambda0": 0.47133,
+    "lambda0": 0.20493,
     "alpha": 0.05,
     "per_bin": {
-      "rgb|None|1": 0.47133
+      "rgb|None|1": 0.52304,
+      "rgb|None|2": 0.20493
     }
   }
 }
