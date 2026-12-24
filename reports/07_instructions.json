@@ -1,0 +1,3366 @@
+{
+  "calibration": [
+    {
+      "id": 0,
+      "text": "Mission: priority is the east side, before dark, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 1,
+      "text": "Please start with the northern shore, by 15:00, accept 5 in 100 missed.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 2,
+      "text": "Team, priority is the east side, within 40 minutes, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 3,
+      "text": "Operator note: start with the bay east of the pier, by 15:00, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 4,
+      "text": "Operator note: we can live with 2 in 100 misses, start with the western slope, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 5,
+      "text": "Operator note: start where it makes sense, before the tide turns, at most five in a hundred may be missed.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 6,
+      "text": "Mission: start with the southern shore, before dark, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 7,
+      "text": "Please clear the whole area, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 8,
+      "text": "Mission: clear the area where the boat was last seen, in the next hour, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 9,
+      "text": "Mission: start with the southern shore, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 10,
+      "text": "Please a 5 percent miss rate is acceptable, start where it makes sense, by 15:00.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 11,
+      "text": "Operator note: miss rate no more than 10 in 100, priority is the north side, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 12,
+      "text": "Operator note: miss rate no more than 5 in 100, clear the area where the boat was last seen, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 13,
+      "text": "Operator note: do not miss anyone if possible, start with the western slope, before dark.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 14,
+      "text": "Mission: priority is the south side, before the tide turns, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 15,
+      "text": "Operator note: a 5 percent miss rate is acceptable, start where it makes sense, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 16,
+      "text": "Team, start where it makes sense, within 40 minutes, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 17,
+      "text": "At most five in a hundred may be missed, priority is the west side, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 18,
+      "text": "Please clear the south of the area first, within 40 minutes, miss rate no more than 10 in 100.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 19,
+      "text": "Do not miss anyone if possible, start with the southern shore, in the next hour.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 20,
+      "text": "Mission: clear the west of the area first, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 21,
+      "text": "Please be careful out there, cover the entire search area, by 15:00.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 22,
+      "text": "Mission: priority is the east side, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 23,
+      "text": "Mission: start where it makes sense, we can live with 10 in 100 misses.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 24,
+      "text": "A 10 percent miss rate is acceptable, clear the area where the boat was last seen, in the next hour.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 25,
+      "text": "Mission: we can live with 2 in 100 misses, start with the bay east of the pier, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 26,
+      "text": "A 10 percent miss rate is acceptable, clear the whole area, before dark.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 27,
+      "text": "Mission: clear the north of the area first, in the next hour, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 28,
+      "text": "Team, priority is the north side, before the tide turns, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 29,
+      "text": "Team, start with the northern shore, before the tide turns, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 30,
+      "text": "Please priority is the east side, before dark, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 31,
+      "text": "Mission: accept 10 in 100 missed, start with the southern shore.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 32,
+      "text": "Mission: priority is the east side, before dark, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 33,
+      "text": "Operator note: be as safe as you can, start with the bay east of the pier, by 15:00.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 34,
+      "text": "Mission: we can live with 10 in 100 misses, sweep everything, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 35,
+      "text": "Mission: priority is the north side, by 15:00, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 36,
+      "text": "Please at most one in ten may be missed, clear the east of the area first, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 37,
+      "text": "Priority is the west side, before the tide turns, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 38,
+      "text": "Operator note: we can live with 5 in 100 misses, priority is the east side, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 39,
+      "text": "Operator note: use your judgement on the risk, start with the northern shore, within 40 minutes.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 40,
+      "text": "Mission: do not miss anyone if possible, start with the western slope, within 40 minutes.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 41,
+      "text": "Please priority is the east side, within 40 minutes, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 42,
+      "text": "Please clear the north of the area first, before dark, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 43,
+      "text": "Mission: clear the east of the area first, by 15:00, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 44,
+      "text": "Focus on the likely spots, miss rate no more than 10 in 100.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 45,
+      "text": "Team, accept 10 in 100 missed, clear the whole area, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 46,
+      "text": "Team, at most two in a hundred may be missed, focus on the likely spots, by 15:00.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 47,
+      "text": "Please a 5 percent miss rate is acceptable, start with the southern shore, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 48,
+      "text": "Please at most five in a hundred may be missed, focus on the likely spots, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 49,
+      "text": "Operator note: at most five in a hundred may be missed, priority is the north side, in the next hour.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 50,
+      "text": "Mission: priority is the south side, in the next hour, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 51,
+      "text": "Team, at most one in ten may be missed, clear the south of the area first.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 52,
+      "text": "Team, accept 10 in 100 missed, priority is the east side.",
+      "alpha_true": 0.1,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 53,
+      "text": "Be careful out there, clear the east of the area first.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 54,
+      "text": "Operator note: do not miss anyone if possible, priority is the west side, before dark.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 55,
+      "text": "Team, clear the west of the area first, by 15:00, miss rate no more than 10 in 100.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 56,
+      "text": "Please priority is the north side, before dark, be careful out there.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 57,
+      "text": "Start with the bay east of the pier, within 40 minutes, at most one in ten may be missed.",
+      "alpha_true": 0.1,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 58,
+      "text": "Please cover what you can, before the tide turns, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 59,
+      "text": "Please clear the south of the area first, by 15:00, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 60,
+      "text": "Cover the entire search area, before dark, a 2 percent miss rate is acceptable.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 61,
+      "text": "Team, priority is the west side, in the next hour, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 62,
+      "text": "Team, at most five in a hundred may be missed, start where it makes sense, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 63,
+      "text": "Operator note: we can live with 5 in 100 misses, clear the north of the area first, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 64,
+      "text": "Team, priority is the south side, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 65,
+      "text": "Be careful out there, start with the bay east of the pier, by 15:00.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 66,
+      "text": "Clear the north of the area first, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 67,
+      "text": "Mission: miss rate no more than 2 in 100, start where it makes sense, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 68,
+      "text": "Mission: accept 10 in 100 missed, sweep everything, within 40 minutes.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 69,
+      "text": "Team, a 2 percent miss rate is acceptable, cover the entire search area, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 70,
+      "text": "We can live with 2 in 100 misses, cover the entire search area, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 71,
+      "text": "Do not miss anyone if possible, clear the north of the area first, before the tide turns.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 72,
+      "text": "Mission: start where it makes sense, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 73,
+      "text": "Team, at most two in a hundred may be missed, cover the entire search area.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 74,
+      "text": "Please miss rate no more than 5 in 100, focus on the likely spots, by 15:00.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 75,
+      "text": "Mission: at most one in ten may be missed, cover what you can, within 40 minutes.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 76,
+      "text": "Operator note: sweep everything, in the next hour, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 77,
+      "text": "Mission: a 5 percent miss rate is acceptable, sweep everything, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 78,
+      "text": "Please clear the area where the boat was last seen, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 79,
+      "text": "Mission: be as safe as you can, clear the west of the area first, within 40 minutes.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 80,
+      "text": "Please we can live with 2 in 100 misses, start where it makes sense, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 81,
+      "text": "Mission: be careful out there, priority is the south side, in the next hour.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 82,
+      "text": "Priority is the south side, before dark, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 83,
+      "text": "Operator note: accept 10 in 100 missed, start with the northern shore, by 15:00.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 84,
+      "text": "Team, clear the south of the area first, before the tide turns, at most five in a hundred may be missed.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 85,
+      "text": "Team, clear the whole area, before the tide turns, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 86,
+      "text": "Please we can live with 5 in 100 misses, cover what you can, in the next hour.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 87,
+      "text": "Mission: start with the southern shore, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 88,
+      "text": "Sweep everything, within 40 minutes, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 89,
+      "text": "Team, we can live with 10 in 100 misses, sweep everything, before dark.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 90,
+      "text": "Mission: we can live with 2 in 100 misses, start with the southern shore, by 15:00.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 91,
+      "text": "Please accept 5 in 100 missed, sweep everything, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 92,
+      "text": "Start where it makes sense, before the tide turns, at most one in ten may be missed.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 93,
+      "text": "Mission: priority is the south side, a 2 percent miss rate is acceptable.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 94,
+      "text": "Operator note: a 5 percent miss rate is acceptable, start where it makes sense, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 95,
+      "text": "Team, priority is the east side, within 40 minutes, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 96,
+      "text": "Team, at most two in a hundred may be missed, start with the bay east of the pier.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 97,
+      "text": "Team, clear the area where the boat was last seen, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 98,
+      "text": "Operator note: accept 2 in 100 missed, priority is the south side, within 40 minutes.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 99,
+      "text": "We can live with 2 in 100 misses, clear the whole area, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 100,
+      "text": "Team, be careful out there, cover the entire search area, before dark.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 101,
+      "text": "Focus on the likely spots, in the next hour, we can live with 10 in 100 misses.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 102,
+      "text": "Start with the northern shore, within 40 minutes, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 103,
+      "text": "We can live with 2 in 100 misses, clear the north of the area first.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 104,
+      "text": "Please priority is the east side, by 15:00, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 105,
+      "text": "Start with the northern shore, before dark, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 106,
+      "text": "Operator note: cover the entire search area, in the next hour, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 107,
+      "text": "Operator note: start with the western slope, by 15:00, be careful out there.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 108,
+      "text": "Please be as safe as you can, start with the southern shore, by 15:00.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 109,
+      "text": "Mission: priority is the west side, be careful out there.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 110,
+      "text": "Mission: sweep everything, before the tide turns, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 111,
+      "text": "Please we can live with 5 in 100 misses, priority is the east side.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 112,
+      "text": "Start with the southern shore, at most five in a hundred may be missed.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 113,
+      "text": "At most five in a hundred may be missed, start where it makes sense, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 114,
+      "text": "Mission: priority is the north side, within 40 minutes, a 2 percent miss rate is acceptable.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 115,
+      "text": "Please a 5 percent miss rate is acceptable, priority is the south side, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 116,
+      "text": "Operator note: sweep everything, by 15:00, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 117,
+      "text": "Team, start with the western slope, in the next hour, at most one in ten may be missed.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 118,
+      "text": "Team, be as safe as you can, clear the whole area, within 40 minutes.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 119,
+      "text": "Please start with the western slope, within 40 minutes, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    }
+  ],
+  "test": [
+    {
+      "id": 0,
+      "text": "Please start where it makes sense, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 1,
+      "text": "Start with the southern shore, before dark, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 2,
+      "text": "Priority is the east side, at most one in ten may be missed.",
+      "alpha_true": 0.1,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 3,
+      "text": "Please clear the west of the area first, within 40 minutes, accept 5 in 100 missed.",
+      "alpha_true": 0.05,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 4,
+      "text": "Please cover what you can, before the tide turns, at most five in a hundred may be missed.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 5,
+      "text": "Please start with the bay east of the pier, within 40 minutes, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 6,
+      "text": "Team, we can live with 5 in 100 misses, clear the area where the boat was last seen, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 7,
+      "text": "Clear the west of the area first, before the tide turns, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 8,
+      "text": "Mission: keep the risk low, priority is the south side, by 15:00.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 9,
+      "text": "Accept 5 in 100 missed, focus on the likely spots.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 10,
+      "text": "Team, sweep everything, within 40 minutes, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 11,
+      "text": "Please miss rate no more than 2 in 100, start with the northern shore, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 12,
+      "text": "Operator note: keep the risk low, start with the bay east of the pier, before dark.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 13,
+      "text": "Please priority is the north side, before the tide turns, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 14,
+      "text": "Team, start with the northern shore, by 15:00, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 15,
+      "text": "Please we can live with 2 in 100 misses, clear the area where the boat was last seen.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 16,
+      "text": "Please clear the area where the boat was last seen, before the tide turns, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 17,
+      "text": "Clear the area where the boat was last seen, within 40 minutes, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 18,
+      "text": "Priority is the west side, within 40 minutes, a 2 percent miss rate is acceptable.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 19,
+      "text": "Please a 10 percent miss rate is acceptable, sweep everything, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 20,
+      "text": "Team, priority is the north side, within 40 minutes, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 21,
+      "text": "Clear the area where the boat was last seen, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 22,
+      "text": "Please a 10 percent miss rate is acceptable, focus on the likely spots, in the next hour.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 23,
+      "text": "Clear the south of the area first, by 15:00, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 24,
+      "text": "At most one in ten may be missed, clear the area where the boat was last seen.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 25,
+      "text": "Please a 5 percent miss rate is acceptable, focus on the likely spots, before dark.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 26,
+      "text": "Team, priority is the south side, by 15:00, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 27,
+      "text": "Operator note: focus on the likely spots, before dark, at most one in ten may be missed.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 28,
+      "text": "Mission: priority is the south side, before dark, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 29,
+      "text": "Operator note: accept 5 in 100 missed, start with the bay east of the pier, before dark.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 30,
+      "text": "Please priority is the north side, before the tide turns, miss rate no more than 10 in 100.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 31,
+      "text": "Team, focus on the likely spots, within 40 minutes, miss rate no more than 10 in 100.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 32,
+      "text": "Mission: priority is the north side, we can live with 10 in 100 misses.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 33,
+      "text": "Mission: clear the area where the boat was last seen, in the next hour, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 34,
+      "text": "Please miss rate no more than 2 in 100, priority is the north side, by 15:00.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 35,
+      "text": "Team, we can live with 2 in 100 misses, start with the southern shore, within 40 minutes.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 36,
+      "text": "Operator note: priority is the west side, by 15:00, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 37,
+      "text": "Operator note: miss rate no more than 10 in 100, priority is the north side, before dark.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 38,
+      "text": "Mission: clear the area where the boat was last seen, before dark, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 39,
+      "text": "Team, at most one in ten may be missed, clear the whole area, in the next hour.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 40,
+      "text": "Mission: clear the area where the boat was last seen, in the next hour, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 41,
+      "text": "Operator note: a 10 percent miss rate is acceptable, sweep everything, in the next hour.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 42,
+      "text": "Mission: we can live with 2 in 100 misses, clear the south of the area first, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 43,
+      "text": "Mission: clear the north of the area first, before the tide turns, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 44,
+      "text": "Mission: clear the north of the area first, by 15:00, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 45,
+      "text": "Mission: priority is the west side, by 15:00, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 46,
+      "text": "Team, accept 10 in 100 missed, focus on the likely spots, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 47,
+      "text": "Team, clear the whole area, within 40 minutes, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 48,
+      "text": "Mission: at most two in a hundred may be missed, priority is the east side, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 49,
+      "text": "Mission: clear the area where the boat was last seen, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 50,
+      "text": "Team, priority is the west side, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 51,
+      "text": "Please accept 2 in 100 missed, start with the northern shore, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 52,
+      "text": "Mission: at most two in a hundred may be missed, focus on the likely spots.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 53,
+      "text": "We can live with 5 in 100 misses, clear the area where the boat was last seen, by 15:00.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 54,
+      "text": "Be as safe as you can, clear the east of the area first, before dark.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 55,
+      "text": "Operator note: clear the east of the area first, before the tide turns, use your judgement on the risk.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 56,
+      "text": "Do not miss anyone if possible, clear the east of the area first, within 40 minutes.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 57,
+      "text": "Please start where it makes sense, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 58,
+      "text": "Clear the whole area, within 40 minutes, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 59,
+      "text": "Team, accept 10 in 100 missed, start where it makes sense, in the next hour.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 60,
+      "text": "Please clear the south of the area first, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 61,
+      "text": "Please at most one in ten may be missed, priority is the north side, by 15:00.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 62,
+      "text": "Team, start with the bay east of the pier, by 15:00, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 63,
+      "text": "Team, at most one in ten may be missed, clear the south of the area first, by 15:00.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 64,
+      "text": "Mission: sweep everything, in the next hour, at most one in ten may be missed.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 65,
+      "text": "Operator note: clear the west of the area first, be careful out there.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 66,
+      "text": "Operator note: priority is the north side, before dark, use your judgement on the risk.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 67,
+      "text": "Operator note: priority is the east side, use your judgement on the risk.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 68,
+      "text": "Team, miss rate no more than 10 in 100, start with the western slope, before dark.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 69,
+      "text": "Please start with the southern shore, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 70,
+      "text": "Mission: keep the risk low, priority is the west side, by 15:00.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 71,
+      "text": "At most one in ten may be missed, start with the western slope, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 72,
+      "text": "Cover what you can, within 40 minutes, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 73,
+      "text": "Mission: accept 2 in 100 missed, start where it makes sense, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 74,
+      "text": "Mission: start with the northern shore, in the next hour, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 75,
+      "text": "Mission: priority is the west side, before the tide turns, at most one in ten may be missed.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 76,
+      "text": "Be careful out there, start with the southern shore, before dark.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 77,
+      "text": "Operator note: clear the north of the area first, within 40 minutes, use your judgement on the risk.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 78,
+      "text": "Operator note: accept 5 in 100 missed, focus on the likely spots, before dark.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 79,
+      "text": "Team, accept 10 in 100 missed, clear the east of the area first.",
+      "alpha_true": 0.1,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 80,
+      "text": "Operator note: we can live with 2 in 100 misses, clear the east of the area first, before dark.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 81,
+      "text": "Mission: be as safe as you can, clear the whole area, within 40 minutes.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 82,
+      "text": "Team, a 5 percent miss rate is acceptable, clear the south of the area first, before dark.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 83,
+      "text": "Operator note: a 10 percent miss rate is acceptable, cover what you can, within 40 minutes.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 84,
+      "text": "Operator note: start with the western slope, in the next hour, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 85,
+      "text": "Team, accept 5 in 100 missed, start where it makes sense.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 86,
+      "text": "Clear the area where the boat was last seen, within 40 minutes, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 87,
+      "text": "Operator note: be careful out there, clear the whole area, by 15:00.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 88,
+      "text": "Please miss rate no more than 2 in 100, cover what you can, within 40 minutes.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 89,
+      "text": "Cover what you can, within 40 minutes, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 90,
+      "text": "Start with the southern shore, within 40 minutes, accept 5 in 100 missed.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 91,
+      "text": "Team, at most five in a hundred may be missed, focus on the likely spots.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 92,
+      "text": "Be as safe as you can, priority is the east side, in the next hour.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 93,
+      "text": "Operator note: at most one in ten may be missed, cover what you can, in the next hour.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 94,
+      "text": "Operator note: cover the entire search area, before dark, we can live with 10 in 100 misses.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 95,
+      "text": "Please a 5 percent miss rate is acceptable, focus on the likely spots, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 96,
+      "text": "Please priority is the north side, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 97,
+      "text": "Start with the bay east of the pier, within 40 minutes, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 98,
+      "text": "Operator note: accept 5 in 100 missed, priority is the north side.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 99,
+      "text": "Please clear the south of the area first, before the tide turns, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 100,
+      "text": "Start with the bay east of the pier, by 15:00, we can live with 10 in 100 misses.",
+      "alpha_true": 0.1,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 101,
+      "text": "Please start with the western slope, in the next hour, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 102,
+      "text": "Please be as safe as you can, priority is the east side.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 103,
+      "text": "Operator note: accept 2 in 100 missed, priority is the east side, before dark.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 104,
+      "text": "Team, clear the area where the boat was last seen, before the tide turns, a 2 percent miss rate is acceptable.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 105,
+      "text": "Mission: use your judgement on the risk, priority is the south side, by 15:00.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 106,
+      "text": "Mission: start where it makes sense, before the tide turns, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 107,
+      "text": "Accept 10 in 100 missed, priority is the west side, before dark.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 108,
+      "text": "Team, do not miss anyone if possible, clear the east of the area first, before dark.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 109,
+      "text": "Operator note: clear the north of the area first, before the tide turns, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 110,
+      "text": "Cover the entire search area, before the tide turns, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 111,
+      "text": "Team, sweep everything, before dark, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 112,
+      "text": "Priority is the north side, before dark, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 113,
+      "text": "Mission: we can live with 10 in 100 misses, clear the south of the area first, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 114,
+      "text": "Please cover what you can, by 15:00, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 115,
+      "text": "Please cover what you can, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 116,
+      "text": "Start where it makes sense, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 117,
+      "text": "Please priority is the west side, by 15:00, use your judgement on the risk.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 118,
+      "text": "Team, accept 5 in 100 missed, clear the area where the boat was last seen, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 119,
+      "text": "Team, at most two in a hundred may be missed, clear the area where the boat was last seen, by 15:00.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 120,
+      "text": "Team, at most two in a hundred may be missed, clear the whole area, before dark.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 121,
+      "text": "Operator note: be as safe as you can, clear the south of the area first.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 122,
+      "text": "Please accept 5 in 100 missed, start with the southern shore, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 123,
+      "text": "Keep the risk low, cover the entire search area, within 40 minutes.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 124,
+      "text": "Team, we can live with 5 in 100 misses, cover what you can, by 15:00.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 125,
+      "text": "Operator note: at most five in a hundred may be missed, priority is the south side, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 126,
+      "text": "Clear the south of the area first, by 15:00, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 127,
+      "text": "Team, sweep everything, in the next hour, miss rate no more than 10 in 100.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 128,
+      "text": "Please at most five in a hundred may be missed, start with the southern shore, by 15:00.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 129,
+      "text": "Mission: start with the southern shore, by 15:00, a 2 percent miss rate is acceptable.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 130,
+      "text": "Team, start with the northern shore, before the tide turns, miss rate no more than 10 in 100.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 131,
+      "text": "Operator note: we can live with 5 in 100 misses, start where it makes sense, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 132,
+      "text": "Please clear the east of the area first, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 133,
+      "text": "Team, use your judgement on the risk, cover the entire search area, by 15:00.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 134,
+      "text": "Team, clear the west of the area first, before the tide turns, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 135,
+      "text": "Priority is the west side, before dark, accept 5 in 100 missed.",
+      "alpha_true": 0.05,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 136,
+      "text": "Team, use your judgement on the risk, start with the western slope.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 137,
+      "text": "Team, at most one in ten may be missed, cover what you can, in the next hour.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 138,
+      "text": "Please start with the northern shore, by 15:00, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 139,
+      "text": "Team, sweep everything, within 40 minutes, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 140,
+      "text": "Operator note: accept 10 in 100 missed, clear the north of the area first.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 141,
+      "text": "Mission: accept 5 in 100 missed, priority is the west side, before dark.",
+      "alpha_true": 0.05,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 142,
+      "text": "Operator note: priority is the east side, before dark, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 143,
+      "text": "Be as safe as you can, clear the south of the area first, before dark.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 144,
+      "text": "Mission: start with the southern shore, before dark, be careful out there.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 145,
+      "text": "Please cover what you can, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 146,
+      "text": "Mission: do not miss anyone if possible, cover the entire search area, before the tide turns.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 147,
+      "text": "Priority is the east side, by 15:00, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 148,
+      "text": "Operator note: at most two in a hundred may be missed, focus on the likely spots, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 149,
+      "text": "Operator note: cover the entire search area, before the tide turns, be careful out there.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 150,
+      "text": "Team, cover what you can, within 40 minutes, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 151,
+      "text": "Be as safe as you can, priority is the north side, in the next hour.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 152,
+      "text": "Operator note: cover the entire search area, within 40 minutes, at most one in ten may be missed.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 153,
+      "text": "Operator note: accept 10 in 100 missed, clear the area where the boat was last seen, before dark.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 154,
+      "text": "Mission: start with the bay east of the pier, before dark, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 155,
+      "text": "Please sweep everything, in the next hour, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 156,
+      "text": "Please priority is the south side, before dark, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 157,
+      "text": "Focus on the likely spots, before the tide turns, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 158,
+      "text": "Please priority is the north side, in the next hour, we can live with 10 in 100 misses.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 159,
+      "text": "Team, at most five in a hundred may be missed, start with the southern shore, before dark.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 160,
+      "text": "Team, at most two in a hundred may be missed, priority is the south side, by 15:00.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 161,
+      "text": "At most one in ten may be missed, priority is the west side, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 162,
+      "text": "Mission: clear the north of the area first, in the next hour, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 163,
+      "text": "Please at most two in a hundred may be missed, cover what you can.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 164,
+      "text": "Team, a 5 percent miss rate is acceptable, cover the entire search area, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 165,
+      "text": "Operator note: cover what you can, within 40 minutes, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 166,
+      "text": "Operator note: cover the entire search area, before the tide turns, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 167,
+      "text": "Accept 2 in 100 missed, clear the area where the boat was last seen, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 168,
+      "text": "Mission: a 2 percent miss rate is acceptable, sweep everything, within 40 minutes.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 169,
+      "text": "Operator note: clear the east of the area first, within 40 minutes, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 170,
+      "text": "Mission: clear the area where the boat was last seen, within 40 minutes, we can live with 10 in 100 misses.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 171,
+      "text": "Operator note: at most five in a hundred may be missed, clear the area where the boat was last seen, by 15:00.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 172,
+      "text": "Operator note: clear the area where the boat was last seen, by 15:00, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 173,
+      "text": "Mission: clear the north of the area first, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 174,
+      "text": "Use your judgement on the risk, priority is the south side, by 15:00.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 175,
+      "text": "Team, at most one in ten may be missed, start with the northern shore, by 15:00.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 176,
+      "text": "Please miss rate no more than 5 in 100, cover what you can, before dark.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 177,
+      "text": "Please focus on the likely spots, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 178,
+      "text": "Start with the northern shore, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 179,
+      "text": "Priority is the west side, before dark, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 180,
+      "text": "Focus on the likely spots, by 15:00, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 181,
+      "text": "Please do not miss anyone if possible, priority is the west side.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 182,
+      "text": "We can live with 5 in 100 misses, cover what you can, before dark.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 183,
+      "text": "Operator note: at most one in ten may be missed, clear the north of the area first, within 40 minutes.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 184,
+      "text": "Team, start where it makes sense, in the next hour, accept 5 in 100 missed.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 185,
+      "text": "Operator note: we can live with 5 in 100 misses, sweep everything.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 186,
+      "text": "Operator note: at most one in ten may be missed, clear the area where the boat was last seen, within 40 minutes.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 187,
+      "text": "Be as safe as you can, clear the east of the area first, before dark.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 188,
+      "text": "Operator note: at most five in a hundred may be missed, priority is the south side, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 189,
+      "text": "Mission: use your judgement on the risk, clear the south of the area first.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 190,
+      "text": "At most one in ten may be missed, start where it makes sense, by 15:00.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 191,
+      "text": "Please at most five in a hundred may be missed, clear the whole area, in the next hour.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 192,
+      "text": "Focus on the likely spots, within 40 minutes, we can live with 2 in 100 misses.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 193,
+      "text": "Please keep the risk low, start with the western slope, in the next hour.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 194,
+      "text": "We can live with 5 in 100 misses, clear the whole area, by 15:00.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 195,
+      "text": "Operator note: use your judgement on the risk, clear the east of the area first, before dark.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 196,
+      "text": "Team, we can live with 10 in 100 misses, priority is the east side.",
+      "alpha_true": 0.1,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 197,
+      "text": "At most one in ten may be missed, start with the northern shore, in the next hour.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 198,
+      "text": "Operator note: miss rate no more than 2 in 100, priority is the west side.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 199,
+      "text": "Operator note: miss rate no more than 10 in 100, clear the east of the area first, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 200,
+      "text": "Please priority is the west side, by 15:00, at most one in ten may be missed.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 201,
+      "text": "Team, we can live with 2 in 100 misses, priority is the north side.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 202,
+      "text": "Operator note: start with the southern shore, in the next hour, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 203,
+      "text": "Cover the entire search area, before the tide turns, accept 5 in 100 missed.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 204,
+      "text": "Start where it makes sense, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 205,
+      "text": "Accept 10 in 100 missed, clear the north of the area first, before dark.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 206,
+      "text": "Please keep the risk low, priority is the east side, in the next hour.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 207,
+      "text": "Team, start with the bay east of the pier, in the next hour, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 208,
+      "text": "Please start with the western slope, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 209,
+      "text": "Operator note: start where it makes sense, by 15:00, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 210,
+      "text": "Mission: a 5 percent miss rate is acceptable, priority is the east side, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 211,
+      "text": "Operator note: priority is the south side, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 212,
+      "text": "Please start with the southern shore, before the tide turns, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 213,
+      "text": "Operator note: a 2 percent miss rate is acceptable, priority is the west side, before dark.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 214,
+      "text": "Priority is the west side, miss rate no more than 10 in 100.",
+      "alpha_true": 0.1,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 215,
+      "text": "Team, clear the west of the area first, in the next hour, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 216,
+      "text": "Start with the southern shore, before the tide turns, at most five in a hundred may be missed.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 217,
+      "text": "Please at most five in a hundred may be missed, focus on the likely spots, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 218,
+      "text": "Team, at most two in a hundred may be missed, clear the area where the boat was last seen, by 15:00.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 219,
+      "text": "Please clear the west of the area first, before dark, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 220,
+      "text": "Operator note: we can live with 10 in 100 misses, start where it makes sense.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 221,
+      "text": "A 10 percent miss rate is acceptable, start where it makes sense.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 222,
+      "text": "Operator note: a 10 percent miss rate is acceptable, clear the whole area.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 223,
+      "text": "Focus on the likely spots, before the tide turns, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 224,
+      "text": "Team, be careful out there, priority is the west side, by 15:00.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 225,
+      "text": "At most two in a hundred may be missed, priority is the west side, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 226,
+      "text": "Team, sweep everything, before the tide turns, at most five in a hundred may be missed.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 227,
+      "text": "Mission: accept 10 in 100 missed, clear the south of the area first.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 228,
+      "text": "Operator note: priority is the north side, within 40 minutes, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 229,
+      "text": "Operator note: focus on the likely spots, within 40 minutes, accept 5 in 100 missed.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 230,
+      "text": "Team, miss rate no more than 2 in 100, clear the east of the area first, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 231,
+      "text": "Team, do not miss anyone if possible, priority is the north side, within 40 minutes.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 232,
+      "text": "Please start with the southern shore, before dark, be as safe as you can.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 233,
+      "text": "Team, clear the area where the boat was last seen, within 40 minutes, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 234,
+      "text": "Team, clear the area where the boat was last seen, by 15:00, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 235,
+      "text": "Team, at most two in a hundred may be missed, clear the east of the area first, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 236,
+      "text": "Please start with the southern shore, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 237,
+      "text": "Please cover what you can, within 40 minutes, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 238,
+      "text": "Team, miss rate no more than 10 in 100, cover what you can, by 15:00.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 239,
+      "text": "Mission: clear the area where the boat was last seen, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 240,
+      "text": "Please do not miss anyone if possible, start with the northern shore, before the tide turns.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 241,
+      "text": "Mission: priority is the east side, in the next hour, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 242,
+      "text": "Team, focus on the likely spots, by 15:00, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 243,
+      "text": "Mission: start where it makes sense, before the tide turns, a 10 percent miss rate is acceptable.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 244,
+      "text": "Team, be careful out there, start with the bay east of the pier, before dark.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 245,
+      "text": "Keep the risk low, priority is the west side, in the next hour.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 246,
+      "text": "A 2 percent miss rate is acceptable, start with the southern shore, before the tide turns.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 247,
+      "text": "Mission: at most five in a hundred may be missed, clear the area where the boat was last seen, before dark.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 248,
+      "text": "Mission: sweep everything, before dark, accept 10 in 100 missed.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 249,
+      "text": "Mission: we can live with 2 in 100 misses, start with the northern shore, by 15:00.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 250,
+      "text": "Operator note: start with the northern shore, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 251,
+      "text": "Please we can live with 10 in 100 misses, start where it makes sense, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 252,
+      "text": "Mission: priority is the south side, before dark, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 253,
+      "text": "Operator note: at most five in a hundred may be missed, clear the area where the boat was last seen.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 254,
+      "text": "At most two in a hundred may be missed, clear the north of the area first, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 255,
+      "text": "Team, priority is the east side, before the tide turns, use your judgement on the risk.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 256,
+      "text": "Start with the southern shore, by 15:00, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 257,
+      "text": "At most one in ten may be missed, sweep everything, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 258,
+      "text": "Operator note: priority is the north side, in the next hour, at most five in a hundred may be missed.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 259,
+      "text": "Start where it makes sense, before dark, accept 2 in 100 missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 260,
+      "text": "Mission: sweep everything, before the tide turns, a 2 percent miss rate is acceptable.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 261,
+      "text": "Operator note: start with the bay east of the pier, before dark, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 262,
+      "text": "Operator note: use your judgement on the risk, priority is the west side.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 263,
+      "text": "Priority is the west side, within 40 minutes, at most five in a hundred may be missed.",
+      "alpha_true": 0.05,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 264,
+      "text": "Operator note: priority is the west side, within 40 minutes, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 265,
+      "text": "Mission: be as safe as you can, clear the north of the area first.",
+      "alpha_true": null,
+      "region_true": "north",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 266,
+      "text": "Operator note: clear the south of the area first, before dark, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 267,
+      "text": "Operator note: focus on the likely spots, in the next hour, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 268,
+      "text": "Use your judgement on the risk, sweep everything, before dark.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 269,
+      "text": "Start with the western slope, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 270,
+      "text": "Mission: do not miss anyone if possible, clear the south of the area first, by 15:00.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 271,
+      "text": "Team, a 10 percent miss rate is acceptable, start where it makes sense, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 272,
+      "text": "Operator note: accept 5 in 100 missed, cover the entire search area, before the tide turns.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 273,
+      "text": "Accept 10 in 100 missed, start with the northern shore, before the tide turns.",
+      "alpha_true": 0.1,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 274,
+      "text": "Priority is the south side, in the next hour, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 275,
+      "text": "Mission: focus on the likely spots, before dark, accept 5 in 100 missed.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 276,
+      "text": "We can live with 2 in 100 misses, clear the whole area, in the next hour.",
+      "alpha_true": 0.02,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 277,
+      "text": "Team, we can live with 10 in 100 misses, cover what you can.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 278,
+      "text": "Please priority is the west side, within 40 minutes, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 279,
+      "text": "Team, accept 10 in 100 missed, sweep everything.",
+      "alpha_true": 0.1,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 280,
+      "text": "Mission: keep the risk low, start with the southern shore, by 15:00.",
+      "alpha_true": null,
+      "region_true": "south",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 281,
+      "text": "Cover the entire search area, within 40 minutes, keep the risk low.",
+      "alpha_true": null,
+      "region_true": "all",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 282,
+      "text": "Operator note: start with the western slope, before the tide turns, miss rate no more than 2 in 100.",
+      "alpha_true": 0.02,
+      "region_true": "west",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 283,
+      "text": "Accept 5 in 100 missed, start with the bay east of the pier, before dark.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 284,
+      "text": "Operator note: cover what you can, by 15:00, we can live with 10 in 100 misses.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 285,
+      "text": "Do not miss anyone if possible, clear the east of the area first, within 40 minutes.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 286,
+      "text": "Please clear the north of the area first, within 40 minutes, miss rate no more than 5 in 100.",
+      "alpha_true": 0.05,
+      "region_true": "north",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 287,
+      "text": "Accept 10 in 100 missed, focus on the likely spots.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 288,
+      "text": "Cover what you can, by 15:00, at most two in a hundred may be missed.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 289,
+      "text": "Focus on the likely spots, in the next hour, a 5 percent miss rate is acceptable.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 290,
+      "text": "Operator note: use your judgement on the risk, clear the west of the area first, in the next hour.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 291,
+      "text": "Operator note: accept 2 in 100 missed, clear the south of the area first, within 40 minutes.",
+      "alpha_true": 0.02,
+      "region_true": "south",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 292,
+      "text": "Operator note: start with the bay east of the pier, in the next hour, accept 5 in 100 missed.",
+      "alpha_true": 0.05,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 293,
+      "text": "Operator note: miss rate no more than 10 in 100, start where it makes sense.",
+      "alpha_true": 0.1,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 294,
+      "text": "Team, we can live with 2 in 100 misses, clear the east of the area first, before dark.",
+      "alpha_true": 0.02,
+      "region_true": "east",
+      "ambiguous": false,
+      "kind": "clear"
+    },
+    {
+      "id": 295,
+      "text": "Accept 5 in 100 missed, focus on the likely spots, within 40 minutes.",
+      "alpha_true": 0.05,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 296,
+      "text": "A 2 percent miss rate is acceptable, cover what you can, by 15:00.",
+      "alpha_true": 0.02,
+      "region_true": null,
+      "ambiguous": true,
+      "kind": "vague_region"
+    },
+    {
+      "id": 297,
+      "text": "Operator note: be as safe as you can, priority is the east side, by 15:00.",
+      "alpha_true": null,
+      "region_true": "east",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 298,
+      "text": "Team, priority is the west side, before dark, do not miss anyone if possible.",
+      "alpha_true": null,
+      "region_true": "west",
+      "ambiguous": true,
+      "kind": "vague_alpha"
+    },
+    {
+      "id": 299,
+      "text": "Team, sweep everything, we can live with 5 in 100 misses.",
+      "alpha_true": 0.05,
+      "region_true": "all",
+      "ambiguous": false,
+      "kind": "clear"
+    }
+  ]
+}

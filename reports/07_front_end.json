@@ -1,0 +1,5973 @@
+{
+  "front_end": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "epsilon": 0.1,
+    "q_alpha": 3.5762786865234375e-07,
+    "q_region": 0.09534949064254761,
+    "question_rate_ambiguous": 1.0,
+    "question_rate_unambiguous": 0.29850746268656714,
+    "coverage_alpha": 0.87,
+    "coverage_region": 0.9133333333333333,
+    "parse_accuracy_alpha_committed": 1.0,
+    "parse_accuracy_region_committed": 1.0,
+    "wrong_commits": 0,
+    "n_test": 300,
+    "n_ambiguous": 166,
+    "decisions": [
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 0,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 1,
+        "set_alpha": [],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 2,
+        "set_alpha": [],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "west",
+        "id": 3,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 4,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "east",
+        "id": 5,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 6,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 7,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 8,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 9,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 10,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": false
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "north",
+        "id": 11,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 12,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 13,
+        "set_alpha": [],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "north",
+        "id": 14,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 15,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 16,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 17,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "west",
+        "id": 18,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "all",
+        "id": 19,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "north",
+        "id": 20,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 21,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 22,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "south",
+        "id": 23,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 24,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 25,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "south",
+        "id": 26,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 27,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 28,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "east",
+        "id": 29,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "north",
+        "id": 30,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 31,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "north",
+        "id": 32,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 33,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "north",
+        "id": 34,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "south",
+        "id": 35,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "west",
+        "id": 36,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "north",
+        "id": 37,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 38,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 39,
+        "set_alpha": [],
+        "set_region": [],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 40,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "all",
+        "id": 41,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "south",
+        "id": 42,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "north",
+        "id": 43,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "north",
+        "id": 44,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "west",
+        "id": 45,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 46,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 47,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [],
+        "alpha_true": 0.02,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 48,
+        "set_alpha": [],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 49,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "west",
+        "id": 50,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "north",
+        "id": 51,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 52,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 53,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 54,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 55,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 56,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 57,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 58,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 59,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 60,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 61,
+        "set_alpha": [],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 62,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 63,
+        "set_alpha": [],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 64,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 65,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 66,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 67,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "west",
+        "id": 68,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 69,
+        "set_alpha": [],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 70,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 71,
+        "set_alpha": [],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 72,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 73,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 74,
+        "set_alpha": [],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 75,
+        "set_alpha": [],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 76,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 77,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 78,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "east",
+        "id": 79,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "east",
+        "id": 80,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 81,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [],
+        "alpha_true": null,
+        "region_true": "all",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "south",
+        "id": 82,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 83,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "west",
+        "id": 84,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 85,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 86,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 87,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": null,
+        "region_true": "all",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 88,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 89,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "south",
+        "id": 90,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 91,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 92,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 93,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "all",
+        "id": 94,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 95,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "north",
+        "id": 96,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "east",
+        "id": 97,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "north",
+        "id": 98,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "south",
+        "id": 99,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "east",
+        "id": 100,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 101,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 102,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "east",
+        "id": 103,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 104,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 105,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 106,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "west",
+        "id": 107,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 108,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "north",
+        "id": 109,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "all",
+        "id": 110,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": null,
+        "region_true": "all",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 111,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 112,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "south",
+        "id": 113,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 114,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 115,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 116,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 117,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 118,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 119,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 120,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [],
+        "alpha_true": 0.02,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 121,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "south",
+        "id": 122,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 123,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [],
+        "alpha_true": null,
+        "region_true": "all",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 124,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "south",
+        "id": 125,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 126,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 127,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 128,
+        "set_alpha": [],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "south",
+        "id": 129,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "north",
+        "id": 130,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 131,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 132,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 133,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": null,
+        "region_true": "all",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "west",
+        "id": 134,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "west",
+        "id": 135,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 136,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 137,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 138,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 139,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "north",
+        "id": 140,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "west",
+        "id": 141,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 142,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 143,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 144,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 145,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "all",
+        "id": 146,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": null,
+        "region_true": "all",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 147,
+        "set_alpha": [],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 148,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "all",
+        "id": 149,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": null,
+        "region_true": "all",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 150,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 151,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 152,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 153,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 154,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 155,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "south",
+        "id": 156,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 157,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "north",
+        "id": 158,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "south",
+        "id": 159,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "south",
+        "id": 160,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 161,
+        "set_alpha": [],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 162,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 163,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "all",
+        "id": 164,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 165,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "all",
+        "id": 166,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 167,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 168,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [],
+        "alpha_true": 0.02,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "east",
+        "id": 169,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 170,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 171,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 172,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "north",
+        "id": 173,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 174,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 175,
+        "set_alpha": [],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 176,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 177,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 178,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 179,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 180,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 181,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 182,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 183,
+        "set_alpha": [],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 184,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "all",
+        "id": 185,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 186,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 187,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "south",
+        "id": 188,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 189,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 190,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 191,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 192,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 193,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 194,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 195,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "east",
+        "id": 196,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 197,
+        "set_alpha": [],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 198,
+        "set_alpha": [],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "east",
+        "id": 199,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 200,
+        "set_alpha": [],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "north",
+        "id": 201,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "south",
+        "id": 202,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "all",
+        "id": 203,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 204,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "north",
+        "id": 205,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 206,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 207,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "west",
+        "id": 208,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 209,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "east",
+        "id": 210,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 211,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 212,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "west",
+        "id": 213,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "west",
+        "id": 214,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "west",
+        "id": 215,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "south",
+        "id": 216,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 217,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 218,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "west",
+        "id": 219,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 220,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 221,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "all",
+        "id": 222,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 223,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 224,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 225,
+        "set_alpha": [],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 226,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "south",
+        "id": 227,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 228,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 229,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "east",
+        "id": 230,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 231,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 232,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 233,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 234,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "east",
+        "id": 235,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "south",
+        "id": 236,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 237,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 238,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 239,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 240,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 241,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 242,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 243,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 244,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 245,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "south",
+        "id": 246,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 247,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 248,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "north",
+        "id": 249,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "north",
+        "id": 250,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 251,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "south",
+        "id": 252,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 253,
+        "set_alpha": [],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 254,
+        "set_alpha": [],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 255,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 256,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 257,
+        "set_alpha": [],
+        "set_region": [],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": false
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "north",
+        "id": 258,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 259,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "all",
+        "id": 260,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "east",
+        "id": 261,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 262,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "west",
+        "id": 263,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "west",
+        "id": 264,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "north",
+        "id": 265,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": null,
+        "region_true": "north",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 266,
+        "set_alpha": [],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 267,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "all",
+        "id": 268,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": null,
+        "region_true": "all",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 269,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 270,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 271,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "all",
+        "id": 272,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "north",
+        "id": 273,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "south",
+        "id": 274,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 275,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "all",
+        "id": 276,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 277,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 278,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.1,
+        "region": "all",
+        "id": 279,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "E"
+        ],
+        "alpha_true": 0.1,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "south",
+        "id": 280,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": null,
+        "region_true": "south",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": true,
+        "alpha": null,
+        "region": null,
+        "id": 281,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": null,
+        "region_true": "all",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": false
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 282,
+        "set_alpha": [],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "west",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": false,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "east",
+        "id": 283,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 284,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 285,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "north",
+        "id": 286,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "A"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "north",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 287,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 288,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 289,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 290,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "south",
+        "id": 291,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "B"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "south",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.05,
+        "region": "east",
+        "id": 292,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.05,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.1,
+        "region": null,
+        "id": 293,
+        "set_alpha": [
+          "C"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.1,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": false,
+        "ask_alpha": false,
+        "ask_region": false,
+        "alpha": 0.02,
+        "region": "east",
+        "id": 294,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": 0.02,
+        "region_true": "east",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 295,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.05,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.02,
+        "region": null,
+        "id": 296,
+        "set_alpha": [
+          "A"
+        ],
+        "set_region": [
+          "F"
+        ],
+        "alpha_true": 0.02,
+        "region_true": null,
+        "ambiguous": true,
+        "kind": "vague_region",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "east",
+        "id": 297,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "C"
+        ],
+        "alpha_true": null,
+        "region_true": "east",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": true,
+        "ask_region": false,
+        "alpha": null,
+        "region": "west",
+        "id": 298,
+        "set_alpha": [
+          "D"
+        ],
+        "set_region": [
+          "D"
+        ],
+        "alpha_true": null,
+        "region_true": "west",
+        "ambiguous": true,
+        "kind": "vague_alpha",
+        "alpha_covered": true,
+        "region_covered": true
+      },
+      {
+        "ask": true,
+        "ask_alpha": false,
+        "ask_region": true,
+        "alpha": 0.05,
+        "region": null,
+        "id": 299,
+        "set_alpha": [
+          "B"
+        ],
+        "set_region": [],
+        "alpha_true": 0.05,
+        "region_true": "all",
+        "ambiguous": false,
+        "kind": "clear",
+        "alpha_covered": true,
+        "region_covered": false
+      }
+    ]
+  },
+  "D1": {
+    "committed_unambiguous": 94,
+    "certificate_identical": 94,
+    "identical_share": 1.0,
+    "question_rate_ambiguous": 1.0,
+    "ok": true,
+    "note": "the certificate depends on the parsed alpha only; a committed wrong parse would change it, so wrong commits count against D1"
+  },
+  "B8": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "missions": 100,
+    "parsed": 86,
+    "seconds": 481,
+    "b8": {
+      "missed": 0.06,
+      "cleared": 0.5543,
+      "uncleared": 0.4040000000000001,
+      "found": 0.0,
+      "flight": 405.1818199340279,
+      "verifier": 0.0,
+      "looks": 0.0,
+      "empty_looks": 0.0,
+      "messages": 0.0,
+      "broadcast": 0.0,
+      "candidates": 4.17,
+      "n": 100,
+      "missed_lo": 0.029999999999999995,
+      "missed_hi": 0.09166666666666667,
+      "missed_se": 0.016329931618554522,
+      "verifier_load": 0.0
+    },
+    "scout_only_certificate": {
+      "missed": 0.0,
+      "cleared": 0.0,
+      "uncleared": 0.9582999999999999,
+      "found": 0.0,
+      "flight": 405.1818199340279,
+      "verifier": 0.0,
+      "looks": 0.0,
+      "empty_looks": 0.0,
+      "messages": 0.0,
+      "broadcast": 0.0,
+      "candidates": 4.17,
+      "n": 100,
+      "missed_lo": 0.0,
+      "missed_hi": 0.0,
+      "missed_se": 0.0,
+      "verifier_load": 0.0
+    },
+    "per_bin_b8": {
+      "rgb|1|1": {
+        "missed": 0.10999999999999999,
+        "n": 65,
+        "se": 0.028855482821967975
+      },
+      "rgb|1|2": {
+        "missed": 0.0,
+        "n": 50,
+        "se": 0.0
+      }
+    }
+  }
+}

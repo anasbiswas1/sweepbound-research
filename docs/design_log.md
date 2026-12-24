@@ -87,3 +87,16 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   offline in fixture mode before upload.
 
 - Notebook 06 (second run, 24 December 2026, amendments 9 to 11): a new ablation compares the evidence-ratio ordering with the miss-curve ordering of amendment 2.3 (same CRC calibration, same test missions); the ordering-quality ablation reports the evidence ratio, the miss curve and the logistic fit.
+
+- Notebook 07 (language front end, Tier 2): GPU for a local open model (Qwen2.5-7B-Instruct, bf16; the 3B model
+  when memory is short), no paid calls, every model output cached by prompt under `data/llm_cache/`. Model calls:
+  two option scorings per instruction for 120 calibration and 300 test instructions (840) plus 100 B8 generations.
+  Writes `src/llm_front.py`: templated operator instructions with known ground truth (about a third ambiguous), two
+  multiple-choice questions (accepted miss rate, priority region) answered by next-token probabilities over the option
+  letters, a split-conformal prediction set per question (the KnowNo recipe) and the rule to ask the operator when a
+  set is not one stated option; claim D1 checks that the certificate from a committed parse equals the certificate
+  from the true parameters and that ambiguous instructions trigger a question; B8 asks the model to clear cells
+  directly from the scout scores of small missions and is evaluated like every other policy. In fixture mode a
+  keyword stub stands in for the model so the notebook executes offline before upload.
+
+- Notebook 07 (second run, 24 December 2026, amendments 9 to 11): rerun on the evidence-ratio statistic and the scenario's development level; the front end and B8 are otherwise unchanged.
