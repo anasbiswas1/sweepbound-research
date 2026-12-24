@@ -100,3 +100,11 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   keyword stub stands in for the model so the notebook executes offline before upload.
 
 - Notebook 07 (second run, 24 December 2026, amendments 9 to 11): rerun on the evidence-ratio statistic and the scenario's development level; the front end and B8 are otherwise unchanged.
+
+- Notebook 08 (paper figures and tables): CPU, no model calls. Writes `src/paper_figures.py` (the banded pipeline,
+  the joint-miss mechanism from the real paired pool and gain table, the auction diagram) and draws every paper
+  figure at 600 dpi with the paper's names; builds the tables (data summary, bins and pool sizes, validity, area and
+  flight time, allocation, shift, ablations, front end) as Markdown under `paper/tables.md`, and `paper/numbers.json`
+  with every number the manuscript quotes, each read from `reports/`. Missing reports are listed, never invented.
+
+- Notebook 08 (second run, 24 December 2026, amendments 9 to 11): the ablation table gains the ordering ablation (evidence ratio against miss curve) and the gain panel of the mechanism figure averages the per-part gains within each scout band.
