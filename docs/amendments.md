@@ -253,3 +253,31 @@ pitch, date and time, source video and frame) is read as the plan's altitude and
    independence ablation at equal flight time, and the independence statistic evaluated at the paired statistic's
    calibrated levels (that is, without its own re-calibration) misses more than alpha + 0.02. The other claims and
    margins are unchanged. The second freeze (preregistration v2) records all of this before any test result exists.
+
+## Amendment 10 (before the third freeze, 24 December 2026): the detectors never see a calibration or test flight
+
+1. **What was found.** The paired-pool check of amendment 9 showed the thermal verifier's scores for the same kind of
+   person differing sharply between splits (people the scout had missed got a thermal score of 0.7 or more in none
+   of the development pairs, in 28 in 100 of the test pairs). The cause is the training protocol of plan v1: the
+   detectors were fine-tuned on 80 in 100 of the flights and videos, drawn without regard to the development,
+   calibration and test split of notebook 02, so most calibration and test images were images the detectors had
+   trained on. Scores on those images are optimistic, the miss model fitted on the development split (which held
+   most of the detectors' held-out flights) was pessimistic by comparison, and a certificate checked on such a test
+   split would not say what it claims about a new flight.
+2. **Rule.** The split of flights and videos is drawn once, before any detector is trained (notebook 01 writes it to
+   `reports/01_splits.json`; notebook 02 checks that its own draw is identical), and both detectors are fine-tuned
+   on the development groups alone, with their own validation subset inside the development groups. The development
+   split therefore carries the training flights and is in-sample for the detectors; the calibration and test
+   splits are flights the detectors have never seen, and they stand in for a new mission. The split fractions move
+   from 30/35/35 to 50/25/25 so that enough flights remain for training. A stored training run whose recipe differs
+   from the current one is retrained and its score caches are dropped.
+3. **What this changes for the certificate.** The evidence tables and gain tables (development split) may be
+   optimistic about the detectors; conformal risk control on the calibration missions, which now come from unseen
+   flights, sets the levels against that optimism, and the test missions come from other unseen flights. The
+   validity claim C1 is then a claim about new flights, which is the claim the paper needs. The third freeze
+   (preregistration v3) records this before any test result exists; the second freeze's test missions were never
+   run.
+4. **The silent scout score is its own band.** The same paired-pool check showed that people the scout did not
+   detect at all (score exactly zero) and people it detected with a tiny score (below 0.05) have different
+   verifier-score distributions, so the first scout band is now the exact zero alone and the tiny scores form the
+   next band. The conditional verifier shares of amendment 9 are otherwise unchanged.

@@ -1,5 +1,5 @@
 {
-  "suite_version": 2,
+  "suite_version": 5,
   "fixture": false,
   "gpu": true,
   "acquisition": {
@@ -14,6 +14,11 @@
       "detail": "66 videos",
       "videos": 66
     },
+    "afo": {
+      "dataset": "afo",
+      "status": "deferred",
+      "detail": "no Hugging Face token (Colab secret HF_TOKEN); anonymous downloads of about 14,000 files are rate limited"
+    },
     "wisard": {
       "dataset": "wisard",
       "status": "ready",
@@ -21,11 +26,6 @@
       "labels": 44664,
       "yamls": 0,
       "source": "WiSARDv1"
-    },
-    "afo": {
-      "dataset": "afo",
-      "status": "deferred",
-      "detail": "Hugging Face rate limit on anonymous downloads; deferred until a token or archive route exists"
     }
   },
   "index": {
@@ -82,34 +82,34 @@
       "epochs_done": 12,
       "epochs": 12,
       "metrics": {
-        "metrics/precision(B)": 0.71176,
-        "metrics/recall(B)": 0.46029,
-        "metrics/mAP50(B)": 0.51012,
-        "metrics/mAP50-95(B)": 0.23849
+        "metrics/precision(B)": 0.93157,
+        "metrics/recall(B)": 0.84139,
+        "metrics/mAP50(B)": 0.90028,
+        "metrics/mAP50-95(B)": 0.46015
       },
       "export": {
         "yaml": "/content/scratch/yolo/scout_rgb/data.yaml",
         "train": 8000,
-        "val": 1500,
-        "train_groups": 60,
-        "val_groups": 15
+        "val": 1348,
+        "train_groups": 30,
+        "val_groups": 8
       }
     },
     "verifier_thermal": {
       "epochs_done": 12,
       "epochs": 12,
       "metrics": {
-        "metrics/precision(B)": 0.54468,
-        "metrics/recall(B)": 0.48545,
-        "metrics/mAP50(B)": 0.4739,
-        "metrics/mAP50-95(B)": 0.12765
+        "metrics/precision(B)": 0.87349,
+        "metrics/recall(B)": 0.72679,
+        "metrics/mAP50(B)": 0.81876,
+        "metrics/mAP50-95(B)": 0.39011
       },
       "export": {
         "yaml": "/content/scratch/yolo/verifier_thermal/data.yaml",
-        "train": 8000,
-        "val": 1500,
-        "train_groups": 6,
-        "val_groups": 2
+        "train": 3529,
+        "val": 708,
+        "train_groups": 2,
+        "val_groups": 1
       }
     }
   },
@@ -119,29 +119,28 @@
       "model": "scout_rgb",
       "cached": 16854,
       "new": 16854,
-      "img_per_s": 15.19515493041274
+      "img_per_s": 14.651951474835165
     },
     "mobdrone__scout_rgb": {
       "dataset": "mobdrone",
       "model": "scout_rgb",
       "cached": 12643,
       "new": 12643,
-      "img_per_s": 31.426347636120234
+      "img_per_s": 30.24105824286353
     },
     "wisard__verifier_thermal": {
       "dataset": "wisard",
       "model": "verifier_thermal",
       "cached": 24084,
       "new": 24084,
-      "img_per_s": 38.830619409195954
+      "img_per_s": 41.35003351049433
     }
   },
   "mobdrone_frames": {
     "stage": "mobdrone_frames",
-    "finished_at": "2026-12-23 18:24:09",
-    "written": 12643,
+    "finished_at": "2026-12-24 02:45:25",
+    "written": 0,
     "missing_past_video_end": 0,
-    "cache": "/content/drive/MyDrive/SWEEPBOUND_Research/datasets/mobdrone/frames_stride10.zip",
     "unmatched_clips": 0,
     "planned": 12643
   }

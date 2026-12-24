@@ -64,17 +64,18 @@ def build_all(root: Path | None = None, seed: int = None) -> dict:
     # WiSARD v1 layout: '<yymmdd>_<site>_<drone>_<IR|VIS>_<n>' sequence folders, JPEG frames with YOLO labels and a
     # count.txt; the visual sequence n pairs with the thermal sequence n+1 (same frame count). One flight day is dark.
     wis = root / "wisard" / "WiSARDv1"
-    for date, site, dark in (("200101", "Fields", False), ("200102", "Ridge", True)):
+    for date, site, dark in (("200101", "Fields", False), ("200102", "Ridge", True), ("200103", "Lake", False), ("200104", "Quarry", True),
+                             ("200105", "Marsh", False), ("200106", "Pass", True)):
         for mod, seq in (("VIS", 3), ("IR", 4)):
             d = wis / f"{date}_{site}_Enterprise_{mod}_{seq:04d}"
             d.mkdir(parents=True, exist_ok=True)
-            for i in range(10):
-                boxes = _rand_boxes(rng, W, H, int(rng.integers(0, 3)), 18)
+            for i in range(20):
+                boxes = _rand_boxes(rng, W, H, int(rng.integers(1, 3)), 18)
                 cv2.imwrite(str(d / f"DJI_{seq:04d}_{i:08d}.jpeg"), _img(W, H, rng, boxes, dark=(dark or mod == "IR")))
                 lines = [f"0 {(b[0] + b[2]) / 2 / W:.6f} {(b[1] + b[3]) / 2 / H:.6f} {(b[2] - b[0]) / W:.6f} {(b[3] - b[1]) / H:.6f}" for b in boxes]
                 (d / f"DJI_{seq:04d}_{i:08d}.txt").write_text("\n".join(lines) + ("\n" if lines else ""))
-            (d / "count.txt").write_text("number of humans: 10\n number of images: 10\n")
-    out["wisard"] = {"images": 40}
+            (d / "count.txt").write_text("number of humans: 20\n number of images: 20\n")
+    out["wisard"] = {"images": 240}
 
     # MOBDrone: two short videos, a person COCO file whose image names carry the clip and the frame number
     mob = root / "mobdrone"

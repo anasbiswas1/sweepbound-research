@@ -30,13 +30,13 @@ def test_seadronessee_parser(raw):
 
 def test_wisard_parser(raw):
     recs = data_index.parse_wisard(raw / "wisard")
-    assert len(recs) == 40
+    assert len(recs) == 240
     assert {r["modality"] for r in recs} == {"rgb", "thermal"}
-    assert {r["group"] for r in recs} == {"200101_Fields_Enterprise", "200102_Ridge_Enterprise"}
+    assert len({r["group"] for r in recs}) == 6 and "200101_Fields_Enterprise" in {r["group"] for r in recs}
     pairs = {}
     for r in recs:
         pairs.setdefault(r["pair_id"], set()).add(r["modality"])
-    assert all(v == {"rgb", "thermal"} for v in pairs.values()) and len(pairs) == 20
+    assert all(v == {"rgb", "thermal"} for v in pairs.values()) and len(pairs) == 120
     assert all(r["meta"]["partner"] for r in recs)
     dark = [r["lum_mean"] for r in recs if r["group"].startswith("200102") and r["modality"] == "rgb"]
     light = [r["lum_mean"] for r in recs if r["group"].startswith("200101") and r["modality"] == "rgb"]
@@ -112,7 +112,7 @@ def test_split_and_export(raw, tmp_path):
         out = detector.export_yolo(rgb, "t", tmp_path, 128, 0.5, 100, 100, 1)
     finally:
         config.DATASETS = old
-    assert out["train"] + out["val"] == 20
+    assert out["train"] + out["val"] == 120
     labels = list((tmp_path / "t" / "labels" / "train").glob("*.txt"))
     assert labels and (tmp_path / "t" / "data.yaml").exists()
     for lab in labels:

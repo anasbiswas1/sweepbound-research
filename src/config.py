@@ -24,7 +24,7 @@ DATASETS = ARCHIVES if FIXTURE else (SCRATCH / "datasets")   # extracted images 
                                                              # writes tens of thousands of small files at a few per second
 
 # ---------------------------------------------------------------- versions
-SUITE_VERSION = 4                        # amendment 9: evidence-ratio statistic, per-person pairs, verifier budget of amendment 8
+SUITE_VERSION = 5                        # amendments 8 to 10: evidence-ratio statistic, per-person pairs, verifier budget, detectors trained on the development split
 
 # ---------------------------------------------------------------- datasets (plan v1, Section 5.1)
 # role: "main" (calibration and test pools), "paired" (same person seen by scout and verifier), "shift" (test only).
@@ -43,7 +43,10 @@ DATASET_SPECS = {
                      "url": "to confirm in notebook 01 (WACV 2024 paper, arXiv:2309.09518)"},
 }
 SPLIT_BY = ("video", "location")         # calibration, development and test never share a video or a location
-SPLIT_FRACTIONS = {"development": 0.3, "calibration": 0.35, "test": 0.35}
+SPLIT_FRACTIONS = {"development": 0.5, "calibration": 0.25, "test": 0.25}   # amendment 10: the detectors train on the development
+                                                                             # groups alone, so that split carries the training flights
+DETECTOR_TRAIN_SPLIT = "development"     # amendment 10: no calibration or test flight is ever seen by a detector in training
+TRAINING_RECIPE = "dev_split_v10"        # changes when the training rule changes; a stored run with another recipe is retrained
 MOBDRONE_FRAME_STRIDE = 10               # frames at 30 fps are near-duplicates: one annotated frame in ten is indexed
 
 # ---------------------------------------------------------------- detectors (plan v1, Section 5.2)
@@ -91,7 +94,8 @@ N_MIN_POSITIVES_PER_BIN = 200            # a bin with fewer calibration positive
 N_MIN_PAIRS_PER_CELL = 50                # fewer paired looks in a conditioning cell: no second-look gain claimed there
 TRUTH_NEIGHBOURS = 25                    # amendment 7: a simulated verifier score for a present person is drawn from the
                                          # 25 paired looks of the mission's own split whose scout score is nearest to s
-SCOUT_SCORE_BANDS = ((0.0, 0.05), (0.05, 0.2), (0.2, 0.5), (0.5, 1.0001))   # conditioning of the paired pool on the scout score
+SCOUT_SCORE_BANDS = ((0.0, 1e-9), (1e-9, 0.05), (0.05, 0.2), (0.2, 0.5), (0.5, 1.0001))   # amendment 10: the exact zero (no detection at all)
+                                                                                       # is its own band; detections start at confidence 0.001
 VERIFIER_SCORE_BANDS = ((0.0, 0.2), (0.2, 0.45), (0.45, 0.7), (0.7, 1.0001))   # verifier score parts after the exact zero (amendment 9)
 EVIDENCE_BINS = 24                       # amendment 9: parts of the scout score range after the exact zero, equal shares of empty frames
 EVIDENCE_SMOOTH = 0.5                    # pseudo-count added to every part of the evidence tables
