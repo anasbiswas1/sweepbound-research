@@ -71,35 +71,43 @@ def make_fleet(scenario: dict, grid, n: int | None = None, budget: float | None 
 
 
 # ---------------------------------------------------------------------------------------------------------- gains
-def gain_table(model: estimate.MissModel, scenario: dict, lam0: float, rng: np.random.Generator, n_draw: int = 2000) -> dict:
-    """present_part and empty_part of the gain per (scout bin, scout score band), computed once per scenario; the
-    per-cell gain is w * present_part + (1 - w) * empty_part with w the cell's presence weight."""
+def gain_table(model: estimate.MissModel, scenario: dict, lam0: float | None, rng: np.random.Generator, n_draw: int = 2000) -> dict:
+    """present_part (the chance the verifier finds a present person) and empty_part (the chance an empty cell's
+    evidence falls to or below lambda_0) per (scout bin, scout score part), computed once per scenario on the
+    development model (amendment 9). The per-cell gain is w * find_value * present_part + (1 - w) * empty_part with
+    w the cell's presence weight and find_value the cells one person accounts for."""
+    lam0 = scenario.get("lambda0") if lam0 is None else lam0
+    assert lam0 is not None, "the scenario has no development level lambda_0 (notebook 03 writes reports/03_levels.json)"
     table = {}
     for sb, vb in scenario["verifier_bin_of"].items():
-        for band, (lo, hi) in enumerate(config.SCOUT_SCORE_BANDS):
-            s_mid = min(0.999, (lo + hi) / 2)
-            g = model.gain(scenario["kind"], sb, vb, scenario["verifier_model"], s_mid, prior=0.01, lam0=lam0,
+        edges = model.edges.get((scenario["scout_model"], sb), np.zeros(0))
+        reps = [0.0] + [float(x) for x in (np.concatenate([[1e-6], edges]) + np.concatenate([edges, [1.0]])) / 2.0]   # one representative score per part
+        for part, s_rep in enumerate(reps):
+            g = model.gain(scenario["kind"], sb, vb, scenario["verifier_model"], min(0.999, s_rep), prior=0.01, lam0=lam0,
                            k_frames=scenario.get("k_frames", 1), n_draw=n_draw, rng=rng)
-            table[(sb, band)] = (g["present_part"], g["empty_part"], g["reason"])
+            table[(sb, part)] = (g["present_part"], g["empty_part"], g["reason"])
     return table
 
 
 def cell_gains(mission: dict, scenario: dict, model: estimate.MissModel, table: dict) -> np.ndarray:
     g = np.zeros(mission["s"].size, dtype=float)
+    k_expected = float(max(mission["pi"].sum(), 1e-9))
+    find_value = mission["s"].size / k_expected                       # cells one person accounts for (amendment 9)
     for bi, sb in enumerate(scenario["scout_bins"]):
         if sb not in scenario["verifier_bin_of"]:
             continue
         mask = mission["bins"] == bi
-        for band in range(len(config.SCOUT_SCORE_BANDS)):
-            lo, hi = config.SCOUT_SCORE_BANDS[band]
-            sel = mask & (mission["s"] >= lo) & (mission["s"] < hi)
-            if not sel.any():
-                continue
-            pp, ep, reason = table.get((sb, band), (0.0, 0.0, "thin"))
+        if not mask.any():
+            continue
+        key = (scenario["scout_model"], sb)
+        parts = estimate.part_index(mission["s"], model.edges.get(key, np.zeros(0)))
+        for part in np.unique(parts[mask]):
+            sel = mask & (parts == part)
+            pp, ep, reason = table.get((sb, int(part)), (0.0, 0.0, "thin"))
             if reason != "ok":
                 continue
             w = np.array([model.presence_weight(sb, float(s), float(p)) for s, p in zip(mission["s"][sel], mission["pi"][sel])])
-            g[sel] = w * pp + (1 - w) * ep
+            g[sel] = w * find_value * pp + (1 - w) * ep
     return g
 
 
@@ -255,17 +263,17 @@ def execute_look(cell: int, mission: dict, scenario: dict, model: estimate.MissM
     else:
         neg = pools_split.get(vmodel, {}).get(vb, {}).get("negatives") or [0.0]
         v = float(rng.choice(np.asarray(neg, dtype=float), size=max(1, scenario.get("k_frames", 1))).max())
-    if statistic == "paired":
-        r = model.joint(scenario["kind"], sb, vb, s, v)
-    elif statistic == "independent":
-        r = model.m(scenario["scout_model"], sb, s) * model.m(vmodel, vb, v)
+    if statistic == "paired":                                 # amendment 9: scout evidence times the conditional verifier ratio
+        r = model.evidence_pair(scenario["kind"], sb, vb, vmodel, s, v, conditional=True)
+    elif statistic == "independent":                          # ablation: the unconditional verifier ratio
+        r = model.evidence_pair(scenario["kind"], sb, vb, vmodel, s, v, conditional=False)
     else:                                                     # 'verifier_only': the last look decides (single-UAV baseline)
-        r = model.m(vmodel, vb, v)
+        r = float(model.evidence_verifier_only(vmodel, vb, np.asarray([v]))[0])
     return v, float(r), bool(v >= tau_v)
 
 
 # ----------------------------------------------------------------------------------------------------- mission loop
-def run_mission(mission: dict, scenario: dict, model: estimate.MissModel, pools_split: dict, policy: str, lam0: float,
+def run_mission(mission: dict, scenario: dict, model: estimate.MissModel, pools_split: dict, policy: str, lam0: float | None,
                 table: dict | None, rng: np.random.Generator, drop_agent: bool = False, n_verifiers: int | None = None,
                 budget: float | None = None, cell_scale: float = 1.0) -> dict:
     """policy: 'scout_only' | 'sweepbound' (auction by gain per cost, paired statistic) | 'independent' (same auction,
@@ -277,6 +285,9 @@ def run_mission(mission: dict, scenario: dict, model: estimate.MissModel, pools_
     Returns per-cell arrays (r_final, relooked, found, candidate) and mission accounting."""
     grid = tuple(mission["grid"])
     n = mission["s"].size
+    lam0 = scenario.get("lambda0") if lam0 is None else lam0
+    if lam0 is None and policy != "scout_only" and scenario.get("kind"):
+        raise ValueError("no development level lambda_0 for the scenario (notebook 03 writes reports/03_levels.json)")
     cell_m = cell_size_m(scenario["scout_alt"]) * cell_scale        # cell_scale: the cell-size ablation (half or double footprint)
     r_final = mission["r"].astype(float).copy()
     v_score = np.full(n, np.nan, dtype=float)

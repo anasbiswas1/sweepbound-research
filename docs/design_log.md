@@ -55,3 +55,5 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
 - Notebook 02 (second run, 24 December 2026, amendment 9): the paired pool is rebuilt per person by left-to-right order matching when both frames hold the same number of people; amendment 9 is appended to docs/amendments.md here, before notebook 03 builds the evidence-ratio statistic.
 
 - Notebook 03 (second run, 24 December 2026, amendment 9): the statistic is the evidence ratio; the development level lambda_0 of each scenario is written to reports/03_levels.json; the evidence tables and the silent-look table go to reports/03_scenarios.json; figures/03_evidence.png shows where the people and the empty cells sit on the score range.
+
+- Notebook 04 (second run, 24 December 2026, amendment 9): the gain table is tabulated per scout score part with the scenario's development level lambda_0; a found person counts as resolving the cells one person accounts for; two verifiers fly in every paired scenario; the development evaluation is rerun from scratch with the evidence-ratio statistic.

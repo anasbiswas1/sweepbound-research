@@ -46,8 +46,9 @@ def _setup():
     pools, pairs, bands = _pools()
     model = estimate.MissModel(pools, pairs)
     sc = [s for s in simulator.scenarios_from_pools(pools, pairs, bands, n_min=100) if s["kind"] == "rgb_thermal"][0]
+    sc["lambda0"] = 0.3                                                 # a development level for the synthetic pools
     rng = np.random.default_rng(5)
-    table = agents.gain_table(model, sc, config.LAMBDA_0, rng, n_draw=300)
+    table = agents.gain_table(model, sc, None, rng, n_draw=300)
     n_cal = max(40, 2 * config.N_MIN_CALIBRATION_MISSIONS_PER_BIN + 10)      # enough missions per bin for a lambda at alpha 0.10
     missions = simulator.make_batch(model, pools, sc, "calibration", n_cal, 777, grid=(12, 12))
     return pools, pairs, model, sc, table, missions
@@ -58,14 +59,14 @@ def test_policies_run_and_second_looks_change_statistics():
     rng = np.random.default_rng(9)
     split_pool = {m: pools[m]["calibration"] for m in pools}
     for policy in ("scout_only", "sweepbound", "independent", "greedy_lowest", "exact", "single_uav", "fixed_threshold"):
-        res = agents.run_mission(missions[0], sc, model, split_pool, policy, config.LAMBDA_0, table, rng)
+        res = agents.run_mission(missions[0], sc, model, split_pool, policy, None, table, rng)
         assert res["r_final"].shape == missions[0]["s"].shape
         if policy != "scout_only":
             assert res["relooked"].any() and res["accounting"]["verifier_seconds"] > 0
             assert np.any(res["r_final"][res["relooked"]] != missions[0]["r"][res["relooked"]]) or policy == "fixed_threshold"
         if policy == "sweepbound":
             assert res["accounting"]["messages"] < res["accounting"]["broadcast_messages"]
-    dropped = agents.run_mission(missions[0], sc, model, split_pool, "sweepbound", config.LAMBDA_0, table, rng, drop_agent=True)
+    dropped = agents.run_mission(missions[0], sc, model, split_pool, "sweepbound", None, table, rng, drop_agent=True)
     assert dropped["accounting"]["dropped"] == 0
     b2 = baselines.low_lawnmower(missions[0], sc, model, split_pool, rng, total_seconds=600.0)
     assert 0 < b2["accounting"]["covered_frac"] <= 1
@@ -75,7 +76,7 @@ def test_certification_of_a_policy_and_fixed_rules():
     pools, pairs, model, sc, table, missions = _setup()
     rng = np.random.default_rng(3)
     split_pool = {m: pools[m]["calibration"] for m in pools}
-    results = [agents.run_mission(m, sc, model, split_pool, "sweepbound", config.LAMBDA_0, table, rng) for m in missions]
+    results = [agents.run_mission(m, sc, model, split_pool, "sweepbound", None, table, rng) for m in missions]
     lam = baselines.calibrate_policy(missions, results, sc, 0.10)
     assert any(v.get("lambda") is not None for v in lam.values())
     cleared = [baselines.cleared_at(m, sc, r, lam) for m, r in zip(missions, results)]
