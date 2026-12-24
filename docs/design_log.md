@@ -75,3 +75,15 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
 - Notebook 03 (fourth run, 24 December 2026, amendment 11): recomputed on the stratified split; the calibration split now holds the paired flight Baker and the test split the paired flight Carnation.
 
 - Notebook 04 (fourth run, 24 December 2026, amendment 11): recomputed on the stratified split; the calibration split now holds the paired flight Baker and the test split the paired flight Carnation.
+
+- Notebook 06 (shift and ablations): CPU, worker processes. Writes `src/shift.py`. On the frozen test missions and
+  new shifted batches: (a) a bin-mix shift (the mission light bands occur in reversed proportions), where the per-bin
+  certificate holds by construction, the single global lambda of plan v1 is the ablation, and weighted calibration
+  with the observable bin frequencies repairs the global version; (b) within-bin drift injected by feeding a bin from
+  its neighbouring band's pool while telemetry still names the bin, caught by the empty-cell drift check (amendment
+  2.6); (c) the ablations of plan v1 5.7 that notebooks 04 and 05 do not already cover: global against per-bin
+  calibration, the empirical against the logistic miss estimate (ordering quality), CRC against LTT (area cost), cell
+  size at half and double the footprint (recalibrated), and the wrong prior. Everything is reported as found. Executed
+  offline in fixture mode before upload.
+
+- Notebook 06 (second run, 24 December 2026, amendments 9 to 11): a new ablation compares the evidence-ratio ordering with the miss-curve ordering of amendment 2.3 (same CRC calibration, same test missions); the ordering-quality ablation reports the evidence ratio, the miss curve and the logistic fit.
