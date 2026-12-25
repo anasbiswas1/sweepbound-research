@@ -1,0 +1,386 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\newcommand{\SB}{SweepBound}
+
+\begin{document}
+
+\title{SweepBound: Certified Area Clearance with Second Looks for Multi-Agent UAV Search and Rescue}
+
+\author{\IEEEauthorblockN{Md Anas Biswas}
+\IEEEauthorblockA{\textit{School of Computing, University of Portsmouth}\\
+Portsmouth PO1 3HE, United Kingdom\\
+up2082724@myport.ac.uk, ORCID 0009-0009-0113-5816}}
+
+\maketitle
+
+\begin{abstract}
+When drones search for a missing person, the map at the end shows which cells were flown over, not which cells can be trusted: a person the detector missed stays missed, and nobody can say how often that happens at a given altitude or in fading light. SweepBound lets a team of drones clear a search area with a promise attached: among the people really inside the cleared area, at most a chosen fraction, for example 5 in 100, are missed on average. Scout drones fly a fast high pass with an ordinary on-board detector, and every cell's score becomes an evidence of absence, how much more typical it is of an empty cell than of a cell with a person. Verifier drones, lower or thermal, bid for second looks where a look pays most, in a simple auction under their flight budgets, and pairs of looks at the same person tell the method how much a verifier adds given what the scout saw. The clearance level is set per camera, altitude and light band on calibration missions by conformal risk control, so the promise needs no assumption about the detector and survives the agents' own choices, the loss of a drone and a change in the mix of conditions. On public wilderness and maritime flight data the certificate holds at every target while today's practices miss almost twice the target at sea; two verifier agents raise the certified area by eight points on land and find 95 in 100 of the people present; the auction matches an exact allocator with a fraction of the messages, and losing an agent does not break the promise.
+\end{abstract}
+
+\begin{IEEEkeywords}
+unmanned aerial vehicles, search and rescue, multi-agent systems, conformal risk control, person detection, task allocation
+\end{IEEEkeywords}
+
+\section{Introduction}
+When a search and rescue (SAR) team flies drones over a field, a coastline or a forest, the map at the end of the day shows which cells were searched. A cell counts as searched because a drone flew over it, not because the detector on that drone had a known chance of seeing a person there. A person the detector missed stays missed, and nobody can say how likely that was. The gap is widest at high altitude and in low light, where detector recall falls far below what the flight plan assumed.
+
+This paper changes what ``searched'' means. In \SB{}, a cell is \emph{cleared} only when the evidence that nobody is there is strong enough, and ``strong enough'' is a level set on data so that, among the people who are really in cleared cells, at most a fraction $\alpha$ are missed on average. The operator chooses $\alpha$, for example 5 in 100. The mission ends with a certificate: the cleared area, the cells that could not be cleared, and the promise that the miss rate inside the cleared area is at most $\alpha$.
+
+Three things make this possible. First, a \emph{scout} UAV flies a fast high pass with an edge person detector, and instead of a tick every cell receives a score. The score becomes an \emph{evidence of absence}: how much more typical it is of an empty cell than of a cell with a person. This is not ``no detection means empty'': silence from a detector that sometimes misses people completely is weaker evidence than a tiny detection it rejected. Second, \emph{verifier} UAVs (lower, or thermal) take \emph{second looks} where a look pays most. A second look is not an independent coin flip: the person the scout missed is often the person the verifier also finds hard, so the method learns, from pairs of scout and verifier looks at the same person, how much a verifier score adds given what the scout saw. Third, the verifiers decide where to look through a simple auction under their flight budgets, and the certificate stays valid although the agents choose, because the level is calibrated on whole missions run with the same policy.
+
+The guarantee comes from conformal risk control (CRC), a distribution-free method that bounds the expected value of a monotone loss, here the miss rate, at a chosen level from a set of calibration missions, asking nothing of the detector or the terrain except that calibration and new missions are drawn alike.
+
+The contributions are: (1) multi-UAV SAR clearance as distribution-free risk control, where scout scores become per-cell evidence of absence kept per camera, altitude and light band, and a cell is cleared only when its certified evidence is strong enough, never because it was overflown (Sections~\ref{sec:evidence} and~\ref{sec:certificate}); (2) a paired second-look model, estimated on scout and verifier looks at the same person, with an expected-gain rule that sends verifiers where a look pays (Sections~\ref{sec:paired} and~\ref{sec:gain}); (3) a risk-budgeted multi-agent allocation, a sequential single-item auction under flight budgets with one message per agent per round, that survives the loss of an agent and keeps the certificate valid (Section~\ref{sec:auction}); (4) a reproducible, preregistered evaluation on public SAR flight data with detectors fine-tuned on flights the evaluation never sees, and ablations of the certificate under shift and drift (Sections~\ref{sec:protocol} and~\ref{sec:results}).
+
+\section{Related Work}
+\textbf{Aerial person detection for SAR.} Edge detectors for SAR drones have been tuned for speed, accuracy and portability~\cite{martinez2021,golcarenarenji2021}, for day-and-night operation by fusing visual and thermal imagery~\cite{golcarenarenji2022}, for low-pixel thermal targets~\cite{martinez2020} and for maritime SAR on embedded hardware~\cite{woodford2025,golcarenarenji2025}; recall per ground-sampling-distance band has driven a planner validated in a wilderness trial~\cite{dumencic2025}, and recall falls in low light~\cite{golcarenarenji2022} and with the sensor pixels on the person~\cite{sensorpixels2026}. None turns a detector's output into a search decision with a guarantee.
+
+\textbf{Probabilistic search and revisits.} Classical search theory defines probability of containment, probability of detection (POD) and their product, with a Bayesian update after an unsuccessful look~\cite{stone2004}; grid searches with altitude-dependent miss probabilities~\cite{waharte2010}, high-and-low drone pairs~\cite{ha2018}, a high survey followed by low verification chosen from measured recall~\cite{loewenich2026} and multi-drone search with Bayesian updates~\cite{gonzalez2025} follow it. A 2026 review of 46 UAV SAR planning studies finds eight that treat detection as certain and only two that calibrate it against data~\cite{dantas2026}; Platt-scaled likelihoods with a validation phase~\cite{mob2026} are calibrated, not certified.
+
+\textbf{Agentic and multi-agent SAR.} Language-model agents have been added to multi-UAV SAR planning under link loss~\cite{spartan2026}, to clue-driven scheduling~\cite{zhang2026} and to vision-language mission planning; market-based replanning recovers from UAV losses~\cite{giacomossi2026}; sequential single-item auctions are a standard low-communication allocation scheme~\cite{koenig2006}. None certifies a missed-person rate.
+
+\textbf{Conformal and certified perception.} CRC bounds the expected value of a bounded monotone loss at a chosen level and has a weighted variant for covariate shift~\cite{angelopoulos2024}; Learn-then-Test and risk-controlling prediction sets give high-probability versions~\cite{angelopoulos2021}. CRC has bounded the undetected fraction of an aerial detector~\cite{copley2024} and let a language-model planner ask for help when unsure~\cite{ren2023}. The closest work turns an operator miss rate into a coverage constraint with weighted CRC for one UAV inspecting solar panels~\cite{riskpath2026}; \SB{} differs in its object (people, with a cleared-area certificate and an uncleared list), in the paired second-look model, and in a multi-agent allocation whose choices the certificate survives.
+
+\section{Problem Setting and Failure Model}
+\subsection{Setting}
+A search area is cut into $N$ square cells. A scout UAV flies a lawnmower pass with an on-board person detector and records for every cell a score $s \in [0,1]$, the highest detection confidence inside the cell's footprint ($s = 0$ when nothing was detected). Verifier UAVs fly lower, or carry a thermal camera, and can take a second look at a cell, which yields a verifier score $v \in [0,1]$. Every look costs seconds of flight and every UAV has a flight budget. Each cell belongs to a \emph{bin} $b = $ (camera, altitude band, light band), and every statistic of the method is kept per bin, because a detector that misses one person in ten at 30\,m in daylight may miss one in three at 80\,m or at dusk. The operator supplies a prior $\pi_i$ on each cell and the expected number of people $N_p$. The mission ends with a cleared set $C$ and a certificate: with $P$ the people in the area and $P_C$ those in cleared cells, the miss rate is $L = |P_C|/|P|$ (zero when nobody is present) and the certificate promises $\mathbb{E}[L] \le \alpha$ over missions drawn like the calibration missions.
+
+\subsection{Failure model}
+The certificate is designed against four ways a search goes wrong. \textbf{T1 Correlated misses:} a person the scout did not detect is often also hard for the verifier (small, partly covered, lying still), so treating the two looks as independent over-counts what a second look buys. \textbf{T2 Condition drift:} a new mission visits the bins in other proportions than the calibration missions (bin-mix shift), or scores inside a bin drift (haze, a dirty lens, another camera). \textbf{T3 Agent loss and starved budgets:} a verifier drops out mid-mission, budgets run out before every wanted look. \textbf{T4 Operator error:} a wrong prior on where people are. Out of scope are adversarial attacks on the detectors, people who move between the two looks, and position error larger than a cell. T1 is measured rather than assumed (Section~\ref{sec:paired}); T2 is handled per bin, and drift inside a bin can be refused rather than cleared (Section~\ref{sec:certificate}); T3 changes the cleared area, not the promise (Sections~\ref{sec:auction} and~\ref{sec:certificate}); T4 changes the order of looks, not the certificate (Section~\ref{sec:ablations}).
+
+\section{SweepBound}
+\subsection{Overview}
+Fig.~\ref{fig:pipeline} shows the pipeline: the scout pass scores every cell; each score becomes an evidence of absence $R$ per bin; verifier agents bid for second looks where the expected gain is largest, under their flight budgets; a second look multiplies $R$ by the verifier's evidence, conditioned on what the scout saw; cells with $R$ at or below the bin's level $\hat\lambda_b$ are cleared, $\hat\lambda_b$ having been set once per bin on calibration missions so that the miss rate is at most $\alpha$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_pipeline.png}
+\caption{The \SB{} pipeline. Scouts fly high and every cell gets a score; the score becomes an evidence of absence per bin; verifier agents bid for second looks under their flight budgets; a second look multiplies the evidence by the paired verifier ratio; cells whose evidence is at or below the bin's calibrated level are cleared, and the mission ends with a certificate (cleared, not cleared, reported, refused).}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Evidence of absence}
+\label{sec:evidence}
+On real flight data, frames with a person and frames without one give two score distributions per bin, kept as histograms $f_b(s\,|\,\mathrm{present})$ and $f_b(s\,|\,\mathrm{empty})$ on a fixed partition of $[0,1]$: one part for the exact zero (no detection at all) and $K$ parts cut at quantiles of the empty-frame scores, with one half added to every count. The scout evidence ratio of a cell with score $s$ is
+\begin{equation}
+R_b(s) = \frac{f_b(s\,|\,\mathrm{present})}{f_b(s\,|\,\mathrm{empty})}.
+\label{eq:evidence}
+\end{equation}
+A small $R_b(s)$ says ``this score is far more typical of an empty cell than of a cell with a person''; a cell is cleared when $R \le \lambda$. $R$ is not monotone in $s$: because people are sometimes missed completely, the exact zero's ratio is not the smallest, and a tiny detection that the scout itself rejected is stronger evidence of absence than silence. Ordering cells by $R$ therefore clears first the cells whose scores are least compatible with a person.
+
+\subsection{Second looks: the paired model}
+\label{sec:paired}
+After a verifier of bin $b'$ looks at the cell and reports $v$, the evidence becomes
+\begin{equation}
+R_{b,b'}(s,v) = R_b(s)\;\frac{P(V \in \mathrm{part}(v)\,|\,\mathrm{present}, \mathrm{band}(s), b, b')}{P(V \in \mathrm{part}(v)\,|\,\mathrm{empty}, b')}.
+\label{eq:paired}
+\end{equation}
+The verifier's score is kept on its own partition (the exact zero and four bands); the denominator comes from the verifier's empty frames. The numerator is estimated on the \emph{paired pool}, pairs $(s,v)$ of a scout score and a verifier score for the same person, conditioned on how the scout saw the person through $\mathrm{band}(s)$ (silent, tiny, weak, medium, strong). This is where correlated misses (T1) are measured: if a person the scout missed is usually silent for the verifier too, a silent verifier look adds little evidence; if the verifier usually finds the people the scout missed, it is strong evidence of absence. A band with too few pairs falls back to the unconditional share. Fig.~\ref{fig:mechanism} shows the mechanism on the land scenario.
+
+The \emph{independence model} replaces the conditional numerator by the unconditional one. It is the ablation that shows what correlated misses cost (Section~\ref{sec:secondlooks}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig2_joint_miss.png}
+\caption{Why a second look is not an independent coin flip (land scenario, visual scout and thermal verifier, development pairs). (a) Paired looks at the same person: the verifier often sees what the scout missed, but some people are missed by both. (b) The share of people missed by both looks against the independence model's prediction; the shaded band is what independence does not see.}
+\label{fig:mechanism}
+\end{figure*}
+
+\subsection{Where a second look pays}
+\label{sec:gain}
+For an open cell with scout score $s$ and prior $\pi$, the presence weight is
+\begin{equation}
+w = \frac{\pi R_b(s)}{\pi R_b(s) + 1 - \pi},
+\label{eq:weight}
+\end{equation}
+the posterior probability that a person is in the cell given the scout's score. The expected gain of a second look by a verifier of bin $b'$ is
+\begin{multline}
+g_{b,b'}(s) = w\,\frac{N_p}{\sum_i \pi_i}\,P(\mathrm{found}\,|\,\mathrm{present}, \mathrm{band}(s), b, b') \\
++ (1-w)\,P\big(R_{b,b'}(s,V) \le \lambda_0\,\big|\,\mathrm{empty}, b'\big),
+\label{eq:gain}
+\end{multline}
+the first term being the value of finding a person, the second the chance that the look lets the cell be cleared at a development level $\lambda_0$, a planning constant set once per scenario on the development split (it is not the certificate level). The gain is tabulated per (bin, score part) once per scenario, so in flight an agent only looks up a table; a band with too few pairs gets no gain, so no look is spent where the paired pool cannot say what the look is worth. On the land scenario the clearing term carries the table: an open cell in the tiny to medium bands has a gain near one cell, because a thermal look will almost surely let it be cleared, and a cell with a strong scout score about twenty, because the look is worth a find.
+
+\subsection{Allocation: a sequential single-item auction under budgets}
+\label{sec:auction}
+Each verifier $k$ holds a flight budget $B_k$, equal to the scout pass time, and a route. Open cells are sold one at a time (Algorithm~\ref{alg:round}): the cell with the highest gain per second is announced, every verifier bids the marginal cost of inserting it into its route, the lowest bid wins, and the winner's route and budget are updated. Each round costs one message per verifier, so messages grow linearly with looks. A lost verifier stops bidding and its unfinished cells return to the open set (Fig.~\ref{fig:auction}). Algorithm~\ref{alg:mission} gives the whole mission.
+
+\begin{algorithm}[t]
+\caption{\SB{} mission}
+\label{alg:mission}
+\begin{algorithmic}[1]
+\REQUIRE grid, prior $\pi$, expected people $N_p$, levels $\hat\lambda_b$, gain table $g$, verifiers with budgets $B_k$
+\STATE Scout pass: for every cell $i$, record $s_i$ and bin $b_i$; set $R_i \leftarrow R_{b_i}(s_i)$ by~\eqref{eq:evidence}
+\STATE Open set $O \leftarrow \{i : R_i > \hat\lambda_{b_i}\}$; cells with $R_i \le \hat\lambda_{b_i}$ are cleared by the scout
+\WHILE{$O \ne \emptyset$ and some verifier has budget}
+  \STATE run one auction round (Algorithm~\ref{alg:round}); \textbf{if} no cell was sold \textbf{then break}
+\ENDWHILE
+\STATE Each verifier flies its route; at each cell $i$ it records $v_i$ and sets $R_i \leftarrow R_{b_i,b'}(s_i, v_i)$ by~\eqref{eq:paired}; a detection above the find threshold is reported
+\STATE \textbf{return} the certificate: cleared cells $\{i : R_i \le \hat\lambda_{b_i}\}$, uncleared cells with their reason (weak evidence, uncalibrated bin, bin refused by the drift check), finds, flight time, messages
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{Auction round}
+\label{alg:round}
+\begin{algorithmic}[1]
+\STATE For each open cell $i$ and verifier $k$: $\mathrm{value}_i \leftarrow g_{b_i,b'_k}(s_i) / (\text{expected look time})$
+\STATE Announce the open cell $i^\star$ with the highest value
+\STATE Each verifier $k$ with budget left bids $c_k$, the insertion cost of $i^\star$ into its route (seconds), or passes if $c_k > B_k$
+\STATE Award $i^\star$ to the lowest bidder $k^\star$; $B_{k^\star} \leftarrow B_{k^\star} - c_{k^\star}$; insert $i^\star$ into the route of $k^\star$; remove $i^\star$ from $O$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig3_auction.png}
+\caption{The auction. (a) One round: the open cells are announced, each verifier sends one bid, the cheapest wins. (b) Routes grow by marginal cost under each verifier's budget. (c) A lost verifier stops bidding and its unfinished cells return to the open set; the certificate is unchanged.}
+\label{fig:auction}
+\end{figure*}
+
+\subsection{The certificate: conformal risk control per bin}
+\label{sec:certificate}
+Let the policy (scout, evidence, gain table, auction, verifiers and budgets) be fixed. On $n$ calibration missions of the same scenario, run with that policy, define for each bin $b$ and each level $\lambda$ the loss
+\begin{equation}
+L_b(\lambda) = \frac{\#\{\text{people in bin-}b\text{ cells with final } R \le \lambda\}}{\#\{\text{people in bin-}b\text{ cells}\}},
+\label{eq:loss}
+\end{equation}
+the miss rate the rule ``$R \le \lambda$'' would have produced in that bin. $L_b$ is non-decreasing in $\lambda$ and bounded by 1. Conformal risk control~\cite{angelopoulos2024} picks, on a fixed grid of levels,
+\begin{equation}
+\hat\lambda_b = \max\Big\{\lambda : \frac{n\,\bar L_b(\lambda) + 1}{n + 1} \le \alpha\Big\},
+\label{eq:crc}
+\end{equation}
+where $\bar L_b(\lambda)$ is the mean of~\eqref{eq:loss} over the calibration missions. If the calibration missions and the new mission are exchangeable, then $\mathbb{E}[L_b(\hat\lambda_b)] \le \alpha$ on the new mission. The proof needs only a monotone bounded loss, so the evidence model does not have to be right: a poor model gives a smaller $\hat\lambda_b$ and less cleared area, never a broken promise. A bin with too few calibration people is not calibrated and never cleared. Learn-then-Test (LTT) with the Hoeffding--Bentkus bound~\cite{angelopoulos2021} gives the high-probability version of~\eqref{eq:crc} and is reported beside it.
+
+\textbf{Why the agents' choices do not break the certificate.} The loss in~\eqref{eq:loss} is computed on each cell's final evidence, after whatever second looks the auction produced, and the auction, the budgets and the loss of an agent are part of the policy that ran the calibration missions; a new mission with the same policy is exchangeable with them, so~\eqref{eq:crc} holds whatever the agents chose.
+
+\textbf{Validity under drift (T2).} A bin-mix shift is handled by construction: every level is per bin, so the certificate is the per-bin promise applied bin by bin. A global level, calibrated on all bins together, and the same level reweighted to the test bin mix (weighted CRC~\cite{angelopoulos2024}) are the two ablations. Against within-bin drift an optional check compares the mission's scout scores with the bin's calibration empty-cell scores by a two-sample Kolmogorov--Smirnov test at level 0.01 and refuses a bin that fails, its cells staying uncleared with the reason recorded (Section~\ref{sec:shift}).
+
+\subsection{Language front end}
+An optional front end turns the operator's words (the accepted miss rate, where to look first) into mission parameters with a local open language model: the model answers two multiple-choice questions, its option probabilities feed a split-conformal prediction set per question, and a set with more than one option makes the system ask instead of guess. The certificate is computed from the parsed parameters only, so the front end can never change what it promises.
+
+\section{Evaluation Protocol}
+\label{sec:protocol}
+\subsection{Data and splits}
+Two public SAR flight datasets are used (Table~\ref{tab:data}). WiSARD~\cite{broyles2022} holds synchronised visual and thermal frames from wilderness flights with person boxes, including dawn, dusk and night; it provides the land scenario, the visual scout, the thermal verifier, and the paired pool of scout and verifier looks at the same person. MOBDrone~\cite{cafarelli2022} holds man-overboard video from a UAV at altitudes between 10 and 60\,m with person boxes; it provides the sea scenario, flown at 30 to 60\,m, with two light bands. Light bands are derived from frame luminance.
+
+Every frame belongs to a flight or video (a \emph{group}). Groups are assigned once, before any training, to development, calibration and test splits (50/25/25), per dataset and per kind of group (cameras held, synchronised pairs or not), so that every split holds a flight of every kind. The detectors are trained on development groups only, with their own validation subset inside them; the evidence histograms, the paired pool, the gain tables and $\lambda_0$ are estimated on the development split; the levels $\hat\lambda_b$ are calibrated on 1,000 missions per level drawn from the calibration split; every reported result comes from missions drawn from the test split.
+
+\begin{table}[t]
+\caption{Flight data and the group split (a group is one flight or one video family).}
+\label{tab:data}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrl}
+\toprule
+Dataset & Frames & Person & Boxes & Groups dev/cal/test \\
+\midrule
+WiSARD (land) & 40,938 & 28,210 & 68,257 & 6 / 3 / 3 \\
+\quad visual 16,854; thermal 24,084 & & & & \\
+\quad 9,685 same-person pairs & & & & 4,596 / 4,143 / 946 \\
+MOBDrone (sea), visual & 12,643 & 7,737 & 11,350 & 24 / 12 / 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Detectors}
+The scout detector is a small YOLO model (YOLO11s~\cite{ultralytics2024}) fine-tuned for the person class on the visual development frames of both datasets; the verifier detector is the same model fine-tuned on the thermal development frames of WiSARD. Inference runs once over every frame at a confidence floor of 0.001 and the scores are cached (Table~\ref{tab:detectors}).
+
+\begin{table}[t]
+\caption{Detectors (YOLO11s~\cite{ultralytics2024}, 12 epochs, image side 1,280) on held-out development groups.}
+\label{tab:detectors}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Detector & Train (groups) & Val. (groups) & Prec. & Recall & mAP50 \\
+\midrule
+Scout, visual (both datasets) & 8,000 (30) & 1,322 (7) & 0.93 & 0.87 & 0.92 \\
+Verifier, thermal (WiSARD) & 8,000 (3) & 1,500 (1) & 0.88 & 0.68 & 0.77 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mission simulator}
+A mission draws a $40 \times 40$ grid, places people by the prior (uniform or concentrated on one region; one, three or six people), assigns each cell its bin, and samples scores from the real pools: a positive-pool score of the bin for a cell with a person, an empty-pool score (false alarms included) for an empty cell. A second look at a cell with a person draws the verifier score from the pairs whose scout score is nearest to the one recorded, so the simulated verifier is as correlated with the scout as the real one; at an empty cell it draws from the verifier's empty pool. Flight time is route length over speed plus dwell per look. Two scenarios are run: \emph{sea} (MOBDrone, scout only at 30 to 60\,m, medium and bright light) and \emph{land} (WiSARD, visual scout with two thermal verifiers, medium and bright light), each verifier with a budget equal to the scout pass.
+
+\subsection{Policies compared}
+\SB{} is compared with: B0 \emph{visited means cleared} (a cell is clear when the scout detected nothing above a fixed confidence); B1 \emph{assumed POD} (Bayesian search with a constant POD of 0.8, and with an altitude table); B2 \emph{low lawnmower} (verifier altitude everywhere); B3 \emph{fixed threshold} (high survey plus low verification at fixed thresholds~\cite{loewenich2026}); B4 \emph{Platt-calibrated POD} without a guarantee~\cite{dumencic2025,mob2026}; B5 \emph{single-UAV CRC} (one aircraft, certified, no second looks~\cite{riskpath2026}); B6 \emph{greedy revisit} by lowest scout score; B7 \emph{exact allocation} (team orienteering solved by constraint programming on $10 \times 10$ instances, the reference for the auction); B8 \emph{LLM-only planner} (the local model clears cells directly). Two more variants of \SB{} are run: \emph{scout-only CRC} (no second looks) and the \emph{independence model} of Section~\ref{sec:paired}. The front end and B8 use Qwen2.5-7B-Instruct, an open model run locally, as an experimental component.
+
+\subsection{Metrics and preregistration}
+Per mission and per bin: the miss rate $L$ against $\alpha$, the cleared-area fraction $A = |C|/N$, mission duration, looks spent on empty cells, messages, and the area kept after one verifier is lost mid-route. Validity is the mean miss rate over test missions with a 95\% bootstrap interval. The claims, their margins, seeds, scenarios, policies and development levels were committed to the repository before any test mission was generated, and every result is reported as found.
+
+\section{Results}
+\label{sec:results}
+All numbers are means over 5,000 test missions per scenario, drawn from flights that neither the detectors nor the calibration ever saw; intervals are 95\% bootstrap intervals.
+
+\subsection{The certificate holds}
+\label{sec:validity}
+Fig.~\ref{fig:validity} and Table~\ref{tab:main} give the headline level $\alpha = 0.05$. On land, the scout-only certificate clears 84.7 in 100 of the cells with 2.4 in 100 of the present people missed, and \SB{} with two thermal verifiers clears 92.9 with 2.1 missed; both are within the target in every calibrated bin (medium light 1.7, bright 3.1). On sea, the scout-only certificate clears 87.7 with 4.7 missed, within the target. Fig.~\ref{fig:sweep} shows the same at every level: the miss rate stays under the target line at $\alpha = 0.02$, 0.05 and 0.10, and the cleared area grows with the level the operator accepts (land: 74.4, 84.7 and 91.3 in 100 for the scout alone; 77.5, 92.9 and 92.9 with second looks). The high-probability variant (LTT) costs 0.2 points of area on land (Table~\ref{tab:shift}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_validity.png}
+\caption{Validity at $\alpha = 0.05$ on 5,000 test missions per scenario: the missed share of present people in cleared cells, with 95\% intervals. Green bars hold the target, orange bars break it; certified policies in full colour.}
+\label{fig:validity}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\columnwidth]{fig5_alpha_sweep.png}
+\caption{(a) The missed share stays under the target line at every level $\alpha$; (b) the cleared area grows with the level the operator accepts. Land: scout alone and with second looks; sea: scout alone.}
+\label{fig:sweep}
+\end{figure}
+
+\begin{table}[t]
+\caption{Test missions at $\alpha = 0.05$ (5,000 per scenario): missed share of present people in cleared cells, cleared cells, people found by a verifier, mission duration (scout pass plus the longest verifier route), all in 100 or minutes. Certified policies in the upper block; B1 with the altitude table gives the same numbers as B1 with POD 0.8.}
+\label{tab:main}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Missed [95\% int.] & Cleared & Found & Min. \\
+\midrule
+\multicolumn{5}{l}{\textit{Land (WiSARD): visual scout, two thermal verifiers}} \\
+\SB{} & 2.1 [1.8, 2.4] & 92.9 & 95.2 & 157 \\
+\SB{}, one verifier lost & 2.2 [1.9, 2.5] & 92.7 & 95.0 & 158 \\
+Independence model & 2.1 [1.8, 2.4] & 92.9 & 95.2 & 157 \\
+Scout-only certificate & 2.4 [2.1, 2.6] & 84.7 & -- & 80 \\
+B5 single-UAV certified & 2.6 [2.3, 3.0] & 91.2 & 92.6 & 160 \\
+\midrule
+Second pass by score, B6 greedy revisit & 2.1 [1.8, 2.4] & 90.4 & 93.5 & 160 \\
+B3 fixed threshold & 2.0 [1.7, 2.3] & 89.7 & 94.4 & 160 \\
+B0 visited means cleared & 2.0 [1.7, 2.3] & 87.8 & -- & 80 \\
+B4 Platt-calibrated POD & 1.8 [1.6, 2.1] & 86.1 & -- & 80 \\
+B1 assumed POD 0.8 & 1.3 [1.1, 1.5] & 56.3 & -- & 80 \\
+B2 low lawnmower & 53.0 [52.1, 53.9] & 89.0 & 47.0 & 213 \\
+\midrule
+\multicolumn{5}{l}{\textit{Sea (MOBDrone): visual scout}} \\
+Scout-only certificate & 4.7 [4.3, 5.2] & 87.7 & -- & 108 \\
+B0 visited means cleared & 9.2 [8.7, 9.8] & 96.5 & -- & 108 \\
+B4 Platt-calibrated POD & 9.4 [8.8, 10.0] & 96.6 & -- & 108 \\
+B1 assumed POD 0.8 & 3.9 [3.5, 4.3] & 58.3 & -- & 108 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Second looks and the auction}
+\label{sec:secondlooks}
+With two verifiers bidding for second looks under a budget equal to the scout pass, the certified area on land rises from 84.7 to 92.9 in 100 of the cells at the same target, every cell that is not a reported detection is cleared (0.3 in 100 stay open), and the verifiers find 95 in 100 of the people present (Table~\ref{tab:main}). The looks go where they pay: 195 looks per mission, 192 of them on cells that turn out to be empty and are then cleared. Mission duration, the scout pass plus the longest verifier route, is 157 minutes against 80 for the scout alone (Table~\ref{tab:main}).
+
+The auction reaches the exact allocator's value on all 196 small instances (mean ratio 1.00, minimum 1.00) with 13.5 messages per instance against 30.5 for a broadcast scheme, and on full missions with 556 messages against 20,353 (2.7 in 100). When one verifier is lost halfway through its route, the certificate still holds (2.2 in 100 missed) and the cleared area falls by 0.2 points: the lost verifier's cells return to the open set and the other verifier picks up those it can reach. Fig.~\ref{fig:maps} shows one test mission.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig6_example_maps.png}
+\caption{One land test mission with six people (stars) at $\alpha = 0.05$: (a) \SB{}, with cells cleared by the scout, cells cleared after a second look and reported detections; (b) the scout-only certificate on the same mission.}
+\label{fig:maps}
+\end{figure}
+
+\subsection{Head-to-head with the baselines}
+\label{sec:baselines}
+Table~\ref{tab:main} compares the policies on the same test missions. On sea, ``visited means cleared'' (B0) and the Platt-calibrated estimate (B4) clear 96 in 100 of the cells and miss 9.2 and 9.4 in 100 of the people, 15 in 100 in the medium-light band; the assumed-POD search (B1) stays within the target but clears only 58 in 100, because a constant POD cannot tell a bright band from a medium one. On land the test flights are kind to the scout and B0 happens to land at 2.0 in 100, but nothing in it changes when the flights change, as the sea scenario shows. The single-UAV certified planner (B5) clears 91.2 in 100 with 2.6 missed in 160 minutes, flying the second looks itself; \SB{} clears 1.7 points more, misses fewer people and finds more of them in the same mission time, because its two verifiers fly in parallel. The two-tier search with fixed thresholds (B3) clears 89.7 and the greedy revisit (B6) 90.4, both without a certificate; the low lawnmower (B2), which flies the thermal camera over every cell and never looks from above, misses 53 in 100.
+
+\subsection{Shift and drift}
+\label{sec:shift}
+Table~\ref{tab:shift} gives the results under T2. When the test missions visit the light bands in swapped proportions (bin-mix shift), the per-bin certificate holds on both scenarios (3.0 and 2.8 in 100 missed at $\alpha = 0.05$); a single global level misses 7.4 in 100 on the unshifted sea missions already and 4.6 under the shift, and reweighting it to the test bin mix overshoots (7.5). When the scores inside a bin are replaced by those of another bin (within-bin drift), the plain certificate misses 5.8 in 100 on sea; the drift check refuses the bin on every drifted mission and the miss rate falls to 0.0. Flights differ at the frame level, which shows in the sea medium-light band (7.8 in 100 missed in expectation, against 0.2 in the bright band) and in the drift check, which at this level also refuses the unshifted missions (85 in 100 on sea, all on land); the high-probability variant refuses that band.
+
+\begin{table}[t]
+\caption{Shift, drift and ablations at $\alpha = 0.05$: missed share / cleared cells (in 100) on the test missions.}
+\label{tab:shift}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+ & Sea & Land \\
+\midrule
+\multicolumn{3}{l}{\textit{Bin-mix shift (light bands in swapped proportions)}} \\
+Per-bin certificate & 3.0 / 91.7 & 2.8 / 92.5 \\
+One global level & 4.6 / 96.8 & 2.8 / 92.5 \\
+Global level reweighted to the test mix & 7.5 / 98.3 & 2.8 / 92.5 \\
+\multicolumn{3}{l}{\textit{Within-bin drift (scores of another bin injected)}} \\
+Plain certificate & 5.8 / 96.2 & 2.4 / 91.9 \\
+With the drift check (bin refused) & 0.0 / 0.5 & 0.0 / 0.1 \\
+\multicolumn{3}{l}{\textit{Ablations on the unshifted test missions}} \\
+Per-bin levels (the method) & 4.7 / 87.7 & 2.1 / 92.9 \\
+One global level & 7.4 / 95.5 & 2.1 / 92.9 \\
+High-probability levels (LTT) & 0.05 / 39.7 & 2.1 / 92.7 \\
+Half-size cells & -- & 2.2 / 92.7 \\
+Double-size cells & -- & 2.0 / 93.0 \\
+Wrong prior & -- & 2.1 / 92.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablations}
+\label{sec:ablations}
+On land, ordering cells by the evidence ratio ranks empty cells ahead of cells with a person better than the miss curve of the score or a logistic fit (area under the curve 0.86 against 0.65 and 0.76); on sea the three orderings are alike (0.84, 0.86 and 0.86). For the scout-only certificate on land the miss-curve ordering clears more area at the same target (91.9 against 84.7 in 100); the evidence ratio is kept because the paired update in~\eqref{eq:paired} multiplies ratios, which a score ordering cannot do. Halving or doubling the cell size leaves the certificate within the target (2.2 and 2.0 in 100 missed, 92.7 and 93.0 cleared). A wrong prior, concentrated on the wrong half of the grid, changes only the order of the looks: 2.1 in 100 missed and 92.9 cleared (T4). The paired and the independence second-look models reach the same levels and the same cleared area on this data: the certificate does not lean on the second-look model being right, and the paired model's value is the per-cell evidence it gives the operator, where a silent thermal look after a strong scout detection is 23 times stronger evidence of absence (0.0025) than the same look on its own (0.057).
+
+\subsection{Language front end}
+\label{sec:frontend}
+The front end was calibrated on 120 operator instructions and tested on 300, of which 166 were ambiguous (a vague target or a vague region). It asked a question on every ambiguous instruction and on 40 of the 134 clear ones, and committed on the other 94; on all 94 the parsed target and region were right, so the certificate computed from the parse was identical to the one computed from the operator's true intent, and no wrong certificate was issued. The prediction sets held the true option in 87 (target) and 91 (region) in 100 of the instructions at a nominal 90. The LLM-only planner (B8), where the same model clears cells directly from the scout scores on 100 small missions, misses 6.0 in 100 [3.0, 9.2] of the people at a stated target of 5 and clears 55 in 100 of the cells: a language model is a good interface and a poor certificate.
+
+
+\section{Discussion}
+\SB{} changes what a searched cell means: cleared when the evidence that nobody is there is strong enough, at a level set on the drone's own flights for the target the operator chose. Three results carry the method: the certificate holds at every level on both scenarios while today's practices miss almost twice the target on sea; two verifier agents, buying second looks in an auction under their budgets, raise the certified area by eight points on land and find 95 in 100 of the people; and the per-bin construction keeps the certificate valid when the mix of conditions changes.
+
+One lesson matters for practice: an uncertified rule can look fine on one set of flights and break on the next, as it does on sea, and the certificate is what tells the two apart.
+
+
+\section{Limitations}
+The evaluation is semi-synthetic: missions resample real detector scores from real flights by bin, the pattern of the closest published work, so the certificate is a statement about the score distributions of those flights, not yet about a live mission. The paired pool exists only for the land scenario, where WiSARD gives synchronised visual and thermal frames, and it matches people between the two frames by their order in the image. The development split is in-sample for the detectors, so the evidence and gain tables may be optimistic about them; the calibration missions, drawn from flights the detectors never saw, set the levels against that optimism. The guarantee is in expectation; the LTT variant gives the high-probability form at a cost in area. The drift check is a frame-level test and refuses almost every mission on these flights; a mission-level test with a set false-refusal rate is the replacement.
+
+\section{Conclusion}
+\SB{} lets a team of UAVs clear a search area with a certified bound on the missed-person rate: scout scores become per-bin evidence of absence, verifier agents buy second looks in a budget-limited auction, and conformal risk control sets the clearance level so that the promise survives the agents' own choices, the loss of an agent and a change in the mix of conditions. On public wilderness and maritime flight data the certificate holds at every target, the second looks add certified area, and the allocation matches an exact solver with a fraction of the messages. A live-flight trial is the next step.
+
+
+\section*{Acknowledgment}
+This work received no external funding, and the author declares no conflicts of interest. The code, notebooks, preregistration and design log are at \url{https://github.com/anasbiswas1/sweepbound-research}; WiSARD and MOBDrone are public datasets. The author used an AI assistant tool for drafting, grammar checking, proofreading and checking numbers against the repository, all under the author's direction. Every experiment was run by the author, who takes full responsibility for the content.
+
+\begin{thebibliography}{00}
+\bibitem{martinez2021} I. Martinez-Alpiste, G. Golcarenarenji, Q. Wang, and J. M. Alcaraz-Calero, ``Search and rescue operation using UAVs: A case study,'' \emph{Expert Systems with Applications}, vol. 178, p. 114937, 2021.
+\bibitem{golcarenarenji2021} G. Golcarenarenji, I. Martinez-Alpiste, Q. Wang, and J. M. Alcaraz-Calero, ``Efficient real-time human detection using unmanned aerial vehicles optical imagery,'' \emph{International Journal of Remote Sensing}, vol. 42, no. 7, pp. 2440--2462, 2021.
+\bibitem{golcarenarenji2022} G. Golcarenarenji, I. Martinez-Alpiste, Q. Wang, and J. M. Alcaraz-Calero, ``Illumination-aware image fusion for around-the-clock human detection in adverse environments from unmanned aerial vehicle,'' \emph{Expert Systems with Applications}, vol. 204, p. 117413, 2022.
+\bibitem{martinez2020} I. Martinez-Alpiste, G. Golcarenarenji, Q. Wang, and J. M. Alcaraz-Calero, ``Real-time low-pixel infrared human detection from unmanned aerial vehicles,'' in \emph{Proc. DIVANet}, 2020, pp. 9--15.
+\bibitem{woodford2025} M. Woodford and G. Golcarenarenji, ``Robust maritime search and rescue with UAVs on the edge,'' in \emph{Proc. 9th Int. Symp. on Innovative Approaches in Smart Technologies}, 2025.
+\bibitem{golcarenarenji2025} G. Golcarenarenji and A. Mohasseb, ``An explainable CNN-based approach for maritime search and rescue on edge,'' in \emph{Proc. Int. Conf. Automatics, Robotics and Artificial Intelligence (ICARAI)}, 2025.
+\bibitem{dumencic2025} S. Dumen\v{c}i\'c, L. Lan\v{c}a, K. Jakac, and S. Ivi\'c, ``Experimental validation of UAV search and detection system in real wilderness environment,'' \emph{Drones}, vol. 9, no. 7, p. 473, 2025.
+\bibitem{sensorpixels2026} J. B\"uttner and B. R. Pinzer, ``Sensor pixels, not input pixels: Planning flight altitudes for thermal person detection from UAVs in search and rescue,'' arXiv:2612.32479, 2026.
+\bibitem{stone2004} L. D. Stone, \emph{Theory of Optimal Search}, 2nd ed. Operations Research Society of America, 1989.
+\bibitem{waharte2010} S. Waharte and N. Trigoni, ``Supporting search and rescue operations with UAVs,'' in \emph{Proc. Int. Conf. on Emerging Security Technologies}, 2010, pp. 142--147.
+\bibitem{ha2018} I.-K. Ha and Y.-Z. Cho, ``A probabilistic target search algorithm based on hierarchical collaboration for improving rapidity of drones,'' \emph{Sensors}, vol. 18, no. 8, p. 2535, 2018.
+\bibitem{loewenich2026} F. Loewenich, F. Maire, J. Sandino, and F. Gonzalez, ``Fly high or fly low? Selecting time-efficient UAV search strategies for high-recall aerial detection,'' \emph{Remote Sensing}, vol. 18, no. 18, p. 3129, 2026.
+\bibitem{gonzalez2025} V. Gonzalez and P. Jaillet, ``Multi-drone rescue search in a large network,'' \emph{European Journal of Operational Research}, vol. 324, no. 3, pp. 787--798, 2025.
+\bibitem{dantas2026} A. Dantas, W. M. Martins, A. A. Chaves, and E. H. Shiguemori, ``A systematic review of planning and routing strategies for UAV-based search and rescue operations: Methods, evidence, and research gaps,'' Preprints.org 202611.1491, 2026.
+\bibitem{mob2026} D. Angelis and E. Boukas, ``Autonomous aerial man-overboard search operations,'' arXiv:2612.28444, 2026.
+\bibitem{spartan2026} L. Yuan, J. McFadden, S. Ponomarev, and C. G. Brinton, ``Collaborative autonomy under limited communication: Planning, reasoning, and multi-agent coordination,'' arXiv:2612.23458, 2026.
+\bibitem{zhang2026} Y. Zhang et al., ``A joint LLM and optimization agent solution for drone scheduling in victim search missions,'' arXiv:2611.16524, 2026.
+\bibitem{giacomossi2026} L. Giacomossi et al., ``Market-based replanning for safety-critical UAV swarms in search and rescue missions,'' in \emph{Proc. MIPRO}, 2026.
+\bibitem{koenig2006} S. Koenig et al., ``The power of sequential single-item auctions for agent coordination,'' in \emph{Proc. AAAI}, 2006, pp. 1625--1629.
+\bibitem{angelopoulos2024} A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei, and T. Schuster, ``Conformal risk control,'' in \emph{Proc. ICLR}, 2024.
+\bibitem{angelopoulos2021} A. N. Angelopoulos, S. Bates, E. J. Cand\`es, M. I. Jordan, and L. Lei, ``Learn then test: Calibrating predictive algorithms to achieve risk control,'' \emph{Annals of Applied Statistics}, vol. 19, pp. 1641--1662, 2025.
+\bibitem{copley2024} V. Copley, G. Finlay, and B. Hiett, ``The uncertain object: Application of conformal prediction to aerial and satellite images,'' in \emph{Proc. COPA}, PMLR 230, pp. 73--89, 2024.
+\bibitem{ren2023} A. Z. Ren et al., ``Robots that ask for help: Uncertainty alignment for large language model planners,'' in \emph{Proc. CoRL}, PMLR 229, 2023.
+\bibitem{riskpath2026} W. Wu, X. Jin, R. Feng, and D. Gao, ``RiskPath-PV: Risk-aware adaptive UAV path planning for automated inspection of photovoltaic arrays,'' \emph{Frontiers in Mechanical Engineering}, vol. 12, p. 2000551, 2026.
+\bibitem{ultralytics2024} G. Jocher and J. Qiu, ``Ultralytics YOLO11,'' 2024. [Online]. Available: https://github.com/ultralytics/ultralytics
+\bibitem{broyles2022} D. Broyles, C. R. Hayner, and K. Leung, ``WiSARD: A labeled visual and thermal image dataset for wilderness search and rescue,'' in \emph{Proc. IROS}, 2022, pp. 9467--9474.
+\bibitem{cafarelli2022} D. Cafarelli et al., ``MOBDrone: A drone video dataset for man overboard rescue,'' in \emph{Proc. ICIAP}, LNCS 13232, 2022, pp. 633--644.
+\end{thebibliography}
+
+\end{document}
