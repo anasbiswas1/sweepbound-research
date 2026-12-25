@@ -1,0 +1,448 @@
+{
+  "amendment": 14,
+  "cells": "unflagged (scout did not report), labels not consulted",
+  "thresholds": {
+    "rgb|1|1": {
+      "sizes": [
+        100,
+        200,
+        400,
+        800,
+        1600
+      ],
+      "threshold": [
+        0.34145358426261174,
+        0.3534141315235857,
+        0.34668874479980294,
+        0.3513583710725583,
+        0.34381552261226656
+      ],
+      "n_flights": 12,
+      "n_splits": 50,
+      "quantile": 0.95,
+      "median_distance": [
+        0.16699457267912998,
+        0.14948375078151915,
+        0.1609563344003731,
+        0.15278225843692855,
+        0.1515693466490869
+      ]
+    },
+    "rgb|1|2": {
+      "sizes": [
+        100,
+        200,
+        400,
+        800,
+        1600
+      ],
+      "threshold": [
+        0.15541465756011583,
+        0.15275305300264383,
+        0.14215563261268774,
+        0.1446866108523228,
+        0.1427041223404255
+      ],
+      "n_flights": 9,
+      "n_splits": 50,
+      "quantile": 0.95,
+      "median_distance": [
+        0.06818562363355196,
+        0.08182294319918493,
+        0.06232282960941497,
+        0.06322728297372326,
+        0.06882773022767275
+      ]
+    },
+    "rgb|None|1": {
+      "sizes": [
+        100,
+        200,
+        400,
+        800,
+        1600
+      ],
+      "threshold": [
+        0.29934282772820864,
+        0.2653240282073036,
+        0.2610703401039405,
+        0.23862208304735757,
+        0.23870966476141184
+      ],
+      "n_flights": 5,
+      "n_splits": 50,
+      "quantile": 0.95,
+      "median_distance": [
+        0.16622014744442234,
+        0.1396362327341658,
+        0.12986804360298337,
+        0.11983448479582623,
+        0.10626075731497417
+      ]
+    },
+    "rgb|None|2": {
+      "sizes": [
+        100,
+        200,
+        400,
+        800,
+        1600
+      ],
+      "threshold": [
+        0.16755879720780384,
+        0.17204729729729726,
+        0.15208783783783783,
+        0.14391891891891892,
+        0.1358251689189189
+      ],
+      "n_flights": 3,
+      "n_splits": 50,
+      "quantile": 0.95,
+      "median_distance": [
+        0.11269671793918964,
+        0.10081706459276168,
+        0.07518211920529802,
+        0.07506044650006415,
+        0.07087541390728477
+      ]
+    }
+  },
+  "drift_level_fixed": 0.01,
+  "quantile": 0.95,
+  "by_scenario": {
+    "scout_alt_1": {
+      "policy": "scout_only",
+      "unshifted_test": {
+        "fixed_level": {
+          "missions_with_a_refused_bin": 0.846,
+          "per_bin": {
+            "rgb|1|1": 0.846,
+            "rgb|1|2": 0.0
+          },
+          "median_stat": {
+            "rgb|1|1": 0.1532037549061697,
+            "rgb|1|2": 0.03199761304269501
+          },
+          "tested_cells_mean": {
+            "rgb|1|1": 937.4474,
+            "rgb|1|2": 634.8374
+          }
+        },
+        "flight_level": {
+          "missions_with_a_refused_bin": 0.0,
+          "per_bin": {
+            "rgb|1|1": 0.0,
+            "rgb|1|2": 0.0
+          },
+          "median_stat": {
+            "rgb|1|1": 0.1532037549061697,
+            "rgb|1|2": 0.03199761304269501
+          },
+          "tested_cells_mean": {
+            "rgb|1|1": 937.4474,
+            "rgb|1|2": 634.8374
+          }
+        }
+      },
+      "people_among_tested_cells": {
+        "unshifted_test": {
+          "rgb|1|1": 0.4544,
+          "rgb|1|2": 0.0018
+        },
+        "drifted": {
+          "rgb|1|1": 0.0214,
+          "rgb|1|2": 0.1958
+        }
+      },
+      "drifted": {
+        "fixed_level": {
+          "missions_with_a_refused_bin": 1.0,
+          "per_bin": {
+            "rgb|1|1": 0.9248,
+            "rgb|1|2": 0.9988
+          },
+          "median_stat": {
+            "rgb|1|1": 0.16516148921893986,
+            "rgb|1|2": 0.3071612552578356
+          },
+          "tested_cells_mean": {
+            "rgb|1|1": 957.6512,
+            "rgb|1|2": 604.6188
+          }
+        },
+        "flight_level": {
+          "missions_with_a_refused_bin": 1.0,
+          "per_bin": {
+            "rgb|1|1": 0.0,
+            "rgb|1|2": 1.0
+          },
+          "median_stat": {
+            "rgb|1|1": 0.16516148921893986,
+            "rgb|1|2": 0.3071612552578356
+          },
+          "tested_cells_mean": {
+            "rgb|1|1": 957.6512,
+            "rgb|1|2": 604.6188
+          }
+        }
+      },
+      "drifted_evaluation": {
+        "plain": {
+          "missed": 0.058166666666666665,
+          "missed_lo": 0.0536475,
+          "missed_hi": 0.06275083333333334,
+          "cleared": 0.9619963749999999
+        },
+        "fixed_level": {
+          "missed": 3.333333333333333e-05,
+          "missed_lo": 0.0,
+          "missed_hi": 0.0001333333333333333,
+          "cleared": 0.0046153750000000006
+        },
+        "flight_level": {
+          "missed": 0.0,
+          "missed_lo": 0.0,
+          "missed_hi": 0.0,
+          "cleared": 0.5841096250000001
+        }
+      },
+      "notebook_09_reference": {
+        "unshifted_test": {
+          "fixed_level": {
+            "missions_with_a_refused_bin": 0.8456,
+            "per_bin": {
+              "rgb|1|1": 0.8456,
+              "rgb|1|2": 0.0
+            },
+            "median_stat": {
+              "rgb|1|1": 0.15294133955156264,
+              "rgb|1|2": 0.03199761304269501
+            }
+          },
+          "flight_level": {
+            "missions_with_a_refused_bin": 0.0,
+            "per_bin": {
+              "rgb|1|1": 0.0,
+              "rgb|1|2": 0.0
+            },
+            "median_stat": {
+              "rgb|1|1": 0.15294133955156264,
+              "rgb|1|2": 0.03199761304269501
+            }
+          }
+        },
+        "drifted": {
+          "fixed_level": {
+            "missions_with_a_refused_bin": 1.0,
+            "per_bin": {
+              "rgb|1|1": 0.9248,
+              "rgb|1|2": 0.9988
+            },
+            "median_stat": {
+              "rgb|1|1": 0.16516675526712654,
+              "rgb|1|2": 0.30713492797282493
+            }
+          },
+          "flight_level": {
+            "missions_with_a_refused_bin": 1.0,
+            "per_bin": {
+              "rgb|1|1": 0.0,
+              "rgb|1|2": 1.0
+            },
+            "median_stat": {
+              "rgb|1|1": 0.16516675526712654,
+              "rgb|1|2": 0.30713492797282493
+            }
+          }
+        },
+        "drifted_evaluation": {
+          "plain": {
+            "missed": 0.058166666666666665,
+            "missed_lo": 0.0536475,
+            "missed_hi": 0.06275083333333334,
+            "cleared": 0.9619963749999999
+          },
+          "fixed_level": {
+            "missed": 3.333333333333333e-05,
+            "missed_lo": 0.0,
+            "missed_hi": 0.0001333333333333333,
+            "cleared": 0.0046153750000000006
+          },
+          "flight_level": {
+            "missed": 0.0,
+            "missed_lo": 0.0,
+            "missed_hi": 0.0,
+            "cleared": 0.5841096250000001
+          }
+        }
+      }
+    },
+    "scout_alt_None": {
+      "policy": "sweepbound",
+      "unshifted_test": {
+        "fixed_level": {
+          "missions_with_a_refused_bin": 1.0,
+          "per_bin": {
+            "rgb|None|1": 0.9996,
+            "rgb|None|2": 1.0
+          },
+          "median_stat": {
+            "rgb|None|1": 0.29587708320582223,
+            "rgb|None|2": 0.5091285082050945
+          },
+          "tested_cells_mean": {
+            "rgb|None|1": 1125.1976,
+            "rgb|None|2": 376.7808
+          }
+        },
+        "flight_level": {
+          "missions_with_a_refused_bin": 1.0,
+          "per_bin": {
+            "rgb|None|1": 0.9426,
+            "rgb|None|2": 1.0
+          },
+          "median_stat": {
+            "rgb|None|1": 0.29587708320582223,
+            "rgb|None|2": 0.5091285082050945
+          },
+          "tested_cells_mean": {
+            "rgb|None|1": 1125.1976,
+            "rgb|None|2": 376.7808
+          }
+        }
+      },
+      "people_among_tested_cells": {
+        "unshifted_test": {
+          "rgb|None|1": 0.1122,
+          "rgb|None|2": 0.0388
+        },
+        "drifted": {
+          "rgb|None|1": 0.1064,
+          "rgb|None|2": 0.0276
+        }
+      },
+      "drifted": {
+        "fixed_level": {
+          "missions_with_a_refused_bin": 1.0,
+          "per_bin": {
+            "rgb|None|1": 0.989,
+            "rgb|None|2": 1.0
+          },
+          "median_stat": {
+            "rgb|None|1": 0.21254982467018235,
+            "rgb|None|2": 0.46798089466568626
+          },
+          "tested_cells_mean": {
+            "rgb|None|1": 1130.541,
+            "rgb|None|2": 364.9256
+          }
+        },
+        "flight_level": {
+          "missions_with_a_refused_bin": 1.0,
+          "per_bin": {
+            "rgb|None|1": 0.0366,
+            "rgb|None|2": 1.0
+          },
+          "median_stat": {
+            "rgb|None|1": 0.21254982467018235,
+            "rgb|None|2": 0.46798089466568626
+          },
+          "tested_cells_mean": {
+            "rgb|None|1": 1130.541,
+            "rgb|None|2": 364.9256
+          }
+        }
+      },
+      "drifted_evaluation": {
+        "plain": {
+          "missed": 0.023733333333333332,
+          "missed_lo": 0.0210825,
+          "missed_hi": 0.02683333333333333,
+          "cleared": 0.9191713750000001
+        },
+        "fixed_level": {
+          "missed": 0.0,
+          "missed_lo": 0.0,
+          "missed_hi": 0.0,
+          "cleared": 0.0006505
+        },
+        "flight_level": {
+          "missed": 0.018066666666666665,
+          "missed_lo": 0.015766666666666665,
+          "missed_hi": 0.021,
+          "cleared": 0.676905125
+        }
+      },
+      "notebook_09_reference": {
+        "unshifted_test": {
+          "fixed_level": {
+            "missions_with_a_refused_bin": 1.0,
+            "per_bin": {
+              "rgb|None|1": 0.9996,
+              "rgb|None|2": 1.0
+            },
+            "median_stat": {
+              "rgb|None|1": 0.2958942173586525,
+              "rgb|None|2": 0.5091285082050945
+            }
+          },
+          "flight_level": {
+            "missions_with_a_refused_bin": 1.0,
+            "per_bin": {
+              "rgb|None|1": 0.9426,
+              "rgb|None|2": 1.0
+            },
+            "median_stat": {
+              "rgb|None|1": 0.2958942173586525,
+              "rgb|None|2": 0.5091285082050945
+            }
+          }
+        },
+        "drifted": {
+          "fixed_level": {
+            "missions_with_a_refused_bin": 1.0,
+            "per_bin": {
+              "rgb|None|1": 0.989,
+              "rgb|None|2": 1.0
+            },
+            "median_stat": {
+              "rgb|None|1": 0.21258823065787102,
+              "rgb|None|2": 0.46798780141960994
+            }
+          },
+          "flight_level": {
+            "missions_with_a_refused_bin": 1.0,
+            "per_bin": {
+              "rgb|None|1": 0.0366,
+              "rgb|None|2": 1.0
+            },
+            "median_stat": {
+              "rgb|None|1": 0.21258823065787102,
+              "rgb|None|2": 0.46798780141960994
+            }
+          }
+        },
+        "drifted_evaluation": {
+          "plain": {
+            "missed": 0.023733333333333332,
+            "missed_lo": 0.0210825,
+            "missed_hi": 0.02683333333333333,
+            "cleared": 0.9191713750000001
+          },
+          "fixed_level": {
+            "missed": 0.0,
+            "missed_lo": 0.0,
+            "missed_hi": 0.0,
+            "cleared": 0.0006505
+          },
+          "flight_level": {
+            "missed": 0.018066666666666665,
+            "missed_lo": 0.015766666666666665,
+            "missed_hi": 0.021,
+            "cleared": 0.676905125
+          }
+        }
+      }
+    }
+  }
+}

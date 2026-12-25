@@ -133,3 +133,10 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   a gap of 5. Writes `reports/10_same_camera_gaps.json` and `figures/10_same_camera_gaps.png`; result files under
   `data/results/10_*`. Its cells were executed from the live runtime of notebook 09 (the Drive mount kept); every
   code cell was executed offline in fixture mode before upload. Results are reported as found.
+
+- Notebook 11 (amendment 14; 25 December 2026): CPU, no model calls, no new missions. The drift check re-evaluated
+  with the cells a live mission can see (the scout's unflagged cells, labels not consulted) in place of the true
+  empty cells, with the fixed-level test and the flight-level threshold of notebook 09, on the frozen unshifted test
+  missions and the drifted missions of notebook 06 for both scenarios. Writes `reports/11_drift_check.json` and
+  `figures/11_drift_check.png`. Its cells were executed from the live runtime of notebook 09 (the Drive mount kept);
+  every code cell was executed offline in fixture mode before upload. Results are reported as found.

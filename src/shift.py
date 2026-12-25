@@ -4,8 +4,9 @@ Bin-mix shift: the test missions' light bands occur in different proportions fro
 per-bin certificate (one lambda per bin) is unaffected by construction; the single global lambda of plan v1 Eq. (6)
 is the ablation that breaks, and weighted CRC with weights equal to the ratio of test to calibration bin frequencies
 (both observable in flight) repairs it. Within-bin drift: the pictures no longer look like the bin's calibration
-pool although telemetry still says the same bin; the in-flight drift check compares the mission's empty-cell scout
-scores with the calibration negative pool of the bin and refuses the bin when they differ."""
+pool although telemetry still says the same bin; the in-flight drift check compares the scout scores of the
+mission's unflagged cells (every cell the scout did not report, which is what a live mission can see; amendment 14)
+with the calibration negative pool of the bin and refuses the bin when they differ."""
 from __future__ import annotations
 
 from collections import Counter
@@ -56,11 +57,18 @@ def cleared_with_global(mission: dict, scenario: dict, result: dict, lam: float 
     return ~blocked & (rv <= lam)
 
 
+def drift_cells(mission: dict, bi: int) -> np.ndarray:
+    """The cells a drift check may use in flight (amendment 14): the bin's cells the scout did not report. Whether a
+    cell holds a person is not consulted; the few unflagged cells with a person move the distance by at most their
+    share of the tested cells."""
+    return (mission["bins"] == bi) & ~mission["candidate"]
+
+
 def drift_refusals(mission: dict, scenario: dict, cal_pools: dict) -> dict:
     """The in-flight drift check per bin of one mission: {bin: drift_check result}."""
     out = {}
     for bi, b in enumerate(scenario["scout_bins"]):
-        mask = (mission["bins"] == bi) & ~mission["present"] & ~mission["candidate"]
+        mask = drift_cells(mission, bi)
         neg = cal_pools.get(scenario["scout_model"], {}).get(b, {}).get("negatives", [])
         out[b] = certify.drift_check(mission["s"][mask], neg)
     return out
@@ -155,7 +163,7 @@ def drift_refusals_flight(mission: dict, scenario: dict, cal_pools: dict, thresh
     """The flight-level drift check per bin of one mission (the counterpart of drift_refusals)."""
     out = {}
     for bi, b in enumerate(scenario["scout_bins"]):
-        mask = (mission["bins"] == bi) & ~mission["present"] & ~mission["candidate"]
+        mask = drift_cells(mission, bi)
         neg = cal_pools.get(scenario["scout_model"], {}).get(b, {}).get("negatives", [])
         out[b] = drift_check_flight(mission["s"][mask], neg, thresholds.get(b, {}))
     return out

@@ -374,3 +374,21 @@ the numbering of the working notes and of this log agree.
    one and four seconds) with the same pair construction, the same derived scenarios and the same policies and
    rules, on the same frozen missions, so the paper can report how the correlation and the results change with the
    separation. Nothing else changes.
+
+## Amendment 14 (25 December 2026): the drift check uses only what a live mission can see
+
+**Change.** The within-bin drift check of amendment 2.6 and the flight-level threshold of amendment 13 compared the
+calibration negative pool with the scout scores of the mission's *empty* cells, selected with the simulator's
+knowledge of where the people are. A live mission does not have that knowledge. From notebook 11 on, both checks
+use the scout scores of the bin's *unflagged* cells: every cell the scout did not report as a detection, with no
+look at whether a person is there. The few unflagged cells that hold a person (at most the people in the mission,
+among roughly fifteen hundred unflagged cells) move the Kolmogorov-Smirnov distance by at most their share of the
+tested cells. The thresholds of amendment 13 are unchanged: they are set on development flights, where the labels
+are known, as the model and the evidence tables are.
+
+**Why.** The check is meant to run in flight; a test that needs ground truth is a diagnostic, not a safeguard.
+
+**Scope.** `src/shift.py` only (`drift_cells`, used by `drift_refusals` and `drift_refusals_flight`). No model, no
+mission, no level and no result of notebooks 01 to 10 changes. Notebook 11 re-evaluates the drift check on the
+frozen test and drifted missions and writes `reports/11_drift_check.json`; the numbers are reported as found and
+replace those of `reports/09_drift_check.json` in the paper.
