@@ -168,6 +168,63 @@ def build_pairs(index: dict, scores: dict, splits: dict, seed: int | None = None
     return pairs
 
 
+def build_same_camera_pairs(index: dict, scores: dict, splits: dict, gaps=None, model: str = "scout_rgb") -> list:
+    """Amendment 13: two looks by the same camera at the same scene, from the labelled RGB frames of one sequence.
+    For each sequence (WiSARD: meta['sequence']; otherwise the clip) the labelled frames are sorted by frame index and
+    frame i is paired with the labelled frame `gap` positions later. A frame pair is used when both frames hold the
+    same number of people (matched left to right as in build_pairs) and fall in the same bin, so the second look's bin
+    is the scout's own. Each person gives one pair {kind 'rgb_rgb_g<gap>', s_scout, s_verifier}; each frame pair also
+    gives one empty pair (the two frames' false-alarm scores, flagged empty=True) so that the simulator can draw the
+    second look at an empty cell from the same frame pair rather than independently. 'frame_gap' records the frame
+    index difference, for reporting the separation in frames."""
+    gaps = config.SAME_CAMERA_GAPS if gaps is None else gaps
+    cache = {ds: c for (ds, m), c in scores.items() if m == model}
+    pairs = []
+    for ds, recs in index.items():
+        if ds not in cache:
+            continue
+        seqs = defaultdict(list)
+        for r in recs:
+            if r["modality"] != "rgb" or r.get("frame_index") is None:
+                continue
+            seqs[(r["meta"] or {}).get("sequence") or r["group"]].append(r)
+        for key, frames in seqs.items():
+            frames.sort(key=lambda r: (r["frame_index"], r["image_id"]))
+            for gap in gaps:
+                for i in range(len(frames) - gap):
+                    ra, rb = frames[i], frames[i + gap]
+                    da, db = cache[ds].get(ra["image_id"]), cache[ds].get(rb["image_id"])
+                    if da is None or db is None or bin_of(ra) != bin_of(rb):
+                        continue
+                    b = bin_key(bin_of(ra)); base = {"kind": f"rgb_rgb_g{gap}", "split": splits.get(video_group(ra)), "scout_bin": b,
+                                                     "verifier_bin": b, "group": video_group(ra), "frame_gap": int(rb["frame_index"] - ra["frame_index"])}
+                    pairs.append(dict(base, s_scout=float(detector.false_alarm_score(ra["boxes"], da)),
+                                      s_verifier=float(detector.false_alarm_score(rb["boxes"], db)), empty=True))
+                    if not ra["boxes"] or len(ra["boxes"]) != len(rb["boxes"]):
+                        continue
+                    sa, sb = detector.match_scores(ra["boxes"], da), detector.match_scores(rb["boxes"], db)
+                    oa = np.argsort([(x[0] + x[2]) / (2.0 * max(ra["width"], 1)) for x in ra["boxes"]], kind="stable")
+                    ob = np.argsort([(x[0] + x[2]) / (2.0 * max(rb["width"], 1)) for x in rb["boxes"]], kind="stable")
+                    for ia, ib in zip(oa, ob):
+                        pairs.append(dict(base, s_scout=float(sa[ia]), s_verifier=float(sb[ib]), people_in_frame=len(ra["boxes"])))
+    return pairs
+
+
+def same_camera_summary(pairs: list) -> dict:
+    """Counts and frame separations per kind and split, people and empty pairs apart."""
+    out = {}
+    for kind in sorted({p["kind"] for p in pairs}):
+        sel = [p for p in pairs if p["kind"] == kind]
+        d = {"people_pairs": sum(1 for p in sel if not p.get("empty")), "empty_pairs": sum(1 for p in sel if p.get("empty")),
+             "by_split": dict(Counter((p["split"], "empty" if p.get("empty") else "people") for p in sel).items()),
+             "by_bin": dict(Counter(p["scout_bin"] for p in sel if not p.get("empty"))),
+             "frame_gap_median": float(np.median([p["frame_gap"] for p in sel])) if sel else None,
+             "frame_gap_min": int(min(p["frame_gap"] for p in sel)) if sel else None, "frame_gap_max": int(max(p["frame_gap"] for p in sel)) if sel else None}
+        d["by_split"] = {f"{k[0]}|{k[1]}": v for k, v in d["by_split"].items()}
+        out[kind] = d
+    return out
+
+
 def score_band(s: float) -> int:
     for i, (lo, hi) in enumerate(config.SCOUT_SCORE_BANDS):
         if lo <= s < hi:

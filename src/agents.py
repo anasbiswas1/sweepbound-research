@@ -261,8 +261,12 @@ def execute_look(cell: int, mission: dict, scenario: dict, model: estimate.MissM
         else:
             v = draw
     else:
-        neg = pools_split.get(vmodel, {}).get(vb, {}).get("negatives") or [0.0]
-        v = float(rng.choice(np.asarray(neg, dtype=float), size=max(1, scenario.get("k_frames", 1))).max())
+        draw = model.truth_verifier_score(scenario["kind"], sb, vb, s, mission["split"], rng, empty=True)   # amendment 13: same frame pair
+        if draw is None:                                     # no empty pairs for this scenario: independent draw from the bin's empty pool
+            neg = pools_split.get(vmodel, {}).get(vb, {}).get("negatives") or [0.0]
+            v = float(rng.choice(np.asarray(neg, dtype=float), size=max(1, scenario.get("k_frames", 1))).max())
+        else:
+            v = draw
     if statistic == "paired":                                 # amendment 9: scout evidence times the conditional verifier ratio
         r = model.evidence_pair(scenario["kind"], sb, vb, vmodel, s, v, conditional=True)
     elif statistic == "independent":                          # ablation: the unconditional verifier ratio

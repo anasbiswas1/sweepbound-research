@@ -108,3 +108,19 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   with every number the manuscript quotes, each read from `reports/`. Missing reports are listed, never invented.
 
 - Notebook 08 (second run, 24 December 2026, amendments 9 to 11): the ablation table gains the ordering ablation (evidence ratio against miss curve) and the gain panel of the mechanism figure averages the per-part gains within each scout band.
+
+- Notebook 09 (amendment 13, 25 December 2026): CPU, no model calls, no new missions. Inputs: the index and score
+  caches of notebook 01, the pools and pairs of notebook 02, the frozen calibration and test missions and stored
+  results of notebook 05, the drifted missions of notebook 06. Three additions on the frozen missions: (a) second
+  looks by the same camera (pairs of labelled frames of one sequence at a gap of five labelled positions, with empty
+  pairs for the empty side; derived scenarios `<base>_same_camera` reuse the base missions) run through SweepBound
+  and the independence ablation, with the independence statistic read at SweepBound's levels and the two
+  uncalibrated independent-update rules (B1 with two looks, B4 product) on the SweepBound look pattern, on the
+  thermal scenario and the same-camera scenarios; (b) the drift check with a flight-level threshold (95th
+  percentile of the distance between random halves of the development flights, tabulated by empty-cell count)
+  against the fixed-level check, on unshifted and drifted test missions; (c) the monotone evidence ratio
+  (pool-adjacent-violators over the detection parts) as an ablation: scout-only on both scenarios at every alpha,
+  SweepBound with the monotone scout ratio on land at alpha 0.05, each recalibrated on the frozen calibration
+  missions. Writes `reports/09_same_camera.json`, `reports/09_drift_check.json`, `reports/09_monotone.json` and
+  `figures/09_*.png`; result files under `data/results/09_*`. Every code cell executed offline in fixture mode
+  before upload. Results are reported as found.

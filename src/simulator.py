@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from collections import Counter
 
 import config
 import estimate
@@ -67,6 +68,26 @@ def scenarios_from_pools(pools: dict, pairs: list, bands: dict, n_min: int | Non
                        "verifier_bin_of": {f"rgb|{alt}|{l}": f"rgb|{low}|{l}" for l in lights},
                        "k_frames": estimate.frames_per_cell(int(alt), int(low))})
         out.append(sc)
+    return out
+
+
+def same_camera_scenarios(scenarios: list, pairs: list, gap: int | None = None, n_min: int | None = None) -> list:
+    """Amendment 13: for each scenario, a copy whose second look is the scout camera itself at the same altitude and
+    light (verifier bin = scout bin, one frame), built where the same-camera pairs of the chosen gap hold at least
+    n_min people pairs on the development split for every scout bin. The base scenario's missions are reused as they
+    are (the scout pass is unchanged; only the second look differs), so a derived scenario carries 'base'."""
+    gap = config.SAME_CAMERA_GAP if gap is None else gap
+    n_min = config.N_MIN_PAIRS_PER_CELL if n_min is None else n_min
+    kind = f"rgb_rgb_g{gap}"
+    counts = Counter((p["scout_bin"]) for p in pairs if p["kind"] == kind and p["split"] == "development" and not p.get("empty"))
+    out = []
+    for sc in scenarios:
+        if any(counts.get(b, 0) < n_min for b in sc["scout_bins"]):
+            continue
+        d = dict(sc)
+        d.update({"name": f"{sc['name']}_same_camera", "base": sc["name"], "verifier_model": sc["scout_model"], "verifier_alt": sc["scout_alt"],
+                  "kind": kind, "verifier_bin_of": {b: b for b in sc["scout_bins"]}, "k_frames": 1, "same_camera_gap": gap})
+        out.append(d)
     return out
 
 

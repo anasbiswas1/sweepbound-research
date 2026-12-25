@@ -80,6 +80,39 @@ def lr_table(pos: np.ndarray, neg: np.ndarray, edges: np.ndarray, smooth: float 
     return fp / fn
 
 
+def isotonic_nondecreasing(y, w=None) -> np.ndarray:
+    """Weighted pool-adjacent-violators fit: the non-decreasing sequence closest (weighted least squares) to y."""
+    y = np.asarray(y, dtype=float)
+    w = np.ones_like(y) if w is None else np.asarray(w, dtype=float)
+    blocks = []                                           # [sum of w*y, sum of w, count]
+    for yi, wi in zip(y, w):
+        blocks.append([yi * wi, wi, 1])
+        while len(blocks) > 1 and blocks[-2][0] / blocks[-2][1] > blocks[-1][0] / blocks[-1][1]:
+            b = blocks.pop(); blocks[-1][0] += b[0]; blocks[-1][1] += b[1]; blocks[-1][2] += b[2]
+    out = []
+    for s, ws, n in blocks:
+        out.extend([s / ws] * n)
+    return np.asarray(out, dtype=float)
+
+
+def lr_table_monotone(pos: np.ndarray, neg: np.ndarray, edges: np.ndarray, smooth: float | None = None,
+                      include_zero: bool = False) -> np.ndarray:
+    """The evidence ratio of lr_table made non-decreasing in the score over the detection parts (amendment 13): a
+    higher detection confidence is never weaker evidence of a person than a lower one, which the raw per-part ratio
+    violates where a part holds few people. By default the exact zero (no detection at all) keeps its own ratio,
+    since silence is not a point on the score scale; with include_zero the zero is the lowest part of the ordering,
+    so silence is never stronger evidence of a person than a detection. Parts are weighted by their total count."""
+    raw = lr_table(pos, neg, edges, smooth)
+    k = raw.size
+    cp = np.bincount(part_index(pos, edges), minlength=k).astype(float) if pos.size else np.zeros(k)
+    cn = np.bincount(part_index(neg, edges), minlength=k).astype(float) if neg.size else np.zeros(k)
+    out = raw.copy()
+    lo = 0 if include_zero else 1
+    if k - lo > 1:
+        out[lo:] = isotonic_nondecreasing(raw[lo:], cp[lo:] + cn[lo:] + 1.0)
+    return out
+
+
 def score_band(s: float) -> int:
     for i, (lo, hi) in enumerate(config.SCOUT_SCORE_BANDS):
         if lo <= s < hi:
@@ -105,11 +138,16 @@ class MissModel:
     development pairs that fit the statistic."""
 
     def __init__(self, pools: dict, pairs: list, split: str = "development", model_scout: str = "scout_rgb",
-                 fa_rate: float | None = None):
+                 fa_rate: float | None = None, statistic: str = "evidence"):
+        """statistic: 'evidence' (the per-part ratio of amendment 9), 'monotone' (amendment 13: the same ratio made
+        non-decreasing in the score over the detection parts; the exact zero keeps its own value) or 'monotone_all'
+        (the exact zero included as the lowest part of the ordering)."""
         fa_rate = config.FA_TARGET if fa_rate is None else fa_rate
+        assert statistic in ("evidence", "monotone", "monotone_all"), statistic
         self.split = split
+        self.statistic = statistic
         self.pos, self.neg, self.tau = {}, {}, {}
-        self.edges, self.lr = {}, {}
+        self.edges, self.lr, self.lr_raw = {}, {}, {}
         self.models = {}
         for model, by_split in pools.items():
             for b, cell in by_split.get(split, {}).items():
@@ -119,18 +157,28 @@ class MissModel:
                 self.neg[key] = _sorted(cell["negatives"])
                 self.tau[key] = quantile_threshold(self.neg[key], fa_rate)
                 self.edges[key] = evidence_edges(self.neg[key])
-                self.lr[key] = lr_table(self.pos[key], self.neg[key], self.edges[key])
-        # paired pool by (kind, scout bin, verifier bin): arrays of (s, v), per split
-        self.pairs = defaultdict(list)
-        by_split = defaultdict(lambda: defaultdict(list))
+                self.lr_raw[key] = lr_table(self.pos[key], self.neg[key], self.edges[key])
+                self.lr[key] = (lr_table_monotone(self.pos[key], self.neg[key], self.edges[key], include_zero=(statistic == "monotone_all"))
+                                if statistic != "evidence" else self.lr_raw[key])
+        # paired pool by (kind, scout bin, verifier bin): arrays of (s, v), per split; pairs flagged empty=True (the
+        # same-camera looks of amendment 13 at an empty scene) are kept apart in pairs_empty
+        self.pairs, self.pairs_empty = defaultdict(list), defaultdict(list)
+        by_split, by_split_empty = defaultdict(lambda: defaultdict(list)), defaultdict(lambda: defaultdict(list))
         for p in pairs:
             key = (p["kind"], p["scout_bin"], p["verifier_bin"])
             sv = (float(p["s_scout"]), float(p["s_verifier"]))
+            if p.get("empty"):
+                by_split_empty[p["split"]][key].append(sv)
+                if p["split"] == split:
+                    self.pairs_empty[key].append(sv)
+                continue
             by_split[p["split"]][key].append(sv)
             if p["split"] == split:
                 self.pairs[key].append(sv)
         self.pairs = {k: np.asarray(v, dtype=float) for k, v in self.pairs.items()}
+        self.pairs_empty = {k: np.asarray(v, dtype=float) for k, v in self.pairs_empty.items()}
         self.pairs_by_split = {sp: {k: np.asarray(v, dtype=float) for k, v in d.items()} for sp, d in by_split.items()}
+        self.pairs_empty_by_split = {sp: {k: np.asarray(v, dtype=float) for k, v in d.items()} for sp, d in by_split_empty.items()}
         self.model_scout = model_scout
         self._cond_cache = {}
 
@@ -170,7 +218,7 @@ class MissModel:
         key = (model, b)
         if key not in self.lr:
             return {}
-        return {"edges": self.edges[key].tolist(), "ratio": self.lr[key].tolist(),
+        return {"edges": self.edges[key].tolist(), "ratio": self.lr[key].tolist(), "ratio_raw": self.lr_raw[key].tolist(), "statistic": self.statistic,
                 "share_present": np.bincount(part_index(self.pos[key], self.edges[key]), minlength=len(self.lr[key])).tolist(),
                 "share_empty": np.bincount(part_index(self.neg[key], self.edges[key]), minlength=len(self.lr[key])).tolist()}
 
@@ -214,11 +262,29 @@ class MissModel:
         self._cond_cache[ck] = out
         return out
 
+    def conditional_empty_shares(self, kind: str, scout_bin: str, verifier_bin: str, band: int) -> np.ndarray | None:
+        """P(V in part | empty, scout score band) from the empty pairs of the same frame pair (amendment 13); None
+        when no empty pairs exist for the bin pair (every scenario before amendment 13) or the band holds too few."""
+        ck = ("empty", kind, scout_bin, verifier_bin, band)
+        if ck in self._cond_cache:
+            return self._cond_cache[ck]
+        arr = self.pairs_empty.get((kind, scout_bin, verifier_bin))
+        out = None
+        if arr is not None:
+            lo, hi = config.SCOUT_SCORE_BANDS[band]
+            sel = arr[(arr[:, 0] >= lo) & (arr[:, 0] < hi), 1]
+            if sel.size >= config.N_MIN_PAIRS_PER_CELL:
+                sm = config.EVIDENCE_SMOOTH
+                c = np.bincount(verifier_part(sel), minlength=N_VERIFIER_PARTS).astype(float)
+                out = (c + sm) / (c.sum() + sm * N_VERIFIER_PARTS)
+        self._cond_cache[ck] = out
+        return out
+
     def verifier_lr(self, kind: str | None, scout_bin: str | None, verifier_bin: str, verifier_model: str, v, s=None,
                     conditional: bool = True) -> np.ndarray:
         """Likelihood ratio of the verifier score parts: conditioned on the scout score band of each cell when
         `conditional` (the paired statistic), unconditional otherwise (the independence ablation and the
-        verifier-only statistic)."""
+        verifier-only statistic). The empty side is conditioned too where empty pairs exist (amendment 13)."""
         v = np.asarray(v, dtype=float)
         fp, fn = self.verifier_part_shares(verifier_model, verifier_bin)
         parts = verifier_part(v)
@@ -229,9 +295,11 @@ class MissModel:
         bands = np.asarray([score_band(float(x)) for x in np.atleast_1d(s)]).reshape(v.shape)
         for band in np.unique(bands):
             cond = self.conditional_verifier_shares(kind, scout_bin, verifier_bin, int(band))
+            cond_e = self.conditional_empty_shares(kind, scout_bin, verifier_bin, int(band))
             share = fp if cond is None else cond
+            share_e = fn if cond_e is None else cond_e
             sel = bands == band
-            out[sel] = share[parts[sel]] / fn[parts[sel]]
+            out[sel] = share[parts[sel]] / share_e[parts[sel]]
         return out
 
     def evidence_pair_array(self, kind: str, scout_bin: str, verifier_bin: str, verifier_model: str, s, v,
@@ -277,16 +345,33 @@ class MissModel:
         return rng.choice(sel, size=n, replace=True)
 
     def truth_verifier_score(self, kind: str, scout_bin: str, verifier_bin: str, s: float, split: str,
-                             rng: np.random.Generator, k: int | None = None):
+                             rng: np.random.Generator, k: int | None = None, empty: bool = False):
         """Simulator truth (amendment 7): one verifier score for a present person whose scout score is s, drawn from
         the k paired looks of `split` whose scout score is nearest to s. None when that split holds fewer than k pairs
-        for the bin pair (the caller falls back to the split's positive pool)."""
+        for the bin pair (the caller falls back to the split's positive pool). With empty=True the draw is from the
+        split's empty pairs (amendment 13: the second look at an empty cell by the same camera); None when the split
+        holds none, so every scenario before amendment 13 keeps its independent empty draw."""
         k = config.TRUTH_NEIGHBOURS if k is None else k
-        arr = self.pairs_by_split.get(split, {}).get((kind, scout_bin, verifier_bin))
+        source = self.pairs_empty_by_split if empty else self.pairs_by_split
+        arr = source.get(split, {}).get((kind, scout_bin, verifier_bin))
         if arr is None or arr.shape[0] < k:
             return None
         idx = np.argpartition(np.abs(arr[:, 0] - s), k - 1)[:k]
         return float(rng.choice(arr[idx, 1]))
+
+    def sample_empty_given_scout(self, kind: str, scout_bin: str, verifier_bin: str, s: float, rng: np.random.Generator,
+                                 n: int = 1):
+        """Second-look scores at an empty cell from the empty pairs conditioned on the scout score band (amendment 13);
+        None when no empty pairs exist for the bin pair or the band is thin."""
+        arr = self.pairs_empty.get((kind, scout_bin, verifier_bin))
+        if arr is None:
+            return None
+        band = score_band(s)
+        lo, hi = config.SCOUT_SCORE_BANDS[band]
+        sel = arr[(arr[:, 0] >= lo) & (arr[:, 0] < hi), 1]
+        if sel.size < config.N_MIN_PAIRS_PER_CELL:
+            return None
+        return rng.choice(sel, size=n, replace=True)
 
     # ----------------------------------------------------------------------------------- correlation diagnostics
     def miss_correlation(self, kind: str, scout_bin: str, verifier_bin: str, q: float = 0.2) -> dict:
@@ -342,7 +427,11 @@ class MissModel:
         fv = (1.0 / max(prior, 1e-9)) if find_value is None else find_value
         found = float((vs >= tau_v).mean())
         neg = self.neg.get((verifier_model, verifier_bin), np.zeros(0))
-        if neg.size:
+        paired_empty = self.sample_empty_given_scout(kind, scout_bin, verifier_bin, s, rng, n_draw)   # amendment 13
+        if paired_empty is not None:
+            ev = self.evidence_pair_array(kind, scout_bin, verifier_bin, verifier_model, np.full(paired_empty.size, s), paired_empty)
+            cleared = float((ev <= lam0).mean())
+        elif neg.size:
             draws = rng.choice(neg, size=(n_draw, max(1, k_frames)), replace=True).max(axis=1)
             ev = self.evidence_pair_array(kind, scout_bin, verifier_bin, verifier_model, np.full(draws.size, s), draws)
             cleared = float((ev <= lam0).mean())

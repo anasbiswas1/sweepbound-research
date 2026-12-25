@@ -16,13 +16,15 @@ import config
 import estimate
 
 CERTIFIED = ("sweepbound", "independent", "greedy_lowest", "exact", "single_uav", "second_pass", "scout_only", "low_lawnmower")
-FIXED_RULE = ("b0_visited", "b1_assumed_pod", "b1_pod_table", "b3_fixed", "b4_platt")
+FIXED_RULE = ("b0_visited", "b1_assumed_pod", "b1_pod_table", "b3_fixed", "b4_platt", "b1_two_look_pod", "b4_platt_product")
 LABELS = {"sweepbound": "SweepBound", "scout_only": "Scout-only certificate", "independent": "Independence ablation",
           "second_pass": "Second pass by score, no paired model (C2 comparator)", "sweepbound_drop": "SweepBound, one verifier lost",
           "greedy_lowest": "B6 greedy lowest score", "exact": "B7 exact allocator", "single_uav": "B5 single-UAV certified planner",
           "low_lawnmower": "B2 low-altitude lawnmower", "b0_visited": "B0 visited means cleared", "b1_assumed_pod": "B1 assumed POD 0.8",
           "b1_pod_table": "B1 POD table by altitude", "b3_fixed": "B3 high survey, low verification, fixed thresholds",
-          "b4_platt": "B4 Platt-type estimate, no guarantee"}
+          "b4_platt": "B4 Platt-type estimate, no guarantee",
+          "b1_two_look_pod": "B1 with the second look as an independent POD",
+          "b4_platt_product": "B4 with the second look as an independent estimate"}
 
 
 # -------------------------------------------------------------------------------------------- B2: low lawnmower
@@ -105,6 +107,32 @@ def fixed_rule_clear(policy: str, mission: dict, scenario: dict, result: dict, a
             est = 1.0 / (1.0 + np.exp(-(a * s + c0)))
             cleared |= (mission["bins"] == bi) & ~blocked & (est <= alpha)
         return cleared
+    # amendment 13: the two uncalibrated rules extended to a second look treated as independent of the first, on the
+    # look pattern of the SweepBound run (result['relooked'], result['v'])
+    if policy == "b1_two_look_pod":
+        pod = config.ASSUMED_POD
+        looks = 1 + result["relooked"].astype(int)
+        poc = mission["pi"].astype(float) * (1 - pod) ** looks        # residual probability of containment after independent looks
+        poc = np.where(blocked, np.inf, poc)
+        order = np.argsort(poc)
+        budget = alpha * float(mission["pi"].sum())
+        cum = np.cumsum(poc[order])
+        cleared = np.zeros(n, dtype=bool)
+        cleared[order[np.isfinite(cum) & (cum <= budget)]] = True
+        return cleared
+    if policy == "b4_platt_product":
+        cleared = np.zeros(n, dtype=bool)
+        v = np.nan_to_num(result["v"], nan=1.0)
+        for bi, b in enumerate(scenario["scout_bins"]):
+            a, c0 = (platt or {}).get(b, platt_fit(model, scenario["scout_model"], b))
+            est = 1.0 / (1.0 + np.exp(-(a * s + c0)))
+            vb = scenario["verifier_bin_of"].get(b)
+            if vb is not None:
+                a2, c2 = (platt or {}).get(("verifier", b), platt_fit(model, scenario["verifier_model"], vb))
+                est2 = 1.0 / (1.0 + np.exp(-(a2 * v + c2)))
+                est = np.where(result["relooked"], est * est2, est)   # the two miss estimates multiplied: independence assumed
+            cleared |= (mission["bins"] == bi) & ~blocked & (est <= alpha)
+        return cleared
     raise ValueError(policy)
 
 
@@ -164,7 +192,7 @@ def cleared_at(mission: dict, scenario: dict, result: dict, lam_by_bin: dict) ->
 
 # --------------------------------------------------------------------------------------------- batch helpers
 POLICY_RUN = {"b0_visited": "scout_only", "b1_assumed_pod": "scout_only", "b1_pod_table": "scout_only", "b4_platt": "scout_only",
-              "b3_fixed": "fixed_threshold"}
+              "b3_fixed": "fixed_threshold", "b1_two_look_pod": "sweepbound", "b4_platt_product": "sweepbound"}
 
 
 _CTX = {}
@@ -204,7 +232,9 @@ def assess(policy: str, scenario: dict, alpha: float, model: estimate.MissModel,
         lam = calibrate_policy(cal[0], cal[1], scenario, alpha, method)
         cleared = [cleared_at(m, scenario, r, lam) for m, r in zip(ev[0], ev[1])]
     else:
-        platt = {b: platt_fit(model, scenario["scout_model"], b) for b in scenario["scout_bins"]} if policy == "b4_platt" else None
+        platt = {b: platt_fit(model, scenario["scout_model"], b) for b in scenario["scout_bins"]} if policy in ("b4_platt", "b4_platt_product") else None
+        if policy == "b4_platt_product":
+            platt.update({("verifier", b): platt_fit(model, scenario["verifier_model"], scenario["verifier_bin_of"][b]) for b in scenario["scout_bins"] if b in scenario["verifier_bin_of"]})
         lam = {}
         cleared = [fixed_rule_clear(policy, m, scenario, r, alpha, model, platt) for m, r in zip(ev[0], ev[1])]
     out = evaluate(ev[0], ev[1], scenario, cleared)

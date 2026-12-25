@@ -301,3 +301,69 @@ pitch, date and time, source video and frame) is read as the plan's altitude and
 3. **Consequences.** The detectors are retrained on the new development split (the training recipe name changes,
    so the stored runs are retrained and the score caches rebuilt); the pools, tables, levels and gates are
    recomputed; the fourth freeze (preregistration v4) records this before any test result exists.
+
+## Amendment 12 (drafted after the fourth run, 24 December 2026, not applied): the thin-band fallback
+
+A fallback for scout score bands too thin for a conditional verifier estimate (a per-bin development level and a
+conditional gain in place of the "thin" gain of zero) was drafted after the fourth run and not applied: no notebook
+was re-run with it, and every reported number comes from the rule of amendment 9. It is recorded here only so that
+the numbering of the working notes and of this log agree.
+
+## Amendment 13 (after the fourth run, 25 December 2026): three questions answered on the frozen missions
+
+1. **Scope.** The fourth run (preregistration v5) is complete and its results stand as reported. Three questions
+   a reader would ask are answered in notebook 09 on the same frozen calibration and test missions, from the cached
+   detector scores: no new split, no detector training, no new mission batch. Notebook 09 writes only
+   `reports/09_*.json`, `figures/09_*.png` and result files whose names start with `09_` under `data/results/`.
+   Nothing that notebooks 00 to 08 wrote is changed.
+
+2. **Second looks by the same camera (land and sea).** The paired model was built for correlated second looks, but
+   the run only had a thermal verifier on land, whose misses are weakly tied to the scout's. The strongest
+   correlation a second look can have is the scout's own camera returning to the cell. Notebook 09 builds pairs of
+   looks by the same camera from the labelled RGB frames of one sequence (WiSARD visual sequences; MOBDrone clips):
+   frame i is paired with the labelled frame five positions later (gaps of one and twenty positions are reported as
+   diagnostics, with the frame-index separation each gap gives), when both frames hold the same number of people and
+   fall in the same bin, each person matched left to right as in amendment 9. Two things are new in the model and
+   the simulator. (a) Each frame pair also gives an *empty pair*, the two frames' false-alarm scores, so that the
+   second look at an empty cell is drawn from the same frame pair (near the scout's own score) rather than
+   independently from the empty pool, and the verifier ratio's empty side is conditioned on the scout band where
+   empty pairs exist. Scenarios without empty pairs (the thermal verifier) are unchanged: the regression check on
+   the fixture repository reproduces the committed gain tables and results exactly. (b) A derived scenario per base
+   scenario, `<base>_same_camera`, whose second look is the scout detector at the scout's own altitude and light
+   (verifier bin = scout bin, one frame, two verifier agents); it reuses the base scenario's missions, since the
+   scout pass is the same and only the second look differs.
+   *What this tests.* Under conformal risk control every certified policy holds the target on exchangeable
+   missions whatever its statistic (amendment 9, point 7), so the SweepBound and independence certificates are not
+   expected to break; what the paired model buys under same-camera correlation is allocation (people found, area
+   certified) and an honest per-cell evidence, measured by the independence statistic read at the paired
+   statistic's levels. The rules that can break are the uncalibrated updates that treat the second look as
+   independent: B1 with the second look as a second independent probability of detection, and B4 with the two
+   miss estimates multiplied. Both are run on the SweepBound look pattern of the same missions, on the thermal
+   scenario (a different sensor) and on the same-camera scenarios, and reported as found. A working note of 25
+   December said the independence model "should break the target" on same-camera looks; that was wrong for a
+   calibrated certificate and is corrected here before any number exists.
+
+3. **A flight-level threshold for the drift check.** The in-flight drift check of amendment 2.6 tests a mission's
+   empty-cell scores against the calibration pool at a fixed level of 0.01 and refused 85 in 100 unshifted sea
+   missions and every land mission in notebook 06: the calibration and test pools come from different flights, and
+   with a thousand empty cells the test finds that ordinary difference. The check is re-set so that its threshold
+   is the distance ordinary flight-to-flight variation produces: the development flights of a bin are split at
+   random into two halves (fifty splits), one half pooled standing for the calibration pool and the other for the
+   mission, whose empty cells are n draws from it; the 95th percentile of the Kolmogorov-Smirnov distance over the
+   splits, tabulated at n = 100 to 1,600 empty cells and interpolated in 1 / sqrt(n), is the threshold. Both checks
+   (fixed level and flight-level threshold) are reported on the unshifted test missions and on the drifted missions
+   of notebook 06, with the missed fraction and area after refusals; results as found.
+
+4. **A monotone evidence ratio, as an ablation.** The per-part evidence ratio of amendment 9 is not monotone in the
+   score where a part holds few people, and notebook 06 showed the miss-curve ordering certifying more area for the
+   scout-only certificate on land (91.9 against 84.7 in 100). Notebook 09 fits the same ratio under the constraint
+   that a higher detection confidence is never weaker evidence of a person (weighted pool-adjacent-violators over
+   the detection parts) in two variants, the exact zero kept as its own part and the exact zero placed as the lowest
+   part of the ordering (silence never stronger evidence of a person than a detection), and reruns, on the frozen
+   missions, the scout-only certificate of both variants on both scenarios at every alpha, then SweepBound with the
+   monotone scout ratio on the land scenario at alpha 0.05 (recalibrated on the frozen calibration missions, with
+   its own development level and gain table), using the variant that certified more area in the scout-only
+   comparison on that scenario at alpha 0.05; the choice is recorded in the report.
+   This is an ablation of the fourth run, not a change of method: making the monotone ratio the method would mean
+   re-running notebooks 03 to 08 with the mission and result caches cleared and rewriting every result, and that
+   decision is taken after the numbers are seen, not before.

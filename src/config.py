@@ -104,6 +104,11 @@ PAIR_SAMPLES_PER_TRACK = 20              # at most this many high/low frame pair
 
 # ---------------------------------------------------------------- certificate (plan v1, Sections 4.4 to 4.8; amendment 2)
 FA_TARGET = 0.02                         # candidate threshold tau: at most this share of the negative pool scores above it
+SAME_CAMERA_GAPS = (1, 5, 20)             # amendment 13: labelled-frame gaps of the same-camera second look (5 is the one run)
+SAME_CAMERA_GAP = 5
+DRIFT_FLIGHT_QUANTILE = 0.95              # amendment 13: the flight-level drift threshold is this quantile of ordinary between-flight distances
+DRIFT_FLIGHT_SPLITS = 50                  # random half-splits of the development flights behind that quantile
+DRIFT_FLIGHT_SIZES = (100, 200, 400, 800, 1600)   # empty-cell counts at which the threshold is tabulated (interpolated between)
 DRIFT_LEVEL = 0.01                       # two-sample test level for the in-flight drift check on empty cells (amendment 2.6)
 DRIFT_MIN_CELLS = 30                     # fewer empty cells than this: no drift test for that bin in that mission
 ALPHAS = (0.02, 0.05, 0.10)
@@ -157,5 +162,6 @@ if FIXTURE:
     N_DEVELOPMENT_MISSIONS, N_CALIBRATION_MISSIONS, N_TEST_MISSIONS, N_SMALL_INSTANCES = 60, 40, 40, 6
     N_MIN_POSITIVES_PER_BIN, N_MIN_PAIRS_PER_CELL, N_MIN_CALIBRATION_MISSIONS_PER_BIN = 3, 2, 8
     TRUTH_NEIGHBOURS = 5
+    DRIFT_MIN_CELLS = 10                 # the fixture flights hold 20 frames: lets the flight-level threshold be exercised offline
     EVIDENCE_BINS = 6
     N_OPERATOR_INSTRUCTIONS, N_LLM_CALIBRATION_INSTRUCTIONS, N_B8_MISSIONS = 24, 16, 6
