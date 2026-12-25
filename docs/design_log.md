@@ -124,3 +124,12 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   missions. Writes `reports/09_same_camera.json`, `reports/09_drift_check.json`, `reports/09_monotone.json` and
   `figures/09_*.png`; result files under `data/results/09_*`. Every code cell executed offline in fixture mode
   before upload. Results are reported as found.
+
+- Notebook 10 (amendment 13, point 5; 25 December 2026): CPU, no model calls, no new missions. The same-camera second
+  look of notebook 09 at longer separations: pairs of labelled frames 20 and 100 positions apart (WiSARD labels every
+  video frame, so 5 positions is about a fifth of a second and 100 about four seconds), with empty pairs, run through
+  SweepBound and the independence ablation on the frozen missions of both base scenarios, with the independence
+  statistic at SweepBound's levels and the two uncalibrated independent-update rules, exactly as notebook 09 did at
+  a gap of 5. Writes `reports/10_same_camera_gaps.json` and `figures/10_same_camera_gaps.png`; result files under
+  `data/results/10_*`. Its cells were executed from the live runtime of notebook 09 (the Drive mount kept); every
+  code cell was executed offline in fixture mode before upload. Results are reported as found.

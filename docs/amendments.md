@@ -367,3 +367,10 @@ the numbering of the working notes and of this log agree.
    This is an ablation of the fourth run, not a change of method: making the monotone ratio the method would mean
    re-running notebooks 03 to 08 with the mission and result caches cleared and rewriting every result, and that
    decision is taken after the numbers are seen, not before.
+
+5. **Longer separations of the same-camera look (notebook 10, 25 December 2026).** WiSARD labels every video frame,
+   so the gap of five labelled positions in point 2 is about a fifth of a second: the strongest correlation a second
+   look can have, but not a returning aircraft. Notebook 10 repeats point 2 at gaps of 20 and 100 positions (about
+   one and four seconds) with the same pair construction, the same derived scenarios and the same policies and
+   rules, on the same frozen missions, so the paper can report how the correlation and the results change with the
+   separation. Nothing else changes.

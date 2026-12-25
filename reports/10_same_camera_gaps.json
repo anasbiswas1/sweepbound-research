@@ -1,0 +1,2230 @@
+{
+  "gaps": [
+    20,
+    100
+  ],
+  "gap_of_notebook_09": 5,
+  "pairs": {
+    "rgb_rgb_g1": {
+      "people_pairs": 47587,
+      "empty_pairs": 28832,
+      "by_split": {
+        "development|empty": 15932,
+        "development|people": 24878,
+        "calibration|empty": 6186,
+        "calibration|people": 11109,
+        "test|empty": 6714,
+        "test|people": 11600
+      },
+      "by_bin": {
+        "rgb|None|1": 23083,
+        "rgb|None|2": 13849,
+        "rgb|0|1": 1858,
+        "rgb|1|1": 4814,
+        "rgb|1|2": 2991,
+        "rgb|0|2": 992
+      },
+      "frame_gap_median": 1.0,
+      "frame_gap_min": 1,
+      "frame_gap_max": 20
+    },
+    "rgb_rgb_g100": {
+      "people_pairs": 16438,
+      "empty_pairs": 16658,
+      "by_split": {
+        "development|empty": 9323,
+        "development|people": 8221,
+        "calibration|empty": 3836,
+        "calibration|people": 4385,
+        "test|empty": 3499,
+        "test|people": 3832
+      },
+      "by_bin": {
+        "rgb|None|1": 8493,
+        "rgb|None|2": 5855,
+        "rgb|0|1": 482,
+        "rgb|1|1": 625,
+        "rgb|1|2": 709,
+        "rgb|0|2": 274
+      },
+      "frame_gap_median": 100.0,
+      "frame_gap_min": 100,
+      "frame_gap_max": 1000
+    },
+    "rgb_rgb_g20": {
+      "people_pairs": 29369,
+      "empty_pairs": 24785,
+      "by_split": {
+        "development|empty": 13777,
+        "development|people": 15270,
+        "calibration|empty": 5424,
+        "calibration|people": 7342,
+        "test|empty": 5584,
+        "test|people": 6757
+      },
+      "by_bin": {
+        "rgb|None|1": 15645,
+        "rgb|None|2": 8793,
+        "rgb|0|1": 814,
+        "rgb|1|1": 2154,
+        "rgb|1|2": 1330,
+        "rgb|0|2": 633
+      },
+      "frame_gap_median": 20.0,
+      "frame_gap_min": 20,
+      "frame_gap_max": 200
+    },
+    "rgb_rgb_g5": {
+      "people_pairs": 40757,
+      "empty_pairs": 27612,
+      "by_split": {
+        "development|empty": 15253,
+        "development|people": 21531,
+        "calibration|empty": 5973,
+        "calibration|people": 9610,
+        "test|empty": 6386,
+        "test|people": 9616
+      },
+      "by_bin": {
+        "rgb|None|1": 20262,
+        "rgb|None|2": 11665,
+        "rgb|0|1": 1537,
+        "rgb|1|1": 3953,
+        "rgb|1|2": 2478,
+        "rgb|0|2": 862
+      },
+      "frame_gap_median": 5.0,
+      "frame_gap_min": 5,
+      "frame_gap_max": 144
+    }
+  },
+  "correlation": {
+    "rgb_rgb_g1": {
+      "rgb|0|1": {
+        "n": 1062,
+        "q": 0.2,
+        "joint": 0.1751412429378531,
+        "product": 0.04022630789364487,
+        "excess": 0.13491493504420823,
+        "spearman": 0.9044245199613822
+      },
+      "rgb|0|2": {
+        "n": 440,
+        "q": 0.2,
+        "joint": 0.14772727272727273,
+        "product": 0.04000000000000001,
+        "excess": 0.10772727272727273,
+        "spearman": 0.7281596589764503
+      },
+      "rgb|1|1": {
+        "n": 2330,
+        "q": 0.2,
+        "joint": 0.16137339055793992,
+        "product": 0.04000000000000001,
+        "excess": 0.12137339055793991,
+        "spearman": 0.9290074247723472
+      },
+      "rgb|1|2": {
+        "n": 1432,
+        "q": 0.2,
+        "joint": 0.15502793296089384,
+        "product": 0.040167773321681595,
+        "excess": 0.11486015963921226,
+        "spearman": 0.8601576612565464
+      },
+      "rgb|None|1": {
+        "n": 16121,
+        "q": 0.2,
+        "joint": 0.16630481980026052,
+        "product": 0.040019852347855,
+        "excess": 0.12628496745240553,
+        "spearman": 0.8806288455595993
+      },
+      "rgb|None|2": {
+        "n": 3493,
+        "q": 0.2,
+        "joint": 0.16060692814199828,
+        "product": 0.040045819011135846,
+        "excess": 0.12056110913086243,
+        "spearman": 0.9018817989351452
+      }
+    },
+    "rgb_rgb_g5": {
+      "rgb|0|1": {
+        "n": 852,
+        "q": 0.2,
+        "joint": 0.15610328638497653,
+        "product": 0.04028218607419163,
+        "excess": 0.11582110031078491,
+        "spearman": 0.8362537731113736
+      },
+      "rgb|0|2": {
+        "n": 390,
+        "q": 0.2,
+        "joint": 0.11794871794871795,
+        "product": 0.04000000000000001,
+        "excess": 0.07794871794871794,
+        "spearman": 0.5305705241575958
+      },
+      "rgb|1|1": {
+        "n": 1897,
+        "q": 0.2,
+        "joint": 0.14654717975751186,
+        "product": 0.040126615589523615,
+        "excess": 0.10642056416798824,
+        "spearman": 0.8868676248819963
+      },
+      "rgb|1|2": {
+        "n": 1167,
+        "q": 0.2,
+        "joint": 0.14138817480719795,
+        "product": 0.040205919865715936,
+        "excess": 0.10118225494148202,
+        "spearman": 0.7509111500496121
+      },
+      "rgb|None|1": {
+        "n": 14561,
+        "q": 0.2,
+        "joint": 0.14786072385138382,
+        "product": 0.04002197953114657,
+        "excess": 0.10783874432023725,
+        "spearman": 0.784436623307796
+      },
+      "rgb|None|2": {
+        "n": 2664,
+        "q": 0.2,
+        "joint": 0.14376876876876876,
+        "product": 0.040030035666296926,
+        "excess": 0.10373873310247184,
+        "spearman": 0.8005617260796035
+      }
+    },
+    "rgb_rgb_g20": {
+      "rgb|0|1": {
+        "n": 340,
+        "q": 0.2,
+        "joint": 0.08235294117647059,
+        "product": 0.04000000000000001,
+        "excess": 0.04235294117647058,
+        "spearman": 0.5437481394862463
+      },
+      "rgb|0|2": {
+        "n": 312,
+        "q": 0.2,
+        "joint": 0.125,
+        "product": 0.040772928994082844,
+        "excess": 0.08422707100591716,
+        "spearman": 0.5928639331657525
+      },
+      "rgb|1|1": {
+        "n": 974,
+        "q": 0.2,
+        "joint": 0.1406570841889117,
+        "product": 0.040082177687640455,
+        "excess": 0.10057490650127125,
+        "spearman": 0.7868225278910388
+      },
+      "rgb|1|2": {
+        "n": 605,
+        "q": 0.2,
+        "joint": 0.12231404958677686,
+        "product": 0.04000000000000001,
+        "excess": 0.08231404958677685,
+        "spearman": 0.5754807027963483
+      },
+      "rgb|None|1": {
+        "n": 11504,
+        "q": 0.2,
+        "joint": 0.1264777468706537,
+        "product": 0.0400069544051679,
+        "excess": 0.0864707924654858,
+        "spearman": 0.6736009999319582
+      },
+      "rgb|None|2": {
+        "n": 1535,
+        "q": 0.2,
+        "joint": 0.10618892508143322,
+        "product": 0.04000000000000001,
+        "excess": 0.06618892508143322,
+        "spearman": 0.5524159942807995
+      }
+    },
+    "rgb_rgb_g100": {
+      "rgb|0|1": {
+        "n": 163,
+        "q": 0.2,
+        "joint": 0.0736196319018405,
+        "product": 0.04098761714780383,
+        "excess": 0.03263201475403667,
+        "spearman": 0.41234530954716503
+      },
+      "rgb|0|2": {
+        "n": 147,
+        "q": 0.2,
+        "joint": 0.10204081632653061,
+        "product": 0.04164931278633903,
+        "excess": 0.060391503540191585,
+        "spearman": 0.052833795495243634
+      },
+      "rgb|1|1": {
+        "n": 220,
+        "q": 0.2,
+        "joint": 0.13636363636363635,
+        "product": 0.04000000000000001,
+        "excess": 0.09636363636363635,
+        "spearman": 0.679968218727284
+      },
+      "rgb|1|2": {
+        "n": 303,
+        "q": 0.2,
+        "joint": 0.07260726072607261,
+        "product": 0.0405297955538128,
+        "excess": 0.03207746517225981,
+        "spearman": 0.49190432723997385
+      },
+      "rgb|None|1": {
+        "n": 6635,
+        "q": 0.2,
+        "joint": 0.08997739261492087,
+        "product": 0.04000000000000001,
+        "excess": 0.04997739261492086,
+        "spearman": 0.5407592783526791
+      },
+      "rgb|None|2": {
+        "n": 753,
+        "q": 0.2,
+        "joint": 0.04648074369189907,
+        "product": 0.04021276558220416,
+        "excess": 0.006267978109694913,
+        "spearman": 0.3126989550846917
+      }
+    },
+    "rgb_thermal": {
+      "rgb|None|1": {
+        "n": 4174,
+        "q": 0.2,
+        "joint": 0.09822712026832775,
+        "product": 0.040019168563280715,
+        "excess": 0.058207951705047035,
+        "spearman": 0.609325363669636
+      },
+      "rgb|None|2": {
+        "n": 422,
+        "q": 0.2,
+        "joint": 0.11137440758293839,
+        "product": 0.04057074189708228,
+        "excess": 0.07080366568585611,
+        "spearman": 0.6709474131797158
+      }
+    }
+  },
+  "empty_correlation": {
+    "rgb_rgb_g1|rgb|0|1": {
+      "n": 1528,
+      "spearman": 0.6097549907436115
+    },
+    "rgb_rgb_g1|rgb|0|2": {
+      "n": 531,
+      "spearman": 0.19813261931636286
+    },
+    "rgb_rgb_g1|rgb|1|1": {
+      "n": 2294,
+      "spearman": 0.7403309086950982
+    },
+    "rgb_rgb_g1|rgb|1|2": {
+      "n": 1823,
+      "spearman": 0.44297893502514274
+    },
+    "rgb_rgb_g1|rgb|None|1": {
+      "n": 7561,
+      "spearman": 0.6976728674525121
+    },
+    "rgb_rgb_g1|rgb|None|2": {
+      "n": 2195,
+      "spearman": 0.6051028748065074
+    },
+    "rgb_rgb_g5|rgb|0|1": {
+      "n": 1472,
+      "spearman": 0.46919561390064196
+    },
+    "rgb_rgb_g5|rgb|0|2": {
+      "n": 517,
+      "spearman": 0.07388749359455019
+    },
+    "rgb_rgb_g5|rgb|1|1": {
+      "n": 2188,
+      "spearman": 0.6533773372922175
+    },
+    "rgb_rgb_g5|rgb|1|2": {
+      "n": 1746,
+      "spearman": 0.276726782731494
+    },
+    "rgb_rgb_g5|rgb|None|1": {
+      "n": 7336,
+      "spearman": 0.5340382444531209
+    },
+    "rgb_rgb_g5|rgb|None|2": {
+      "n": 1994,
+      "spearman": 0.4022816918498397
+    },
+    "rgb_rgb_g20|rgb|0|1": {
+      "n": 1275,
+      "spearman": 0.18378269579984027
+    },
+    "rgb_rgb_g20|rgb|0|2": {
+      "n": 476,
+      "spearman": 0.01911658452135412
+    },
+    "rgb_rgb_g20|rgb|1|1": {
+      "n": 1858,
+      "spearman": 0.5886757072596475
+    },
+    "rgb_rgb_g20|rgb|1|2": {
+      "n": 1541,
+      "spearman": 0.1166287801243727
+    },
+    "rgb_rgb_g20|rgb|None|1": {
+      "n": 6927,
+      "spearman": 0.38049108319894104
+    },
+    "rgb_rgb_g20|rgb|None|2": {
+      "n": 1700,
+      "spearman": 0.2973267756590384
+    },
+    "rgb_rgb_g100|rgb|0|1": {
+      "n": 471,
+      "spearman": 0.17344081863652536
+    },
+    "rgb_rgb_g100|rgb|0|2": {
+      "n": 236,
+      "spearman": -0.07592157370711745
+    },
+    "rgb_rgb_g100|rgb|1|1": {
+      "n": 802,
+      "spearman": 0.3363917911646084
+    },
+    "rgb_rgb_g100|rgb|1|2": {
+      "n": 875,
+      "spearman": 0.04777568773375433
+    },
+    "rgb_rgb_g100|rgb|None|1": {
+      "n": 5732,
+      "spearman": 0.26530187390248966
+    },
+    "rgb_rgb_g100|rgb|None|2": {
+      "n": 1207,
+      "spearman": 0.07666666666637412
+    }
+  },
+  "by_gap": {
+    "20": {
+      "scout_alt_1_same_camera_g20": {
+        "base": "scout_alt_1",
+        "kind": "rgb_rgb_g20",
+        "scout_bins": [
+          "rgb|1|1",
+          "rgb|1|2"
+        ],
+        "pairs_per_band": {
+          "rgb|1|1": {
+            "0": 3,
+            "1": 8,
+            "2": 9,
+            "3": 128,
+            "4": 826
+          },
+          "rgb|1|2": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 603
+          }
+        },
+        "thin_bands": [
+          "rgb|1|1|band0",
+          "rgb|1|1|band1",
+          "rgb|1|1|band2",
+          "rgb|1|2|band0",
+          "rgb|1|2|band1",
+          "rgb|1|2|band2",
+          "rgb|1|2|band3"
+        ],
+        "lambda0": 1.82434,
+        "policies": {
+          "sweepbound": {
+            "missed": 0.0473,
+            "cleared": 0.8765016250000001,
+            "uncleared": 0.10268375,
+            "found": 0.8233666666666668,
+            "flight": 11983.269848736298,
+            "verifier": 5500.36072979185,
+            "looks": 62.8786,
+            "empty_looks": 59.8238,
+            "messages": 188.556,
+            "broadcast": 2768.5508,
+            "candidates": 33.3034,
+            "n": 5000,
+            "missed_lo": 0.04341416666666666,
+            "missed_hi": 0.05156833333333333,
+            "missed_se": 0.002149190861656433,
+            "verifier_load": 0.9514174933920284,
+            "lambda": {
+              "rgb|1|1": 0.0891,
+              "rgb|1|2": 20.0
+            },
+            "refused_bins": []
+          },
+          "independent": {
+            "missed": 0.03863333333333333,
+            "cleared": 0.78362475,
+            "uncleared": 0.19556062500000002,
+            "found": 0.8233666666666668,
+            "flight": 11983.269848736298,
+            "verifier": 5500.36072979185,
+            "looks": 62.8786,
+            "empty_looks": 59.8238,
+            "messages": 188.556,
+            "broadcast": 2768.5508,
+            "candidates": 33.3034,
+            "n": 5000,
+            "missed_lo": 0.035295,
+            "missed_hi": 0.04250333333333333,
+            "missed_se": 0.0019244076728179148,
+            "verifier_load": 0.9514174933920284,
+            "lambda": {
+              "rgb|1|1": 0.03742,
+              "rgb|1|2": 20.0
+            },
+            "refused_bins": []
+          }
+        },
+        "n_calibration": 1000,
+        "n_test": 5000,
+        "gain_table": {
+          "rgb|1|1|part0": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part1": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part2": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part3": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part4": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part5": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part6": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part7": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part8": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part9": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part10": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part11": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part12": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part13": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part14": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part15": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part16": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part17": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part18": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part19": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part20": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part21": [
+            0.385,
+            0.57,
+            "ok"
+          ],
+          "rgb|1|1|part22": [
+            0.3885,
+            0.5415,
+            "ok"
+          ],
+          "rgb|1|1|part23": [
+            0.375,
+            0.0695,
+            "ok"
+          ],
+          "rgb|1|1|part24": [
+            0.9495,
+            0.9265,
+            "ok"
+          ],
+          "rgb|1|2|part0": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part1": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part2": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part3": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part4": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part5": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part6": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part7": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part8": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part9": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part10": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part11": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part12": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part13": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part14": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part15": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part16": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part17": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part18": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part19": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part20": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part21": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part22": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part23": [
+            0.998,
+            0.985,
+            "ok"
+          ],
+          "rgb|1|2|part24": [
+            0.998,
+            0.882,
+            "ok"
+          ]
+        },
+        "independent_at_paired_levels": {
+          "missed": 0.05106666666666666,
+          "cleared": 0.878768125,
+          "uncleared": 0.10041725,
+          "found": 0.8233666666666668,
+          "flight": 11983.269848736298,
+          "verifier": 5500.36072979185,
+          "looks": 62.8786,
+          "empty_looks": 59.8238,
+          "messages": 188.556,
+          "broadcast": 2768.5508,
+          "candidates": 33.3034,
+          "n": 5000,
+          "missed_lo": 0.0470825,
+          "missed_hi": 0.055568333333333324,
+          "missed_se": 0.002248828213660572,
+          "verifier_load": 0.9514174933920284
+        },
+        "two_look_rules": {
+          "b1_two_look_pod": {
+            "missed": 0.05416666666666666,
+            "cleared": 0.58944925,
+            "uncleared": 0.389736125,
+            "found": 0.8233666666666668,
+            "flight": 11983.269848736298,
+            "verifier": 5500.36072979185,
+            "looks": 62.8786,
+            "empty_looks": 59.8238,
+            "messages": 188.556,
+            "broadcast": 2768.5508,
+            "candidates": 33.3034,
+            "n": 5000,
+            "missed_lo": 0.049729999999999996,
+            "missed_hi": 0.05870166666666666,
+            "missed_se": 0.0023645251757958732,
+            "verifier_load": 0.9514174933920284,
+            "lambda": {},
+            "refused_bins": [],
+            "label": "B1 with the second look as an independent POD"
+          },
+          "b4_platt_product": {
+            "missed": 0.1152,
+            "cleared": 0.9787551249999998,
+            "uncleared": 0.00043025,
+            "found": 0.8233666666666668,
+            "flight": 11983.269848736298,
+            "verifier": 5500.36072979185,
+            "looks": 62.8786,
+            "empty_looks": 59.8238,
+            "messages": 188.556,
+            "broadcast": 2768.5508,
+            "candidates": 33.3034,
+            "n": 5000,
+            "missed_lo": 0.10916500000000001,
+            "missed_hi": 0.12157,
+            "missed_se": 0.003347508168767594,
+            "verifier_load": 0.9514174933920284,
+            "lambda": {},
+            "refused_bins": [],
+            "label": "B4 with the second look as an independent estimate"
+          }
+        },
+        "reference": {
+          "scout_only": {
+            "missed": 0.0473,
+            "missed_lo": 0.04341416666666666,
+            "missed_hi": 0.05156833333333333,
+            "cleared": 0.8765016250000001,
+            "found": 0.0
+          }
+        },
+        "gap_5_reference": {
+          "policies": {
+            "sweepbound": {
+              "missed": 0.0473,
+              "missed_lo": 0.04341416666666666,
+              "missed_hi": 0.05156833333333333,
+              "cleared": 0.8765016250000001,
+              "found": 0.8485666666666668
+            },
+            "independent": {
+              "missed": 0.03666666666666666,
+              "missed_lo": 0.033231666666666666,
+              "missed_hi": 0.040584166666666664,
+              "cleared": 0.78350275,
+              "found": 0.8485666666666668
+            }
+          },
+          "independent_at_paired_levels": {
+            "missed": 0.0491,
+            "missed_lo": 0.04504916666666666,
+            "missed_hi": 0.0534,
+            "cleared": 0.8786461250000001
+          },
+          "two_look_rules": {
+            "b1_two_look_pod": {
+              "missed": 0.0541,
+              "missed_lo": 0.04964916666666667,
+              "missed_hi": 0.05906666666666666,
+              "cleared": 0.5894077499999999
+            },
+            "b4_platt_product": {
+              "missed": 0.11653333333333332,
+              "missed_lo": 0.11056666666666665,
+              "missed_hi": 0.12285583333333332,
+              "cleared": 0.97890775
+            }
+          }
+        }
+      },
+      "scout_alt_None_same_camera_g20": {
+        "base": "scout_alt_None",
+        "kind": "rgb_rgb_g20",
+        "scout_bins": [
+          "rgb|None|1",
+          "rgb|None|2"
+        ],
+        "pairs_per_band": {
+          "rgb|None|1": {
+            "0": 959,
+            "1": 35,
+            "2": 41,
+            "3": 355,
+            "4": 10114
+          },
+          "rgb|None|2": {
+            "0": 8,
+            "1": 4,
+            "2": 18,
+            "3": 65,
+            "4": 1440
+          }
+        },
+        "thin_bands": [
+          "rgb|None|1|band1",
+          "rgb|None|1|band2",
+          "rgb|None|2|band0",
+          "rgb|None|2|band1",
+          "rgb|None|2|band2"
+        ],
+        "lambda0": 0.20493,
+        "policies": {
+          "sweepbound": {
+            "missed": 0.019566666666666666,
+            "cleared": 0.919604375,
+            "uncleared": 0.01213525,
+            "found": 0.9468,
+            "flight": 14366.445315498766,
+            "verifier": 9566.445315498766,
+            "looks": 237.8884,
+            "empty_looks": 234.616,
+            "messages": 662.9858,
+            "broadcast": 52609.9966,
+            "candidates": 109.2166,
+            "n": 5000,
+            "missed_lo": 0.016931666666666664,
+            "missed_hi": 0.022533333333333332,
+            "missed_se": 0.0013817982993095126,
+            "verifier_load": 0.9862439698614981,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            },
+            "refused_bins": []
+          },
+          "independent": {
+            "missed": 0.020133333333333333,
+            "cleared": 0.92108425,
+            "uncleared": 0.010655375000000002,
+            "found": 0.9468,
+            "flight": 14366.445315498766,
+            "verifier": 9566.445315498766,
+            "looks": 237.8884,
+            "empty_looks": 234.616,
+            "messages": 662.9858,
+            "broadcast": 52609.9966,
+            "candidates": 109.2166,
+            "n": 5000,
+            "missed_lo": 0.017465,
+            "missed_hi": 0.023184166666666665,
+            "missed_se": 0.001390996875551808,
+            "verifier_load": 0.9862439698614981,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            },
+            "refused_bins": []
+          }
+        },
+        "n_calibration": 1000,
+        "n_test": 5000,
+        "gain_table": {
+          "rgb|None|1|part0": [
+            0.0515,
+            0.656,
+            "ok"
+          ],
+          "rgb|None|1|part1": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part2": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part3": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part4": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part5": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part6": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part7": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part8": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part9": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part10": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part11": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part12": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part13": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part14": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part15": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part16": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part17": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part18": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part19": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part20": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part21": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part22": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part23": [
+            0.8135,
+            0.8275,
+            "ok"
+          ],
+          "rgb|None|1|part24": [
+            0.9715,
+            0.0,
+            "ok"
+          ],
+          "rgb|None|2|part0": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part1": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part2": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part3": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part4": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part5": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part6": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part7": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part8": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part9": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part10": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part11": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part12": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part13": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part14": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part15": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part16": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part17": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part18": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part19": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part20": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part21": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part22": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part23": [
+            0.626,
+            0.839,
+            "ok"
+          ],
+          "rgb|None|2|part24": [
+            0.9635,
+            0.0,
+            "ok"
+          ]
+        },
+        "independent_at_paired_levels": {
+          "missed": 0.020133333333333333,
+          "cleared": 0.92108425,
+          "uncleared": 0.010655375000000002,
+          "found": 0.9468,
+          "flight": 14366.445315498766,
+          "verifier": 9566.445315498766,
+          "looks": 237.8884,
+          "empty_looks": 234.616,
+          "messages": 662.9858,
+          "broadcast": 52609.9966,
+          "candidates": 109.2166,
+          "n": 5000,
+          "missed_lo": 0.017465,
+          "missed_hi": 0.023184166666666665,
+          "missed_se": 0.001390996875551808,
+          "verifier_load": 0.9862439698614981
+        },
+        "two_look_rules": {
+          "b1_two_look_pod": {
+            "missed": 0.009133333333333334,
+            "cleared": 0.59524475,
+            "uncleared": 0.336494875,
+            "found": 0.9468,
+            "flight": 14366.445315498766,
+            "verifier": 9566.445315498766,
+            "looks": 237.8884,
+            "empty_looks": 234.616,
+            "messages": 662.9858,
+            "broadcast": 52609.9966,
+            "candidates": 109.2166,
+            "n": 5000,
+            "missed_lo": 0.007414166666666666,
+            "missed_hi": 0.011168333333333332,
+            "missed_se": 0.0009563526952181845,
+            "verifier_load": 0.9862439698614981,
+            "lambda": {},
+            "refused_bins": [],
+            "label": "B1 with the second look as an independent POD"
+          },
+          "b4_platt_product": {
+            "missed": 0.017333333333333333,
+            "cleared": 0.900270875,
+            "uncleared": 0.03146875,
+            "found": 0.9468,
+            "flight": 14366.445315498766,
+            "verifier": 9566.445315498766,
+            "looks": 237.8884,
+            "empty_looks": 234.616,
+            "messages": 662.9858,
+            "broadcast": 52609.9966,
+            "candidates": 109.2166,
+            "n": 5000,
+            "missed_lo": 0.014831666666666667,
+            "missed_hi": 0.020250833333333332,
+            "missed_se": 0.0012988129814603562,
+            "verifier_load": 0.9862439698614981,
+            "lambda": {},
+            "refused_bins": [],
+            "label": "B4 with the second look as an independent estimate"
+          }
+        },
+        "reference": {
+          "scout_only": {
+            "missed": 0.0235,
+            "missed_lo": 0.0206825,
+            "missed_hi": 0.026366666666666667,
+            "cleared": 0.8468267500000002,
+            "found": 0.0
+          },
+          "sweepbound": {
+            "missed": 0.020833333333333332,
+            "missed_lo": 0.01813333333333333,
+            "missed_hi": 0.023917499999999998,
+            "cleared": 0.9287772500000001,
+            "found": 0.9521
+          },
+          "independent": {
+            "missed": 0.020833333333333332,
+            "missed_lo": 0.01813333333333333,
+            "missed_hi": 0.023917499999999998,
+            "cleared": 0.9287772500000001,
+            "found": 0.9521
+          }
+        },
+        "gap_5_reference": {
+          "policies": {
+            "sweepbound": {
+              "missed": 0.0191,
+              "missed_lo": 0.016415833333333334,
+              "missed_hi": 0.021984166666666666,
+              "cleared": 0.9212498749999999,
+              "found": 0.9594333333333332
+            },
+            "independent": {
+              "missed": 0.0191,
+              "missed_lo": 0.016415833333333334,
+              "missed_hi": 0.021984166666666666,
+              "cleared": 0.921207875,
+              "found": 0.9594333333333332
+            }
+          },
+          "independent_at_paired_levels": {
+            "missed": 0.0201,
+            "missed_lo": 0.017466666666666665,
+            "missed_hi": 0.02293333333333333,
+            "cleared": 0.922592125
+          },
+          "two_look_rules": {
+            "b1_two_look_pod": {
+              "missed": 0.009766666666666667,
+              "missed_lo": 0.007915833333333334,
+              "missed_hi": 0.011817499999999998,
+              "cleared": 0.597692875
+            },
+            "b4_platt_product": {
+              "missed": 0.01736666666666667,
+              "missed_lo": 0.014715833333333333,
+              "missed_hi": 0.0200175,
+              "cleared": 0.9011527500000001
+            }
+          }
+        }
+      }
+    },
+    "100": {
+      "scout_alt_1_same_camera_g100": {
+        "base": "scout_alt_1",
+        "kind": "rgb_rgb_g100",
+        "scout_bins": [
+          "rgb|1|1",
+          "rgb|1|2"
+        ],
+        "pairs_per_band": {
+          "rgb|1|1": {
+            "0": 1,
+            "1": 2,
+            "2": 2,
+            "3": 50,
+            "4": 165
+          },
+          "rgb|1|2": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 303
+          }
+        },
+        "thin_bands": [
+          "rgb|1|1|band0",
+          "rgb|1|1|band1",
+          "rgb|1|1|band2",
+          "rgb|1|2|band0",
+          "rgb|1|2|band1",
+          "rgb|1|2|band2",
+          "rgb|1|2|band3"
+        ],
+        "lambda0": 1.82434,
+        "policies": {
+          "sweepbound": {
+            "missed": 0.03696666666666666,
+            "cleared": 0.7846158750000001,
+            "uncleared": 0.195367875,
+            "found": 0.8662333333333334,
+            "flight": 11793.919869819592,
+            "verifier": 5311.0107508751435,
+            "looks": 62.8786,
+            "empty_looks": 59.8238,
+            "messages": 188.5824,
+            "broadcast": 2768.5822,
+            "candidates": 32.026,
+            "n": 5000,
+            "missed_lo": 0.0334825,
+            "missed_hi": 0.040790833333333325,
+            "missed_se": 0.0018713198345392975,
+            "verifier_load": 0.9514174933920284,
+            "lambda": {
+              "rgb|1|1": 0.03742,
+              "rgb|1|2": 20.0
+            },
+            "refused_bins": []
+          },
+          "independent": {
+            "missed": 0.0417,
+            "cleared": 0.7891705,
+            "uncleared": 0.19081325000000002,
+            "found": 0.8662333333333334,
+            "flight": 11793.919869819592,
+            "verifier": 5311.0107508751435,
+            "looks": 62.8786,
+            "empty_looks": 59.8238,
+            "messages": 188.5824,
+            "broadcast": 2768.5822,
+            "candidates": 32.026,
+            "n": 5000,
+            "missed_lo": 0.03774916666666667,
+            "missed_hi": 0.0456,
+            "missed_se": 0.0019996442861193483,
+            "verifier_load": 0.9514174933920284,
+            "lambda": {
+              "rgb|1|1": 0.03742,
+              "rgb|1|2": 20.0
+            },
+            "refused_bins": []
+          }
+        },
+        "n_calibration": 1000,
+        "n_test": 5000,
+        "gain_table": {
+          "rgb|1|1|part0": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part1": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part2": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part3": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part4": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part5": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part6": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part7": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part8": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part9": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part10": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part11": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part12": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part13": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part14": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part15": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part16": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part17": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part18": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part19": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part20": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|1|part21": [
+            0.3885,
+            0.9355,
+            "ok"
+          ],
+          "rgb|1|1|part22": [
+            0.389,
+            0.62,
+            "ok"
+          ],
+          "rgb|1|1|part23": [
+            0.3865,
+            0.619,
+            "ok"
+          ],
+          "rgb|1|1|part24": [
+            0.9325,
+            0.636,
+            "ok"
+          ],
+          "rgb|1|2|part0": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part1": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part2": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part3": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part4": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part5": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part6": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part7": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part8": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part9": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part10": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part11": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part12": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part13": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part14": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part15": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part16": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part17": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part18": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part19": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part20": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part21": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part22": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|1|2|part23": [
+            1.0,
+            0.985,
+            "ok"
+          ],
+          "rgb|1|2|part24": [
+            1.0,
+            0.882,
+            "ok"
+          ]
+        },
+        "independent_at_paired_levels": {
+          "missed": 0.0417,
+          "cleared": 0.7891705,
+          "uncleared": 0.19081325000000002,
+          "found": 0.8662333333333334,
+          "flight": 11793.919869819592,
+          "verifier": 5311.0107508751435,
+          "looks": 62.8786,
+          "empty_looks": 59.8238,
+          "messages": 188.5824,
+          "broadcast": 2768.5822,
+          "candidates": 32.026,
+          "n": 5000,
+          "missed_lo": 0.03774916666666667,
+          "missed_hi": 0.0456,
+          "missed_se": 0.0019996442861193483,
+          "verifier_load": 0.9514174933920284
+        },
+        "two_look_rules": {
+          "b1_two_look_pod": {
+            "missed": 0.034466666666666666,
+            "cleared": 0.5901613750000001,
+            "uncleared": 0.389822375,
+            "found": 0.8662333333333334,
+            "flight": 11793.919869819592,
+            "verifier": 5311.0107508751435,
+            "looks": 62.8786,
+            "empty_looks": 59.8238,
+            "messages": 188.5824,
+            "broadcast": 2768.5822,
+            "candidates": 32.026,
+            "n": 5000,
+            "missed_lo": 0.03073333333333333,
+            "missed_hi": 0.03833333333333333,
+            "missed_se": 0.0019028693433610034,
+            "verifier_load": 0.9514174933920284,
+            "lambda": {},
+            "refused_bins": [],
+            "label": "B1 with the second look as an independent POD"
+          },
+          "b4_platt_product": {
+            "missed": 0.0975,
+            "cleared": 0.9799837499999999,
+            "uncleared": 0.0,
+            "found": 0.8662333333333334,
+            "flight": 11793.919869819592,
+            "verifier": 5311.0107508751435,
+            "looks": 62.8786,
+            "empty_looks": 59.8238,
+            "messages": 188.5824,
+            "broadcast": 2768.5822,
+            "candidates": 32.026,
+            "n": 5000,
+            "missed_lo": 0.09179333333333332,
+            "missed_hi": 0.10350166666666667,
+            "missed_se": 0.0030799679862158922,
+            "verifier_load": 0.9514174933920284,
+            "lambda": {},
+            "refused_bins": [],
+            "label": "B4 with the second look as an independent estimate"
+          }
+        },
+        "reference": {
+          "scout_only": {
+            "missed": 0.0473,
+            "missed_lo": 0.04341416666666666,
+            "missed_hi": 0.05156833333333333,
+            "cleared": 0.8765016250000001,
+            "found": 0.0
+          }
+        },
+        "gap_5_reference": {
+          "policies": {
+            "sweepbound": {
+              "missed": 0.0473,
+              "missed_lo": 0.04341416666666666,
+              "missed_hi": 0.05156833333333333,
+              "cleared": 0.8765016250000001,
+              "found": 0.8485666666666668
+            },
+            "independent": {
+              "missed": 0.03666666666666666,
+              "missed_lo": 0.033231666666666666,
+              "missed_hi": 0.040584166666666664,
+              "cleared": 0.78350275,
+              "found": 0.8485666666666668
+            }
+          },
+          "independent_at_paired_levels": {
+            "missed": 0.0491,
+            "missed_lo": 0.04504916666666666,
+            "missed_hi": 0.0534,
+            "cleared": 0.8786461250000001
+          },
+          "two_look_rules": {
+            "b1_two_look_pod": {
+              "missed": 0.0541,
+              "missed_lo": 0.04964916666666667,
+              "missed_hi": 0.05906666666666666,
+              "cleared": 0.5894077499999999
+            },
+            "b4_platt_product": {
+              "missed": 0.11653333333333332,
+              "missed_lo": 0.11056666666666665,
+              "missed_hi": 0.12285583333333332,
+              "cleared": 0.97890775
+            }
+          }
+        }
+      },
+      "scout_alt_None_same_camera_g100": {
+        "base": "scout_alt_None",
+        "kind": "rgb_rgb_g100",
+        "scout_bins": [
+          "rgb|None|1",
+          "rgb|None|2"
+        ],
+        "pairs_per_band": {
+          "rgb|None|1": {
+            "0": 285,
+            "1": 32,
+            "2": 28,
+            "3": 184,
+            "4": 6106
+          },
+          "rgb|None|2": {
+            "0": 8,
+            "1": 5,
+            "2": 9,
+            "3": 15,
+            "4": 716
+          }
+        },
+        "thin_bands": [
+          "rgb|None|1|band1",
+          "rgb|None|1|band2",
+          "rgb|None|2|band0",
+          "rgb|None|2|band1",
+          "rgb|None|2|band2",
+          "rgb|None|2|band3"
+        ],
+        "lambda0": 0.20493,
+        "policies": {
+          "sweepbound": {
+            "missed": 0.0197,
+            "cleared": 0.9314153750000002,
+            "uncleared": 0.003153875,
+            "found": 0.9390333333333334,
+            "flight": 14191.713662137216,
+            "verifier": 9391.71366213722,
+            "looks": 232.2228,
+            "empty_looks": 228.9544,
+            "messages": 648.5302,
+            "broadcast": 45529.7382,
+            "candidates": 104.6892,
+            "n": 5000,
+            "missed_lo": 0.017,
+            "missed_hi": 0.022984166666666667,
+            "missed_se": 0.001370921059571623,
+            "verifier_load": 0.9859255852569171,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            },
+            "refused_bins": []
+          },
+          "independent": {
+            "missed": 0.0197,
+            "cleared": 0.9314153750000002,
+            "uncleared": 0.003153875,
+            "found": 0.9390333333333334,
+            "flight": 14191.713662137216,
+            "verifier": 9391.71366213722,
+            "looks": 232.2228,
+            "empty_looks": 228.9544,
+            "messages": 648.5302,
+            "broadcast": 45529.7382,
+            "candidates": 104.6892,
+            "n": 5000,
+            "missed_lo": 0.017,
+            "missed_hi": 0.022984166666666667,
+            "missed_se": 0.001370921059571623,
+            "verifier_load": 0.9859255852569171,
+            "lambda": {
+              "rgb|None|1": 20.0,
+              "rgb|None|2": 20.0
+            },
+            "refused_bins": []
+          }
+        },
+        "n_calibration": 1000,
+        "n_test": 5000,
+        "gain_table": {
+          "rgb|None|1|part0": [
+            0.1855,
+            0.7375,
+            "ok"
+          ],
+          "rgb|None|1|part1": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part2": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part3": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part4": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part5": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part6": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part7": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part8": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part9": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part10": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part11": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part12": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part13": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part14": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part15": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part16": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part17": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part18": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part19": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part20": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part21": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part22": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|1|part23": [
+            0.9075,
+            0.8835,
+            "ok"
+          ],
+          "rgb|None|1|part24": [
+            0.97,
+            0.8535,
+            "ok"
+          ],
+          "rgb|None|2|part0": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part1": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part2": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part3": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part4": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part5": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part6": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part7": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part8": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part9": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part10": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part11": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part12": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part13": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part14": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part15": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part16": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part17": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part18": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part19": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part20": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part21": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part22": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part23": [
+            0.0,
+            0.0,
+            "thin"
+          ],
+          "rgb|None|2|part24": [
+            0.9495,
+            0.775,
+            "ok"
+          ]
+        },
+        "independent_at_paired_levels": {
+          "missed": 0.0197,
+          "cleared": 0.9314153750000002,
+          "uncleared": 0.003153875,
+          "found": 0.9390333333333334,
+          "flight": 14191.713662137216,
+          "verifier": 9391.71366213722,
+          "looks": 232.2228,
+          "empty_looks": 228.9544,
+          "messages": 648.5302,
+          "broadcast": 45529.7382,
+          "candidates": 104.6892,
+          "n": 5000,
+          "missed_lo": 0.017,
+          "missed_hi": 0.022984166666666667,
+          "missed_se": 0.001370921059571623,
+          "verifier_load": 0.9859255852569171
+        },
+        "two_look_rules": {
+          "b1_two_look_pod": {
+            "missed": 0.0072,
+            "cleared": 0.595733375,
+            "uncleared": 0.338835875,
+            "found": 0.9390333333333334,
+            "flight": 14191.713662137216,
+            "verifier": 9391.71366213722,
+            "looks": 232.2228,
+            "empty_looks": 228.9544,
+            "messages": 648.5302,
+            "broadcast": 45529.7382,
+            "candidates": 104.6892,
+            "n": 5000,
+            "missed_lo": 0.0054333333333333326,
+            "missed_hi": 0.009052499999999998,
+            "missed_se": 0.0009048119284216206,
+            "verifier_load": 0.9859255852569171,
+            "lambda": {},
+            "refused_bins": [],
+            "label": "B1 with the second look as an independent POD"
+          },
+          "b4_platt_product": {
+            "missed": 0.015533333333333331,
+            "cleared": 0.90513025,
+            "uncleared": 0.029439,
+            "found": 0.9390333333333334,
+            "flight": 14191.713662137216,
+            "verifier": 9391.71366213722,
+            "looks": 232.2228,
+            "empty_looks": 228.9544,
+            "messages": 648.5302,
+            "broadcast": 45529.7382,
+            "candidates": 104.6892,
+            "n": 5000,
+            "missed_lo": 0.0133,
+            "missed_hi": 0.018117499999999998,
+            "missed_se": 0.0012178468099037336,
+            "verifier_load": 0.9859255852569171,
+            "lambda": {},
+            "refused_bins": [],
+            "label": "B4 with the second look as an independent estimate"
+          }
+        },
+        "reference": {
+          "scout_only": {
+            "missed": 0.0235,
+            "missed_lo": 0.0206825,
+            "missed_hi": 0.026366666666666667,
+            "cleared": 0.8468267500000002,
+            "found": 0.0
+          },
+          "sweepbound": {
+            "missed": 0.020833333333333332,
+            "missed_lo": 0.01813333333333333,
+            "missed_hi": 0.023917499999999998,
+            "cleared": 0.9287772500000001,
+            "found": 0.9521
+          },
+          "independent": {
+            "missed": 0.020833333333333332,
+            "missed_lo": 0.01813333333333333,
+            "missed_hi": 0.023917499999999998,
+            "cleared": 0.9287772500000001,
+            "found": 0.9521
+          }
+        },
+        "gap_5_reference": {
+          "policies": {
+            "sweepbound": {
+              "missed": 0.0191,
+              "missed_lo": 0.016415833333333334,
+              "missed_hi": 0.021984166666666666,
+              "cleared": 0.9212498749999999,
+              "found": 0.9594333333333332
+            },
+            "independent": {
+              "missed": 0.0191,
+              "missed_lo": 0.016415833333333334,
+              "missed_hi": 0.021984166666666666,
+              "cleared": 0.921207875,
+              "found": 0.9594333333333332
+            }
+          },
+          "independent_at_paired_levels": {
+            "missed": 0.0201,
+            "missed_lo": 0.017466666666666665,
+            "missed_hi": 0.02293333333333333,
+            "cleared": 0.922592125
+          },
+          "two_look_rules": {
+            "b1_two_look_pod": {
+              "missed": 0.009766666666666667,
+              "missed_lo": 0.007915833333333334,
+              "missed_hi": 0.011817499999999998,
+              "cleared": 0.597692875
+            },
+            "b4_platt_product": {
+              "missed": 0.01736666666666667,
+              "missed_lo": 0.014715833333333333,
+              "missed_hi": 0.0200175,
+              "cleared": 0.9011527500000001
+            }
+          }
+        }
+      }
+    }
+  }
+}
