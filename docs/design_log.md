@@ -140,3 +140,13 @@ Build notes that do not change the plan. Changes to plan v1 are recorded in `ame
   missions and the drifted missions of notebook 06 for both scenarios. Writes `reports/11_drift_check.json` and
   `figures/11_drift_check.png`. Its cells were executed from the live runtime of notebook 09 (the Drive mount kept);
   every code cell was executed offline in fixture mode before upload. Results are reported as found.
+
+- Notebook 12 (25 December 2026): CPU, no model calls, no new results. The paper figure script `src/paper_figures.py`
+  as used for the revised IEEE paper: Fig. 1 and Fig. 3 texts follow the auction as run (each verifier bids for the
+  cell that pays it most per second of its own cost; the best bid of the round wins) and the certificate box text fits;
+  Fig. 2 redrawn as a mechanism figure on the development paired pool of the land scenario (100 people and two looks,
+  whom the thermal look misses among the people the scout reported and among those it missed, the gain of a look per
+  scout score band from `reports/03_gain_table.json`); Fig. 4 is the example mission of `reports/05_example_mission.json`
+  with the certificate card the operator receives. Regenerates `paper/ieee/figures/fig1` to `fig4` at 600 dpi in the
+  Inter typeface when it can be fetched (DejaVu Sans otherwise). Every code cell was executed offline in fixture mode
+  before upload.
