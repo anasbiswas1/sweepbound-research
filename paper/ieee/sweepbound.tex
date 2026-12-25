@@ -194,7 +194,7 @@ MOBDrone (sea), visual & 12,643 & 7,737 & 11,350 & 24 / 12 / 13 \\
 \end{table}
 
 \subsection{Detectors}
-The scout detector is a small YOLO model (YOLO11s~\cite{ultralytics2024}, 12 epochs, image side 1,280) fine-tuned for the person class on 8,000 visual development frames of both datasets (precision 0.93, recall 0.87, mAP50 0.92 on 1,322 held-out development frames); the verifier is the same model fine-tuned on 8,000 thermal development frames of WiSARD (0.88, 0.68, 0.77). Inference runs once over every frame at a confidence floor of 0.001 and the scores are cached.
+The scout detector is a small YOLO model (YOLO11s~\cite{ultralytics2024}, 12 epochs, image side 1,280) fine-tuned for the person class on 8,000 visual development frames of both datasets (precision 0.93, recall 0.86, mAP50 0.92 on 1,322 held-out development frames); the verifier is the same model fine-tuned on 8,000 thermal development frames of WiSARD (0.88, 0.68, 0.77). Inference runs once over every frame at a confidence floor of 0.001 and the scores are cached.
 
 
 \subsection{Mission simulator}
@@ -275,10 +275,10 @@ Table~\ref{tab:main} compares the policies on the same test missions. On sea, ``
 
 \subsection{Shift and drift}
 \label{sec:shift}
-Table~\ref{tab:shift} gives the results under T2. When the test missions visit the light bands in swapped proportions (bin-mix shift), the per-bin certificate holds on both scenarios (3.0 and 2.8 in 100 missed at $\alpha = 0.05$); a single global level misses 7.4 in 100 on the unshifted sea missions already and 4.6 under the shift, and reweighting it to the test bin mix overshoots (7.5). When the scores inside a bin are replaced by those of another bin (within-bin drift), the plain certificate misses 5.8 in 100 on sea; the drift check refuses the drifted bin on every drifted mission, the miss rate falls to 0.0 and 58 in 100 of the cells stay cleared, while on the unshifted sea missions it refuses nothing. A fixed-level test in its place (Kolmogorov--Smirnov at 0.01) refuses 85 in 100 of the unshifted sea missions, because calibration and test pools come from different flights and a thousand empty cells make that ordinary difference significant. On land the check is not usable: the three to five development flights of a bin come from different sites and both forms refuse 94 to 100 in 100 of the unshifted missions. The sea medium-light band misses 7.8 in 100 in expectation (0.2 in the bright band), and the high-probability variant refuses it.
+Table~\ref{tab:shift} gives the results under T2. When the test missions visit the light bands in swapped proportions (bin-mix shift), the per-bin certificate holds on both scenarios (3.0 and 2.8 in 100 missed at $\alpha = 0.05$); a single global level misses 7.4 in 100 on the unshifted sea missions already and 4.6 under the shift, and reweighting it to the test bin mix overshoots (7.5). When the scores inside a bin are replaced by those of another bin (within-bin drift), the plain certificate misses 5.8 in 100 on sea; the drift check refuses a bin on every drifted mission, the miss rate falls to 0.0 and 58 in 100 of the cells stay cleared, while on the unshifted sea missions it refuses nothing. A fixed-level test in its place (Kolmogorov--Smirnov at 0.01) refuses 85 in 100 of the unshifted sea missions, because calibration and test pools come from different flights and a thousand empty cells make that ordinary difference significant.
 
 \begin{table}[t]
-\caption{Shift, drift and ablations at $\alpha = 0.05$: missed share / cleared cells (in 100) on the test missions. The drift check is not usable on land (Section~\ref{sec:shift}).}
+\caption{Shift, drift and ablations at $\alpha = 0.05$: missed share / cleared cells (in 100) on the test missions; the drift check is evaluated on sea (land: Section~\ref{sec:limitations}).}
 \label{tab:shift}
 \centering
 \scriptsize
@@ -293,7 +293,7 @@ One global level & 4.6 / 96.8 & 2.8 / 92.5 \\
 Global level reweighted to the test mix & 7.5 / 98.3 & 2.8 / 92.5 \\
 \multicolumn{3}{l}{\textit{Within-bin drift (scores of another bin injected)}} \\
 Plain certificate & 5.8 / 96.2 & 2.4 / 91.9 \\
-With the drift check (drifted bin refused) & 0.0 / 58.4 & -- \\
+With the drift check & 0.0 / 58.4 & -- \\
 \multicolumn{3}{l}{\textit{Ablations on the unshifted test missions}} \\
 Per-bin levels (the method) & 4.7 / 87.7 & 2.1 / 92.9 \\
 One global level & 7.4 / 95.5 & 2.1 / 92.9 \\
@@ -307,7 +307,7 @@ Wrong prior & -- & 2.1 / 92.9 \\
 
 \subsection{Ablations}
 \label{sec:ablations}
-The evidence ratio ranks empty cells ahead of cells with a person better than the miss curve or a logistic fit on land (area under the curve 0.86 against 0.65 and 0.76) and alike on sea (0.84, 0.86, 0.86). For the scout-only certificate on land the miss-curve ordering clears more area at the same target (91.9 against 84.7 in 100); the evidence ratio is kept because the paired update in~\eqref{eq:paired} multiplies ratios, which a score ordering cannot do, and smoothing the ratio to be monotone in the score does not close the gap (87.3 in 100 at $\alpha = 0.05$ but 20.3 at 0.02 on land, 84.5 on sea). Half and double cell sizes (2.2 and 2.0 in 100 missed, 92.7 and 93.0 cleared) and a prior on the wrong half of the grid (2.1, 92.9; T4) leave the certificate within the target. With the thermal verifier the paired and the independence models reach the same levels and area: the certificate does not lean on the second-look model being right. The paired model's value is the per-cell evidence it gives the operator (a silent thermal look after a strong scout detection is 23 times stronger evidence of absence than the same look alone) and the area it keeps when the looks are correlated (Section~\ref{sec:secondlooks}).
+The evidence ratio ranks empty cells ahead of cells with a person better than the miss curve or a logistic fit on land (area under the curve 0.86 against 0.65 and 0.76) and alike on sea (0.84, 0.86, 0.86). Half and double cell sizes (2.2 and 2.0 in 100 missed, 92.7 and 93.0 cleared) and a prior on the wrong half of the grid (2.1, 92.9; T4) leave the certificate within the target. With the thermal verifier the paired and the independence models reach the same levels and area: the certificate does not lean on the second-look model being right. The paired model's value is the per-cell evidence it gives the operator (a silent thermal look after a strong scout detection is 23 times stronger evidence of absence than the same look alone) and the area it keeps when the looks are correlated (Section~\ref{sec:secondlooks}).
 
 \subsection{Language front end}
 \label{sec:frontend}
@@ -319,7 +319,8 @@ Four results carry the method: the certificate holds at every level on both scen
 
 
 \section{Limitations}
-The evaluation is semi-synthetic: missions resample real detector scores from real flights by bin, as the closest published work does, so the certificate is a statement about those flights' score distributions, not yet about a live mission. The thermal paired pool exists only on land, where WiSARD gives synchronised frames, and people are matched between two frames by their order in the image; the same-camera second look is at most four seconds after the first, not a returning aircraft, and the paired pool thins with the separation. The development split is in-sample for the detectors, so the evidence and gain tables may be optimistic; the calibration levels, set on unseen flights, absorb that. The guarantee is in expectation (LTT gives the high-probability form at a cost in area); the drift threshold needs several development flights per bin and refuses nearly every land mission.
+\label{sec:limitations}
+The evaluation is semi-synthetic: missions resample real detector scores from real flights by bin, as the closest published work does, so the certificate is a statement about those flights' score distributions, not yet about a live mission. The thermal paired pool exists only on land, where WiSARD gives synchronised frames, and people are matched between two frames by their order in the image; the same-camera second look is at most four seconds after the first, not a returning aircraft, and the paired pool thins with the separation. The development split is in-sample for the detectors, so the evidence and gain tables may be optimistic; the calibration levels, set on unseen flights, absorb that. The guarantee is in expectation (LTT gives the high-probability form at a cost in area). On sea the medium-light band misses 7.8 in 100 in expectation on the test flights (0.1 in the bright band), the mark of flight-to-flight variation that exchangeability does not cover; the high-probability variant refuses that band. The drift threshold needs several development flights per bin: the three to five land flights of a bin come from different sites, and on land the check refuses nearly every mission, drifted or not. For the scout alone on land, ordering cells by the miss curve of the score would clear more area at the same target (91.9 against 84.7 in 100); the evidence ratio is kept because the paired update in~\eqref{eq:paired} multiplies ratios, and a monotone smoothing of it does not close the gap (87.3 in 100 at $\alpha = 0.05$ but 20.3 at 0.02).
 
 \section{Conclusion}
 \SB{} lets a team of UAVs clear a search area with a certified bound on the missed-person rate: scout scores become per-bin evidence of absence, verifier agents buy second looks in a budget-limited auction, and conformal risk control sets the clearance level so that the promise survives the agents' choices, the loss of an agent and a change of conditions. On public flight data the certificate holds at every target, the second looks add certified area and keep it when the looks are correlated, and the auction matches an exact solver with a fraction of the messages. A live-flight trial is the next step.
